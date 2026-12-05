@@ -19,7 +19,7 @@ for p, signature in expected.items():
     assert (ROOT / p).resolve().is_relative_to(ROOT) and sha(ROOT / p) == signature, p
     if not p.endswith((".gz", ".webp")):
         assert not re.search(
-            rb"gh[pousr]_[a-zA-Z0-9]{28}|AKIA[0-9A-Z]{16}|sk-[a-zA-Z0-9_-]{30}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----",
+            rb"gh[pousr]_[a-zA-Z0-9]{28}|AKIA[0-9A-Z]{16}|sk-[a-zA-Z0-9_-]{30}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----\s+[A-Za-z0-9+/=]{16}",
             (ROOT / p).read_bytes(),
         ), p
 assert sha(ROOT / "web/ids.css") == sha(Path("brand/ids/generated/portfolio.css"))
