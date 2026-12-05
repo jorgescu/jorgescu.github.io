@@ -1,0 +1,30 @@
+name: Inspectable Science public checks
+on:
+  push:
+    branches: [main, science-portfolio]
+    paths: ['science-pages/inspectable-science/**','science-pages/machine_learning.py','science-pages/public-science.cjs','.github/workflows/science-public.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.repository.private == false
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - working-directory: brand/ids
+        run: |
+          npm ci
+          npm test
+          CHROMIUM=$(which google-chrome) npm run browser
+      - name: Check routes, public assets and accessibility
+        if: always() && !cancelled()
+        run: |
+          CHROMIUM=$(which google-chrome) node science-pages/public-science.cjs
