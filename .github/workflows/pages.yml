@@ -317,6 +317,9 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify public Perception Lab bytes and links anonymously
+        if: contains(github.event.head_commit.message, 'MP-32') || github.event_name == 'workflow_dispatch'
+        run: python3 brand/verify_perception.py
       - name: Compare public infrastructure routes and bytes anonymously
         run: python3 infrastructure/tools/verify.py --public
 

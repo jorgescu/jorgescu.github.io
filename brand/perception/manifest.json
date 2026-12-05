@@ -1,0 +1,12 @@
+{
+  "repository": "jorgescu/chronos-lab",
+  "commit": "5fef2e158203fa48c4ef6b4c17aebb30900eb494",
+  "sha256": {
+    "perception.html": "d0b0a0260a6555916f4ecd71e40f99d8e443071c6266ac7a90e03b4683bfb9e7",
+    "chronos.html": "d90897437ae47ca014e2186298a3784f2061ceb8268d87d8c73d97578200215c",
+    "inspectable-ui.js": "534ee51fb4bcbf35838ed77e4a6fb65d5125e61bf844042c18f88eed408f5c46",
+    "tokens.css": "e35baf3ab57652b0caf621c0ac95d31b915754e06c4ba368265418e356f6320e",
+    "BENCHO-LICENSE": "9f9d2eedd3383d018e343db1205e9b41f07fa49632050482fb40cc1a03dd64fe",
+    "preview.json": "859ffa75571275ef93cbc032191b9a6e2314f1a6aee5625544c31bcb029ec3a0"
+  }
+}

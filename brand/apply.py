@@ -113,3 +113,6 @@ print(f"Applied Tránsito and Obsidian to {len(updated)} portfolio pages.")
 # Install the pinned independent instrument only after the portfolio transforms.
 from mechanical import install
 install(root, brand)
+
+from perception import install as install_perception
+install_perception(root, brand)

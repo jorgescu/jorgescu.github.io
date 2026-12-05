@@ -1,0 +1,207 @@
+.iu {
+  color-scheme: dark;
+  --canvas: #000;
+  --elevated: #0d0d0d;
+  --surface: #141416;
+  --primary: #d2cfcc;
+  --secondary: #b9b6b2;
+  --dim: #a09d9c;
+  --edge: #363636;
+  --control: #787579;
+  --identity: #c8115c;
+  --signal: #ff81b1;
+  --running: #89d6cc;
+  --waiting: #dfbafe;
+  --blocked: #ffc19d;
+  --failed: #ff81a6;
+  --verified: #a4dfa9;
+  --transition: 160ms;
+  --feedback: 90ms;
+  --change: ease-out;
+  --mono:
+    ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color: var(--primary);
+  background: var(--elevated);
+  font:
+    400 1rem/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.iu *,
+.iu {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.iu [hidden] {
+  display: none !important;
+}
+.iu :is(button, select, input, summary) {
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.iu :is(button, select) {
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 0.4em 0.75em;
+  min-height: 40px;
+  font-size: 0.87rem;
+  white-space: normal;
+  line-height: 1.3;
+}
+.iu input {
+  accent-color: var(--signal);
+}
+.iu input[type="range"] {
+  min-height: 32px;
+  margin: 0;
+}
+.iu input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.iu button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.iu button:hover:enabled,
+.iu button[aria-pressed="true"] {
+  border-color: var(--signal);
+  background: #331320;
+}
+.iu :focus-visible {
+  outline: 3px solid var(--running);
+  outline-offset: 2px;
+}
+.iu .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.iu :is(summary, label) {
+  padding-block: 0.3rem;
+  font-size: 0.9rem;
+}
+.iu :is(p, dl, h2, h3, pre) {
+  margin: 0.45rem 0;
+  color: inherit;
+}
+.iu pre {
+  font: 0.83rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.iu .meta {
+  font: 0.74rem/1.45 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.iu .ruler {
+  height: 28px;
+  position: relative;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.iu .ruler i {
+  position: absolute;
+  border-left: 2px solid var(--secondary);
+  bottom: 0;
+}
+.iu .ruler i.current {
+  border-left: 3px solid var(--signal);
+}
+.iu .iu-position {
+  width: 100%;
+  display: block;
+}
+.iu .inspector dl > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.85rem;
+}
+.iu .inspector dt {
+  color: var(--secondary);
+}
+.iu .inspector dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono);
+}
+.iu .evname {
+  color: var(--running);
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+.iu [data-group="alert"] {
+  color: var(--failed);
+}
+.iu [data-group="waiting"] {
+  color: var(--blocked);
+}
+.iu [data-group="success"] {
+  color: var(--verified);
+}
+.iu .inspect-reason {
+  font-size: 0.94rem;
+  color: var(--secondary);
+}
+.iu .measure {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin: 0.5em 0;
+}
+.iu .measure i {
+  flex: 1;
+  background: var(--edge);
+  transition: background-color var(--transition) var(--change);
+}
+.iu .measure .fill {
+  background: var(--running);
+}
+.iu .sound-options {
+  border-top: 1px solid var(--edge);
+  margin-top: 0.6rem;
+}
+.iu a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.iu .analyser {
+  width: 100%;
+  height: 70px;
+  background: #17171b;
+}
+.iu[data-static="true"] * {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iu * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .iu .measure i {
+    border: 1px solid CanvasText;
+  }
+  .iu .measure .fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .iu :focus-visible {
+    outline-color: Highlight;
+  }
+}
