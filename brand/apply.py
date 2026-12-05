@@ -80,6 +80,27 @@ def prepare_rings(html):
     assert html[start:end].count("<use ") == 4
     return html[:start] + field + html[end:]
 
+# Add the author's requested social profile to the existing link groups.
+# Do not alter archived instruments or their evidence.
+instagram = "https://www.instagram.com/jorgescu/"
+footer_link = '<a href="https://www.linkedin.com/in/jorgescu/" rel="me">LinkedIn</a></div></footer>'
+footer_instagram = f'<a href="{instagram}" rel="me">Instagram</a>'
+contact_link = '<a class="textlink" href="https://www.linkedin.com/in/jorgescu/" rel="me">LinkedIn</a>'
+contact_instagram = f'<a class="textlink" href="{instagram}" rel="me">Instagram (@jorgescu)</a>'
+social_pages = set()
+
+def add_instagram(html, route):
+    if footer_link in html:
+        assert html.count(footer_link) == 1, route
+        html = html.replace(footer_link,
+                            footer_link.replace("</div></footer>", footer_instagram + "</div></footer>"), 1)
+        social_pages.add(route)
+    if route == "about/index.html":
+        assert html.count(contact_link) == 1, route
+        html = html.replace(contact_link, contact_link + contact_instagram, 1)
+        assert html.count(instagram) == 2, route
+    return html
+
 updated = set()
 for page in root.rglob("*.html"):
     route = page.relative_to(root).as_posix()
@@ -103,11 +124,15 @@ for page in root.rglob("*.html"):
         if html.count(old) != 1:
             raise ValueError(f"{route}: expected one instance of {old}")
         html = html.replace(old, new, 1)
+    html = add_instagram(html, route)
     page.write_text(html, encoding="utf-8")
     updated.add(route)
 
 assert {"index.html", "work/index.html", "labs/index.html", "writing/index.html",
         "writing/the-machinery-of-permission/index.html", "about/index.html"} <= updated
+assert {"index.html", "about/index.html", "work/index.html", "labs/index.html",
+        "writing/index.html"} <= social_pages
+print(f"Added Instagram to {len(social_pages)} portfolio footers and About contact.")
 print(f"Applied Tránsito and Obsidian to {len(updated)} portfolio pages.")
 
 from design_lab import install as install_design_lab
