@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vlDs0qpJE47jRCAcIWmwddkeoAV58Ae0tmA6takv/QE='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Paper Lab — From Scientific Claims to Executable Evidence</title>
+<meta name="description" content="From Scientific Claims to Executable Evidence · Inspectable Systems"><meta property="og:title" content="Paper Lab · From Scientific Claims to Executable Evidence"><meta property="og:image" content="https://jorgescu.github.io/instruments/paper-lab/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20transform%3D%22translate(0%206)%22%3E%3Cpath%20fill%3D%22%23C8115C%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%2075%20C1%2029%2050%201%2086%2043%20C56%2020%2012%2037%204%2075Z%22%2F%3E%3Cg%20transform%3D%22rotate(180%2050%2050)%22%3E%3Cpath%20fill%3D%22%23C8115C%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4%2075%20C1%2029%2050%201%2086%2043%20C56%2020%2012%2037%204%2075Z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2210%22%20fill%3D%22%23C8115C%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2216%22%20r%3D%227.5%22%20fill%3D%22%23C8115C%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>:root{color-scheme:dark;--ink:#d2cfcc;--muted:#b9b6b2;--line:#363636;--panel:#0d0d0d;--brand:#c8115c;--pink:#ff709e;--blue:#80dcd6;--gold:#ffc19d;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;background:#050505;color:var(--ink);font:16px/1.55 system-ui,sans-serif;max-width:1440px;padding:0 clamp(16px,4vw,64px) 50px}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+button,select,input[type=number],textarea{background:#171717;border:1px solid #555;border-radius:4px;min-height:40px;padding:6px 12px}
+button,a,summary,select,input[type=range]{cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+button:disabled,input:disabled,select:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button[aria-pressed=true]{background:#351420;color:#ffd2e1;border-color:#ac3869}
+.primary{background:var(--brand);color:white;border-color:var(--brand);font-weight:620}
+a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:var(--pink)}
+.skip{position:absolute;top:-100px}.skip:focus{top:4px;background:black;z-index:20}
+.mast,.row,.bar,.actions,.legend,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mast,.bar{justify-content:space-between}
+.mast{height:69px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:630;text-decoration:none}
+.brand svg{width:36px;height:36px}.mast nav{gap:24px}.mast nav a{font-size:15px;text-decoration:none}.mast [aria-current]{color:var(--pink)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:#ebe8e5;line-height:1.13;font-weight:540;letter-spacing:-.04em}
+h1{font-size:clamp(38px,4vw,64px)}h1 em{color:var(--brand);font-style:normal}
+h2{font-size:clamp(25px,2.55vw,40px)}h3{font-size:21px}
+.mono,output,code,pre,td,summary,.tag,.status,.n,.axis{font-family:var(--mono);font-variant-numeric:tabular-nums}
+pre,code,.formula{overflow-wrap:anywhere;white-space:pre-wrap}pre{max-height:380px;overflow:auto;font-size:14px;background:#070707;padding:16px}
+.title{margin:26px 0 18px}.title .row{align-items:baseline;gap:18px}.title p,p,.muted,.axis{color:var(--muted)}
+.tag,.status,.n{font-size:13px;letter-spacing:.054em}.tag{text-transform:uppercase}.n,.pink{color:var(--pink)}.blue,.good{color:var(--blue)}.warn{color:var(--gold)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.strip{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 20px}
+.strip button{background:none;border:none;border-radius:0;border-bottom:2px solid transparent;color:var(--muted);min-height:48px;font-size:16px;padding:8px 15px}
+.strip button:hover{color:var(--ink)}.strip button[aria-pressed=true]{border-bottom-color:var(--brand);color:#eee}
+.n{margin-right:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:20px;align-items:start}
+.panel{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:7px;overflow:hidden}
+.pad{padding:20px}.pad>*+*,.flow>*+*{margin-top:14px}
+.label{border-bottom:1px solid var(--line);padding:13px 18px;background:#141414}.legend{gap:18px;font-size:14px}.swatch:before{content:"";display:inline-block;width:18px;border-top:2px solid;vertical-align:middle;margin-right:6px}.dash:before{border-top-style:dashed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));border-top:1px solid var(--line)}
+.stat{padding:11px 18px;border-right:1px solid var(--line)}
+small,.small{font-size:14px;color:var(--muted)}.stat output{display:block;font-size:18px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+label{font-size:14px;color:var(--muted);display:block}
+label input:not([type=range]),label select{width:100%;color:#eee;margin-top:4px;font:16px var(--mono);min-height:42px;padding:6px}
+.full{grid-column:1/-1;width:100%}input[type=range]{min-width:44px;accent-color:var(--pink);flex:1;margin:0;height:32px}
+canvas{width:100%;display:block;touch-action:pan-y}
+#fields{height:218px}#heat{height:166px}
+.player{padding:8px 16px;border-block:1px solid var(--line);background:#131313}
+.player button{min-width:44px}.player output{min-width:89px;text-align:right}
+.band{padding:9px 17px 3px}.ramp{display:inline-block;width:76px;height:7px;background:linear-gradient(90deg,#52cbc9,#131419,#fe558d);vertical-align:middle}
+#probeLabel{margin:0;padding:5px 18px;border-top:1px solid var(--line)}.error:not(:empty){color:var(--gold);border-left:2px solid;padding:4px 12px;margin-top:12px}
+#compare{overflow-wrap:anywhere}
+.below{margin-top:22px}
+.scroll{overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{white-space:nowrap;border-bottom:1px solid var(--line);padding:11px 12px}th{color:var(--muted);font-weight:500}td:first-child{font-family:system-ui}
+details{border-top:1px solid var(--line);padding:14px 0}summary{color:#e3e1df;font-size:15px}
+dl{display:grid;grid-template-columns:1fr 2.5fr;gap:12px 22px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.formula{font:20px/1.5 Georgia,serif;color:#ecdfdc}
+.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.papers{display:grid;grid-template-columns:245px minmax(0,1fr);gap:clamp(24px,4vw,66px);align-items:start}
+.chain{position:relative;padding:10px 0;display:grid;gap:6px}
+.chain button{text-align:left;border-color:transparent;background:transparent;position:relative;padding:8px 9px;display:flex;align-items:center;gap:10px;min-height:54px}
+.chain button span{min-width:31px;border:1px solid #525252;background:var(--panel);border-radius:50%;text-align:center;font:13px/29px var(--mono);z-index:1}
+.chain:before{position:absolute;left:25px;top:36px;bottom:36px;content:'';width:1px;background:#555}
+.chain button:hover{background:#181818}.chain button[aria-pressed=true]{background:#24141b;color:#eee4ea}
+.chain button[aria-pressed=true] span{background:var(--brand);border-color:var(--brand);color:white}
+.dossier{min-width:0}.claim{font-size:clamp(18px,1.5vw,23px);line-height:1.45;max-width:72ch;color:var(--ink)}
+.cite{padding-top:14px;border-top:1px solid var(--line)}
+.plot{height:185px}.diag{height:210px}.switch{display:flex;gap:7px;flex-wrap:wrap}.switch button{font:14px var(--mono)}
+textarea{width:100%;min-height:180px;font:15px/1.45 var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:930px){
+.layout,.papers{grid-template-columns:1fr}.chain{display:flex;flex-wrap:wrap;padding:0}.chain:before,.chain button span{display:none}.chain button{border:1px solid #484848;min-height:38px;font-size:14px}
+.side>.tag,.side>.cite{display:none}.papers{gap:16px}.layout{gap:14px}
+.controls{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.strip button{padding:6px 8px}
+}
+@media(max-width:650px){
+.brand span{display:none}.mast{height:55px}.title{margin:15px 0 8px;gap:8px}.title .row{gap:3px;display:block}.mast nav{gap:17px}
+.title p,.strip button{font-size:14px}.strip{gap:0;margin-bottom:12px;display:grid;grid-template-columns:repeat(3,1fr)}
+.strip button{min-height:37px;padding:4px}.strip .n{display:none}
+.status,.tag{font-size:12px}.pad{padding:14px}.row,.bar,.legend{gap:8px}.label{padding:9px 12px}.stat{padding:8px 12px}.stat output{font-size:16px}
+.player{padding:8px}.player button{padding:6px}.player output{min-width:72px;font-size:14px}
+#fields{height:185px}#heat{height:155px}.band{padding:9px 10px}.axis{font-size:13px}
+dl{display:block}dd{margin:4px 0 13px}.chain button{font-size:13px;padding:6px}.controls{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.compact{display:none}
+.compact select {width:auto;flex:1}
+.dependencies{display:flex;gap:12px;flex-wrap:wrap;border-left:2px solid var(--brand);padding-left:14px}
+.dependencies button{text-align:left}
+@media(max-width:700px){.side .chain{display:none}.side .compact{display:flex}}
+</style></head><body>
+<a class="skip" href="#main">Skip to lab</a>
+<header class="mast"><a class="brand" aria-label="Inspectable Systems" href="https://jorgescu.github.io/"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><g transform="translate(0 6)"><path fill="#C8115C" fill-rule="evenodd" d="M4 75 C1 29 50 1 86 43 C56 20 12 37 4 75Z"/><g transform="rotate(180 50 50)"><path fill="#C8115C" fill-rule="evenodd" d="M4 75 C1 29 50 1 86 43 C56 20 12 37 4 75Z"/></g><circle cx="50" cy="50" r="10" fill="#C8115C"/><circle cx="90" cy="16" r="7.5" fill="#C8115C"/></g></svg><span>Inspectable Systems</span></a><nav><a  href="../field-lab/index.html">Field Lab</a><a aria-current="page" href="../paper-lab/index.html">Paper Lab</a><a href="https://github.com/jorgescu/paper-lab">Code ↗</a></nav></header>
+<main id="main"><div class="bar title"><div class="row"><h1>Paper Lab<em>.</em></h1><p>From Scientific Claims to Executable Evidence</p></div><span class="status blue" id="modeLabel"></span></div>
+<div role="group" class="strip" id="tabs" aria-label="Experiments"></div><div id="view"></div>
+<noscript>Enable JavaScript for local calculations. Recorded evidence is available in the repository.</noscript></main>
+<footer class="bar foot small"><span>Jorge / Inspectable Systems</span><span>Computational evidence · No physical measurements</span></footer>
+<script id="archive" type="application/json">{"schneider":{"study":{"schemaVersion":"sep/1","id":"schneider","title":"Where the wave turns","source":{"authors":"John B. Schneider","year":2010,"title":"Understanding the FDTD Method","identifier":"WSU · chapter 7","location":"§7.8 · pp. 177–179 · Fig. 7.7 · Eqs. 7.96–97","url":"https://eecs.wsu.edu/~schneidj/ufdtd/chap7.pdf"},"claim":{"id":"schneider-01","statement":"At an averaged dielectric node, a finite grid predicts a reflection coefficient different from the continuum value of −1/3.","type":"computational","equation":"Γₕ = (Z₂ cos κ₁ − Z₁ cos κ₂) / (Z₂ cos κ₁ + Z₁ cos κ₂)","requires":"Measure electric spectra in two runs and de-embed to the interface. Compare with discrete and continuum theory separately.","falsifier":"A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.","review":"manual interpretation","parameterOrigin":"Fig. 7.7 gives εr = 1 and 4, mean 2.5 and 10 vacuum cells per wavelength. We choose S = 0.8, the SI scale, pulse, window, walls and 50-cell refinement. Wave and cavity controls are original."},"model_spec":{"geometry":"10 m line with a midpoint interface or uniform control","excitation":"Right-going Gaussian packet of width σ = 0.42 m or a free PEC sine mode","solver":"yee/1","benchmarks":"A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.","assumptions":["Normal incidence in one dimension","Linear, lossless, nondispersive media with equal permeability","Mean permittivity at the interface E node","Isolate the first encounter before a boundary return"],"units":{"kind":"enum","cells":"1","S":"1","eps":"1","mu":"1","A":"V/m","f":"MHz","x":"m","boundary":"enum","mode":"1"},"parameters":[{"kind":"interface","cells":1000,"S":0.8,"eps":4,"mu":1,"A":1,"f":599.584916,"x":2,"boundary":"Mur","mode":4},{"kind":"interface","cells":200,"S":0.8,"eps":4,"mu":1,"A":1,"f":599.584916,"x":2,"boundary":"Mur","mode":4},{"kind":"wave","cells":1000,"S":0.8,"eps":1,"mu":1,"A":1,"f":599.584916,"x":2,"boundary":"Mur","mode":4},{"kind":"cavity","cells":240,"S":0.8,"eps":1,"mu":1,"A":1,"f":599.584916,"x":2,"boundary":"PEC","mode":4}]},"limitations":["One point of Fig. 7.7. Neither the full complex locus nor universal optimality is tested.","The benchmark specifies no pulse or time window. No material loss or measurement is represented."],"hypothesis":"Would a non-averaged interface node introduce a phase shift? Sweep its permittivity with a two-probe phase reference."},"execution":{"commit":"624230e522d094ea8342391dd35fe1ca59703340","files":{"field-lab/run.cjs":"bf313035fcb8f863ec2fcffa9c151f1806a07f022a753287fc08088940eaa051","field-lab/yee.js":"e890f0a46510a452b3f932363554adb139a8dea9805a2b369a095cc5d828514d","formulas.py":"236fc62e6081565d64aafcc8e8862be600a87108d7ed12f962d98a8efe9b92bd","ingest.py":"38832ecd3fe8f169e83ea08851bc4e5d3765949e521d514046889e08c5ba7d48","journal.py":"8a1ba5c7d8ba32ce54133483aa9130c85abfb7fa0e09deed04d15c1e8e868663","protocol.py":"9782e14e2c5d278a95cf6d5689ed3b54e5cd1d70ed6899c123060386d39c1a45","requirements.lock":"0cb2c6e5ab562b2a88d06af4dc580f0050c89ee5d05cb79046e694520d20c677","studies/criteria.json":"af09596df320cefd4a28450dc80b1e4d481701654f7058d53cf12432c4fb80e0","studies/liu/model_spec.yaml":"ab1ac767601d28b9dfd43bfb8c65f7f0205b04b28ef352f599201d4a3c8e1f36","studies/schneider/model_spec.yaml":"b010e3b468db60f9fc0de8c9909a15fd20e1707613c408f60c4e742837f79f05","study.py":"ce3bd1e3a74496e7510ae868a9f1869d74b6c1da3ce91770403de7e9e73afe7e","vendor/agent_trace/__init__.py":"856fcc0d3117d6c02cbc04534544914f6267993f331e0f99c98c90ee9b9aefdd","vendor/agent_trace/contracts.py":"cecd86d2ec6b816c3f5e2910f3109d7762c795946a8321ac611ba135ba7983bb","vendor/agent_trace/storage.py":"87919af162ead91141f125ac68ae5609c6da3d0dce1161617ab7a7b1a6ea4404","vendor/chronos/cli/run.mjs":"7fc3da2d914770ae178a012e1da134721d6a3f5b3e05ec4b26f4175aa7f5afcb","vendor/chronos/packages/scheduler-core/src/analysis.ts":"eca004afcf9184c91401fff86f1384ee6cfbf52b7f77c01efad149ce2146cddb","vendor/chronos/packages/scheduler-core/src/simulate.ts":"de3933bed99abccc29e0de8dbaefcc1b3233a022d43c93c8d654c863c93b53aa","vendor/chronos/packages/scheduler-core/src/types.ts":"c2b0f2ebe952fdf10dd1d9c107eaa9ca1ad7716f2210f93738fb60538a8ab99e","vendor/chronos/packages/scheduler-core/src/validate.ts":"687b32e695d9361363d0c64a1d9800b0b2f00f391f488d4e98484115d7bd7c2f","vendor/chronos/tests/oracle.py":"543a3e311b25ba787a0232b3955e261f890fe7b733d954670a1cc84a10ca6905","vendor/neil/cst_runner.py":"f413b6d7a6a92e6963df491dbf20d884344a7adad042765200770c81b6d53e34","vendor/neil/falsify_template.py":"eada22efcde8551a5f75ba8b15ab96a3711a0e17dae443ca326fe2cb93e96223","vendor/neil/paper_compare.py":"42fe11e5eb6c359c9edb95cdf5cae2069c921d9c7ed82c6240857307c34fbe5b"},"runtime":{"python":"3.12.16","node":"v24.22.3","sympy":"1.14.0","pydantic":"2.13.4","mpmath":"1.3.0"},"started":"2026-12-05T07:37:21.755692+00:00","seconds":0.11417214900029649,"seed":null,"state":"SUCCEEDED","trace":{"schema":"science-trace/1","input":"762bf50cb1789ffd682ad5a5790712f28645f9a02515f0504fc9c292dee2c7ab","provider":"local deterministic","events":[{"calls":0,"code":"opened","operation":"read local specification","parent":null,"seq":1,"stage":"state","state":"PENDING","tokens":0,"tool":null,"hash":"e1847e772e2cf1590477c00d3fe3dd3bf73504625892d92319c7ff719bb8d63d"},{"calls":0,"code":"started","operation":"read local specification","parent":1,"seq":2,"stage":"state","state":"RUNNING","tokens":0,"tool":null,"hash":"0293a9070896627c73944e0e1f6ad7db4d8ab0d8ae2f32c9f3bd4bce793c5d90"},{"calls":0,"code":"valid_observation","operation":"validate extraction","parent":2,"seq":3,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"fad031d337f11490b4eae537419ffee2eceb33677db81e66c3c2fcd1007e1c44"},{"calls":0,"code":"valid_observation","operation":"check formula","parent":3,"seq":4,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"1e6f2ff0483d20ab58c30decf0149fa9f93ad4b397cdd786eef7815410df07a7"},{"calls":0,"code":"begin_plan","operation":"compile experiment","parent":4,"seq":5,"stage":"runtime","state":"RUNNING","tokens":0,"tool":null,"hash":"5602f4ce8d43b335fd719c43152113013f94684040fc2aa7090b49f6b3ced299"},{"calls":0,"code":"allow_read","operation":"authorize backend","parent":5,"seq":6,"stage":"policy","state":"RUNNING","tokens":0,"tool":null,"hash":"035e3b6c01b58a3e584bfaa411c61d0ac14669b3868fa765057bfb93b88d4c50"},{"calls":0,"code":"await_tool","operation":"execute solver","parent":6,"seq":7,"stage":"state","state":"WAITING_TOOL","tokens":0,"tool":null,"hash":"5b793a99057901644aaee2d6b498aca95475f9d8e4b918e9a3600331cf139a10"},{"calls":1,"code":"dispatch","operation":"execute solver","parent":7,"seq":8,"stage":"tool","state":"WAITING_TOOL","tokens":0,"tool":null,"hash":"f5b40554539b6eb07e952825c6f8f2155c24b774a6fda4200606c9363d8029b7"},{"calls":1,"code":"resume","operation":"execute solver","parent":8,"seq":9,"stage":"state","state":"RUNNING","tokens":0,"tool":null,"hash":"fb59dfa86049f4e98f3b15fcf50e8f58facfbaca0299c27c4901bba14cc1e524"},{"calls":1,"code":"valid_observation","operation":"parse observations","parent":9,"seq":10,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"c26d6b67d82d1665b7f061bdae4b4a2f512ce56a36fa17044d3ed1b3861675da"},{"calls":1,"code":"evidence_present","operation":"compare evidence","parent":10,"seq":11,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"ff8a3ca3461d13a17456dcc57071c127266bf18d653af069739a77c6ff14b722"},{"calls":1,"code":"complete","operation":"assemble manifest","parent":11,"seq":12,"stage":"state","state":"SUCCEEDED","tokens":0,"tool":null,"hash":"2e6203a06ecf41d1265bcc48f2a9616bd958c696aa0d431734ae3de35b134759"}]}},"observations":[{"p":{"A":1,"S":0.8,"boundary":"Mur","cells":1000,"eps":4,"f":599.584916,"kind":"interface","mode":4,"mu":1,"x":2},"data":{"dx":0.01,"dt":0.026685127615852167,"steps":1500,"ppw":25,"incidentSpeed":0.299792458,"materialSpeed":0.149896229,"materialImpedance":188.3651567,"inc":[65.39743304342434,7.6695235836644615],"refl":[-21.576412077242242,2.9228434999901647],"trans":[42.581341494945804,-11.365808093755737],"r":[-0.330674733049774,1.4748572121914272e-7],"t":[0.6693250750338766,-4.553758535252861e-7],"R":0.10934577907756106,"T":0.895992112138624,"powerTheory":[0.1111111111111111,0.8888888888888888],"K1":0.06284676069095327,"K2":0.12594347903020323},"checks":[{"name":"Reflection · continuum","observed":-0.330674733049774,"imag":1.4748572121914272e-7,"expected":-0.3333333333333333,"unit":"1","error":0.00265860028765018,"relative":0.00797580086295054,"tolerance":0.01,"passed":true},{"name":"Transmission · continuum","observed":0.6693250750338766,"imag":-4.553758535252861e-7,"expected":0.6666666666666666,"unit":"1","error":0.002658408406212114,"relative":0.003987612609318171,"tolerance":0.01,"passed":true},{"name":"R + T · continuum flux","observed":1.005337891216185,"imag":0,"expected":1,"unit":"1","error":0.005337891216184998,"relative":0.005337891216184998,"tolerance":0.02,"passed":true},{"name":"Reflection · grid","observed":-0.330674733049774,"imag":1.4748572121914272e-7,"expected":-0.3306747928611732,"unit":"1","error":1.5915225865132448e-7,"relative":4.812954059009305e-7,"tolerance":0.003,"passed":true},{"name":"Transmission · grid","observed":0.6693250750338766,"imag":-4.553758535252861e-7,"expected":0.6693252071388267,"unit":"1","error":4.741506994745613e-7,"relative":7.084010798000863e-7,"tolerance":0.003,"passed":true}],"warnings":[],"frames":[],"ms":13.269998000000001,"id":"schneider-01-1","kind":"simulation"},{"p":{"A":1,"S":0.8,"boundary":"Mur","cells":200,"eps":4,"f":599.584916,"kind":"interface","mode":4,"mu":1,"x":2},"data":{"dx":0.05,"dt":0.13342563807926086,"steps":300,"ppw":5,"incidentSpeed":0.299792458,"materialSpeed":0.149896229,"materialImpedance":188.3651567,"inc":[12.350852282597181,5.200178653279667],"refl":[-2.1253606544774004,2.4984289160912097],"trans":[-0.048162727207392994,-10.121118019327781],"r":[-0.2447690955887115,0.000004282613595182894],"t":[0.7552624285267524,0.00001592846735737341],"R":0.05991191017365656,"T":1.1408426723956877,"powerTheory":[0.1111111111111111,0.8888888888888888],"K1":0.3161002097537816,"K2":0.6709428254162533},"checks":[{"name":"Reflection · continuum","observed":-0.2447690955887115,"imag":0.000004282613595182894,"expected":-0.3333333333333333,"unit":"1","error":0.08856423784816689,"relative":0.2656927135445007,"tolerance":0.01,"passed":false},{"name":"Transmission · continuum","observed":0.7552624285267524,"imag":0.00001592846735737341,"expected":0.6666666666666666,"unit":"1","error":0.08859576329196055,"relative":0.13289364493794084,"tolerance":0.01,"passed":false},{"name":"R + T · continuum flux","observed":1.2007545825693442,"imag":0,"expected":1,"unit":"1","error":0.2007545825693442,"relative":0.2007545825693442,"tolerance":0.02,"passed":false},{"name":"Reflection · grid","observed":-0.2447690955887115,"imag":0.000004282613595182894,"expected":-0.24474958024611854,"unit":"1","error":0.00001997972411536059,"relative":0.00008163333352918976,"tolerance":0.003,"passed":true},{"name":"Transmission · grid","observed":0.7552624285267524,"imag":0.00001592846735737341,"expected":0.7552504197538814,"unit":"1","error":0.000019948100115602714,"relative":0.00002641256408980658,"tolerance":0.003,"passed":true}],"warnings":["Below 20 cells per shortest wavelength. Inspect dispersion and the continuum residual."],"frames":[],"ms":3.6930739999999957,"id":"schneider-01-2","kind":"simulation"},{"p":{"A":1,"S":0.8,"boundary":"Mur","cells":1000,"eps":1,"f":599.584916,"kind":"wave","mode":4,"mu":1,"x":2},"data":{"dx":0.01,"dt":0.026685127615852167,"steps":1500,"ppw":50,"incidentSpeed":0.299792458,"materialSpeed":0.299792458,"materialImpedance":376.7303134,"x0":2.000000000020764,"x1":3.798694265554318,"t":6.004153713566738},"checks":[{"name":"Centroid speed","observed":0.2995749861415604,"imag":0,"expected":0.299792458,"unit":"m/ns","error":0.0002174718584395663,"relative":0.0007254080369145454,"tolerance":0.0029979245799999998,"passed":true}],"warnings":[],"frames":[],"ms":3.015939000000003,"id":"schneider-01-3","kind":"simulation"},{"p":{"A":1,"S":0.8,"boundary":"PEC","cells":240,"eps":1,"f":599.584916,"kind":"cavity","mode":4,"mu":1,"x":2},"data":{"dx":0.041666666666666664,"dt":0.11118803173271735,"steps":300,"ppw":120,"incidentSpeed":0.299792458,"materialSpeed":0.299792458,"materialImpedance":376.7303134,"crossings":[4.1697226658493465,20.848613329275363]},"checks":[{"name":"Free mode frequency","observed":59.95602586404806,"imag":0,"expected":59.9584916,"unit":"MHz","error":0.0024657359519437705,"relative":0.00004112404909038389,"tolerance":0.5995849160000001,"passed":true}],"warnings":[],"frames":[],"ms":0.2596049999999934,"sweep":{"rows":[{"cells":60,"n":30,"dx":0.16666666666666666,"dt":0.4447521269308694,"t":13.342563807926082,"rms":0.0022311922558319744,"relative":0.003155382348459399,"max":0.0031380968338021176,"order":null,"ms":0.39501599999999826,"gridBytes":1936},{"cells":120,"n":60,"dx":0.08333333333333333,"dt":0.2223760634654347,"t":13.342563807926082,"rms":0.0005564823816643274,"relative":0.0007869849313713728,"max":0.0007869849313723032,"order":2.0034069146775657,"ms":1.0463440000000048,"gridBytes":3856},{"cells":240,"n":120,"dx":0.041666666666666664,"dt":0.11118803173271735,"t":13.342563807926082,"rms":0.00013903851360679633,"relative":0.0001966301516349275,"max":0.00019663015163562392,"order":2.00085144810146,"ms":0.27727099999999893,"gridBytes":7696},{"cells":480,"n":240,"dx":0.020833333333333332,"dt":0.055594015866358676,"t":13.342563807926082,"rms":0.00003475450060641804,"relative":0.000049150286111100356,"max":0.00004915028611157668,"order":2.000212844350972,"ms":0.40208700000000874,"gridBytes":15376}],"passed":true},"id":"schneider-01-4","kind":"simulation"}],"formula":[{"name":"Power conservation","method":"Symbolic rational simplification","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"1","expected":"1","passed":true},{"name":"Matched load","method":"Substitution","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"0","expected":"0","passed":true},{"name":"Low impedance limit","method":"One-sided limit","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"-1","expected":"-1","passed":true},{"name":"Pole outside domain","method":"Positive-symbol equation solve","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"[]","expected":"[]","passed":true},{"name":"Amplitude squared alone fails","method":"Exact counterexample to R + |τ|² = 1","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"5/9","expected":"5/9","passed":true},{"name":"Dimensions","method":"SymPy SI impedance ratio","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"1","expected":"1","passed":true},{"name":"Schneider continuum target","method":"Exact impedance substitution","domain":"Positive real impedances in Ω, lossless normal incidence","limit":"Continuum formulas only. Loss and discrete power normalization are excluded.","result":"-1/3","expected":"-1/3","passed":true}],"verification":{"status":"PARTIALLY REPRODUCED","targets":{"speedRelative":0.01,"reflectionAbsolute":0.01,"transmissionAbsolute":0.01,"powerAbsolute":0.02,"discreteComplexDistance":0.003,"modeFrequencyRelative":0.01,"orderMin":1.85,"orderMax":2.15,"exactTicks":0,"squareRelative":0.01},"evidence":["analytical","simulation"],"discrepancies":[{"id":"schneider-01-2","metric":"Reflection · continuum","error":0.08856423784816689,"demonstrated":"Recorded residual exceeds its fixed tolerance.","plausible":"Finite-grid dispersion and impedance sampling.","unknown":"Individual error contributions have not been isolated."},{"id":"schneider-01-2","metric":"Transmission · continuum","error":0.08859576329196055,"demonstrated":"Recorded residual exceeds its fixed tolerance.","plausible":"Finite-grid dispersion and impedance sampling.","unknown":"Individual error contributions have not been isolated."},{"id":"schneider-01-2","metric":"R + T · continuum flux","error":0.2007545825693442,"demonstrated":"Recorded residual exceeds its fixed tolerance.","plausible":"Finite-grid dispersion and impedance sampling.","unknown":"Individual error contributions have not been isolated."}],"scope":"Selected grid coefficient only. Continuum agreement is assessed separately."},"hashes":{"input":"762bf50cb1789ffd682ad5a5790712f28645f9a02515f0504fc9c292dee2c7ab","observations":"341d8230ee6601a1378e17d28d979f4436645e297a224db84d8965507bbb683e","payload":"68eb93cec99b13b3163e7c477c958592f8ef13ab351bde2f32a9086cafa3f68c"}},"liu":{"study":{"schemaVersion":"sep/1","id":"liu","title":"When priority changes feasibility","source":{"authors":"C. L. Liu & James W. Layland","year":1973,"title":"Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment","identifier":"10.1145/321738.321743","location":"JACM 20(1) · Fig. 2(a–c) and accompanying text","url":"https://doi.org/10.1145/321738.321743"},"claim":{"id":"liu-01","statement":"With periods 2 and 5 and C₁ = 1, raising C₂ to 2 preserves feasibility under rate-monotonic priority. Reversing priority causes a deadline miss.","type":"computational","equation":"Rᵢ = Cᵢ + Σⱼ∈hp(i) ⌈Rᵢ / Tⱼ⌉ Cⱼ","requires":"Compare the published feasibility pattern with the Chronos event engine, Python tick oracle and integer time-demand test.","falsifier":"Any contrary miss classification or oracle tick disagreement rejects this reproduction.","review":"manual interpretation","parameterOrigin":"Fig. 2 and its text give periods and costs. We choose integer ticks, horizon 10 and the extra overload and EDF cases. RTA is a separate modern check."},"model_spec":{"geometry":"One processor, A and B, D = T, no blocking","excitation":"Periodic releases from tick zero, B first for FP","solver":"chronos/5646a26","benchmarks":"Any contrary miss classification or oracle tick disagreement rejects this reproduction.","assumptions":["One fully preemptive processor","Independent periodic tasks with synchronous releases","Implicit deadlines, fixed costs and no blocking, jitter or overhead"],"units":{"policy":"enum","cost":"ticks","periodA":"ticks","periodB":"ticks","costA":"ticks","horizon":"ticks"},"parameters":[{"policy":"RM","cost":1,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"RM","cost":2,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"RM","cost":3,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"FP","cost":1,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"FP","cost":2,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"EDF","cost":2,"periodA":2,"periodB":5,"costA":1,"horizon":10},{"policy":"EDF","cost":3,"periodA":2,"periodB":5,"costA":1,"horizon":10}]},"limitations":["One hyperperiod of integer releases, drained to completion. No hardware timing.","An example cannot establish optimality. The RM utilization bound is sufficient only. EDF is an extension."],"hypothesis":"How much blocking suffices to break feasibility at U = 0.9? Design a lock workload and test it outside the independent-task theorem."},"execution":{"commit":"624230e522d094ea8342391dd35fe1ca59703340","files":{"field-lab/run.cjs":"bf313035fcb8f863ec2fcffa9c151f1806a07f022a753287fc08088940eaa051","field-lab/yee.js":"e890f0a46510a452b3f932363554adb139a8dea9805a2b369a095cc5d828514d","formulas.py":"236fc62e6081565d64aafcc8e8862be600a87108d7ed12f962d98a8efe9b92bd","ingest.py":"38832ecd3fe8f169e83ea08851bc4e5d3765949e521d514046889e08c5ba7d48","journal.py":"8a1ba5c7d8ba32ce54133483aa9130c85abfb7fa0e09deed04d15c1e8e868663","protocol.py":"9782e14e2c5d278a95cf6d5689ed3b54e5cd1d70ed6899c123060386d39c1a45","requirements.lock":"0cb2c6e5ab562b2a88d06af4dc580f0050c89ee5d05cb79046e694520d20c677","studies/criteria.json":"af09596df320cefd4a28450dc80b1e4d481701654f7058d53cf12432c4fb80e0","studies/liu/model_spec.yaml":"ab1ac767601d28b9dfd43bfb8c65f7f0205b04b28ef352f599201d4a3c8e1f36","studies/schneider/model_spec.yaml":"b010e3b468db60f9fc0de8c9909a15fd20e1707613c408f60c4e742837f79f05","study.py":"ce3bd1e3a74496e7510ae868a9f1869d74b6c1da3ce91770403de7e9e73afe7e","vendor/agent_trace/__init__.py":"856fcc0d3117d6c02cbc04534544914f6267993f331e0f99c98c90ee9b9aefdd","vendor/agent_trace/contracts.py":"cecd86d2ec6b816c3f5e2910f3109d7762c795946a8321ac611ba135ba7983bb","vendor/agent_trace/storage.py":"87919af162ead91141f125ac68ae5609c6da3d0dce1161617ab7a7b1a6ea4404","vendor/chronos/cli/run.mjs":"7fc3da2d914770ae178a012e1da134721d6a3f5b3e05ec4b26f4175aa7f5afcb","vendor/chronos/packages/scheduler-core/src/analysis.ts":"eca004afcf9184c91401fff86f1384ee6cfbf52b7f77c01efad149ce2146cddb","vendor/chronos/packages/scheduler-core/src/simulate.ts":"de3933bed99abccc29e0de8dbaefcc1b3233a022d43c93c8d654c863c93b53aa","vendor/chronos/packages/scheduler-core/src/types.ts":"c2b0f2ebe952fdf10dd1d9c107eaa9ca1ad7716f2210f93738fb60538a8ab99e","vendor/chronos/packages/scheduler-core/src/validate.ts":"687b32e695d9361363d0c64a1d9800b0b2f00f391f488d4e98484115d7bd7c2f","vendor/chronos/tests/oracle.py":"543a3e311b25ba787a0232b3955e261f890fe7b733d954670a1cc84a10ca6905","vendor/neil/cst_runner.py":"f413b6d7a6a92e6963df491dbf20d884344a7adad042765200770c81b6d53e34","vendor/neil/falsify_template.py":"eada22efcde8551a5f75ba8b15ab96a3711a0e17dae443ca326fe2cb93e96223","vendor/neil/paper_compare.py":"42fe11e5eb6c359c9edb95cdf5cae2069c921d9c7ed82c6240857307c34fbe5b"},"runtime":{"python":"3.12.16","node":"v24.22.3","sympy":"1.14.0","pydantic":"2.13.4","mpmath":"1.3.0"},"started":"2026-12-05T07:37:22.822694+00:00","seconds":0.15486164300091332,"seed":null,"state":"SUCCEEDED","trace":{"schema":"science-trace/1","input":"aafd155c62d172711cd5f89b441094019b7b1fae1f5ea12a54bc09810e41f4d0","provider":"local deterministic","events":[{"calls":0,"code":"opened","operation":"read local specification","parent":null,"seq":1,"stage":"state","state":"PENDING","tokens":0,"tool":null,"hash":"b538187d940346d79a09500e3884ef8d8789134af6b904fdb43653b440d24f2c"},{"calls":0,"code":"started","operation":"read local specification","parent":1,"seq":2,"stage":"state","state":"RUNNING","tokens":0,"tool":null,"hash":"6133e58158054a0d42e9da182b2b8c4ff25070d19bd4dc7f8d0c8c352f9589cf"},{"calls":0,"code":"valid_observation","operation":"validate extraction","parent":2,"seq":3,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"6f0066ec0d9762f7a9654fbd3c94e54412092a5a9a8275c0b4cc3dd45b89d704"},{"calls":0,"code":"valid_observation","operation":"check formula","parent":3,"seq":4,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"4f8e10f9ae256d90f308147f2c8dd30e06b518eac5e4c82f252dbb2f3f4a3f97"},{"calls":0,"code":"begin_plan","operation":"compile experiment","parent":4,"seq":5,"stage":"runtime","state":"RUNNING","tokens":0,"tool":null,"hash":"21a08c2b577ee34faa46aadeb1d8f363cf918703a5a54cc85348ef7b4453badd"},{"calls":0,"code":"allow_read","operation":"authorize backend","parent":5,"seq":6,"stage":"policy","state":"RUNNING","tokens":0,"tool":null,"hash":"402e1174db25b4df23dd613f9f03cede2ebde549efb95229ab6e681d6106da6f"},{"calls":0,"code":"await_tool","operation":"execute solver","parent":6,"seq":7,"stage":"state","state":"WAITING_TOOL","tokens":0,"tool":null,"hash":"b18e1ec21e999557ce00633d6340a8ff1d3df28bff3620cd72e46dbae56a66df"},{"calls":1,"code":"dispatch","operation":"execute solver","parent":7,"seq":8,"stage":"tool","state":"WAITING_TOOL","tokens":0,"tool":null,"hash":"db99c6befae1cd5b87166382c7da97934c9309d85790892a42d4e5ce2ee17e06"},{"calls":1,"code":"resume","operation":"execute solver","parent":8,"seq":9,"stage":"state","state":"RUNNING","tokens":0,"tool":null,"hash":"41466ab8ca5afc0371628e98991debb68963b9b943df736703a922fd58db13d0"},{"calls":1,"code":"valid_observation","operation":"parse observations","parent":9,"seq":10,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"3c5036b6e9b6af028f02d278148167213bce96ca7c49e0a037883c3369470c37"},{"calls":1,"code":"evidence_present","operation":"compare evidence","parent":10,"seq":11,"stage":"validator","state":"RUNNING","tokens":0,"tool":null,"hash":"86e0105d1ad071e1f67f626029391b6583a26ce5d987be0c7aec9421f2c6373b"},{"calls":1,"code":"complete","operation":"assemble manifest","parent":11,"seq":12,"stage":"state","state":"SUCCEEDED","tokens":0,"tool":null,"hash":"8632b3583d61f49cd9627553fa3b7f17efde303ed83fde7990af952c24eb1dab"}]}},"observations":[{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":1,"D":5,"offset":0,"priority":1}],"policy":"RM","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":2,"start":1,"executed":1,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":6,"start":5,"executed":1,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":1,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":2,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by RM at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":6,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by RM at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by RM at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"A","seq":1},{"start":1,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":4,"id":null,"seq":null},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":6,"id":"B","seq":2},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":8,"id":null,"seq":null},{"start":8,"end":9,"id":"A","seq":5}],"end":9,"misses":0,"preemptions":0,"busy":7,"analysis":{"utilization":0.7,"rmBound":0.8284271247461901,"rmTest":"sufficient","edfTest":"feasible","rta":[{"id":"A","D":2,"status":"within","value":1,"steps":[1]},{"id":"B","D":5,"status":"within","value":2,"steps":[1,2]}],"rtaNote":"Independent critical-instant bound; fixed offsets can be less demanding."}},"oracle":[7,9,0,2],"id":"liu-01-1","kind":"simulation","expectedMiss":false},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":2,"D":5,"offset":0,"priority":1}],"policy":"RM","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":4,"start":1,"executed":2,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":8,"start":5,"executed":2,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":1,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"preempt","taskId":"B","seq":1,"reason":"CPU reassigned to A#2."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":3,"event":"resume","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":4,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by RM at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"preempt","taskId":"B","seq":2,"reason":"CPU reassigned to A#4."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by RM at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":7,"event":"resume","taskId":"B","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":8,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by RM at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"A","seq":1},{"start":1,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":4,"id":"B","seq":1},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":6,"id":"B","seq":2},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":8,"id":"B","seq":2},{"start":8,"end":9,"id":"A","seq":5}],"end":9,"misses":0,"preemptions":2,"busy":9,"analysis":{"utilization":0.9,"rmBound":0.8284271247461901,"rmTest":"inconclusive","edfTest":"feasible","rta":[{"id":"A","D":2,"status":"within","value":1,"steps":[1]},{"id":"B","D":5,"status":"within","value":4,"steps":[2,3,4]}],"rtaNote":"Independent critical-instant bound; fixed offsets can be less demanding."}},"oracle":[7,9,0,2],"id":"liu-01-2","kind":"simulation","expectedMiss":false},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":3,"D":5,"offset":0,"priority":1}],"policy":"RM","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":6,"start":1,"executed":3,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":11,"start":7,"executed":3,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":1,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"preempt","taskId":"B","seq":1,"reason":"CPU reassigned to A#2."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":3,"event":"resume","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"preempt","taskId":"B","seq":1,"reason":"CPU reassigned to A#3."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by RM at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_missed","taskId":"B","seq":1,"reason":"Absolute deadline reached with unfinished work."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"resume","taskId":"B","seq":1,"reason":"Selected by RM at this scheduling instant."},{"time":6,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by RM at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":7,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"preempt","taskId":"B","seq":2,"reason":"CPU reassigned to A#5."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by RM at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."},{"time":9,"event":"resume","taskId":"B","seq":2,"reason":"Selected by RM at this scheduling instant."},{"time":10,"event":"deadline_missed","taskId":"B","seq":2,"reason":"Absolute deadline reached with unfinished work."},{"time":10,"event":"deadline_met","taskId":"A","seq":5,"reason":"Job already completed by its deadline."},{"time":11,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"A","seq":1},{"start":1,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":4,"id":"B","seq":1},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":6,"id":"B","seq":1},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":8,"id":"B","seq":2},{"start":8,"end":9,"id":"A","seq":5},{"start":9,"end":11,"id":"B","seq":2}],"end":11,"misses":2,"preemptions":3,"busy":11,"analysis":{"utilization":1.1,"rmBound":0.8284271247461901,"rmTest":"inconclusive","edfTest":"over capacity","rta":[{"id":"A","D":2,"status":"within","value":1,"steps":[1]},{"id":"B","D":5,"status":"exceeds","value":6,"steps":[3,5,6]}],"rtaNote":"Independent critical-instant bound; fixed offsets can be less demanding."}},"oracle":[7,11,2,2],"id":"liu-01-3","kind":"simulation","expectedMiss":true},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":1,"D":5,"offset":0,"priority":1}],"policy":"FP","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":2,"start":1,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":6,"start":5,"executed":1,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by FP at this scheduling instant."},{"time":1,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by FP at this scheduling instant."},{"time":2,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by FP at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by FP at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by FP at this scheduling instant."},{"time":6,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by FP at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by FP at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"B","seq":1},{"start":1,"end":2,"id":"A","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":4,"id":null,"seq":null},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":6,"id":"B","seq":2},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":8,"id":null,"seq":null},{"start":8,"end":9,"id":"A","seq":5}],"end":9,"misses":0,"preemptions":0,"busy":7,"analysis":{"utilization":0.7,"rmBound":0.8284271247461901,"rmTest":"outside assumptions","edfTest":"feasible","rta":[{"id":"B","D":5,"status":"within","value":1,"steps":[1]},{"id":"A","D":2,"status":"within","value":2,"steps":[1,2]}],"rtaNote":"Independent critical-instant bound; fixed offsets can be less demanding."}},"oracle":[7,9,0,2],"id":"liu-01-4","kind":"simulation","expectedMiss":false},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":2,"D":5,"offset":0,"priority":1}],"policy":"FP","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":4,"start":3,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":8,"start":7,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":2,"start":0,"executed":2,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":7,"start":5,"executed":2,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by FP at this scheduling instant."},{"time":2,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":2,"event":"deadline_missed","taskId":"A","seq":1,"reason":"Absolute deadline reached with unfinished work."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by FP at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":3,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by FP at this scheduling instant."},{"time":4,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by FP at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by FP at this scheduling instant."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":7,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":7,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by FP at this scheduling instant."},{"time":8,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by FP at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":1},{"start":3,"end":4,"id":"A","seq":2},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":7,"id":"B","seq":2},{"start":7,"end":8,"id":"A","seq":4},{"start":8,"end":9,"id":"A","seq":5}],"end":9,"misses":1,"preemptions":0,"busy":9,"analysis":{"utilization":0.9,"rmBound":0.8284271247461901,"rmTest":"outside assumptions","edfTest":"feasible","rta":[{"id":"B","D":5,"status":"within","value":2,"steps":[2]},{"id":"A","D":2,"status":"exceeds","value":3,"steps":[1,3]}],"rtaNote":"Independent critical-instant bound; fixed offsets can be less demanding."}},"oracle":[7,9,1,2],"id":"liu-01-5","kind":"simulation","expectedMiss":true},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":2,"D":5,"offset":0,"priority":1}],"policy":"EDF","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":5,"start":4,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":9,"start":8,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":4,"start":1,"executed":2,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":8,"start":5,"executed":2,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":1,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"preempt","taskId":"B","seq":1,"reason":"CPU reassigned to A#2."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by EDF at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":3,"event":"resume","taskId":"B","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":4,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":4,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by EDF at this scheduling instant."},{"time":5,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by EDF at this scheduling instant."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"preempt","taskId":"B","seq":2,"reason":"CPU reassigned to A#4."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by EDF at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":7,"event":"resume","taskId":"B","seq":2,"reason":"Selected by EDF at this scheduling instant."},{"time":8,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":8,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by EDF at this scheduling instant."},{"time":9,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"A","seq":1},{"start":1,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":4,"id":"B","seq":1},{"start":4,"end":5,"id":"A","seq":3},{"start":5,"end":6,"id":"B","seq":2},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":8,"id":"B","seq":2},{"start":8,"end":9,"id":"A","seq":5}],"end":9,"misses":0,"preemptions":2,"busy":9,"analysis":{"utilization":0.9,"rmBound":0.8284271247461901,"rmTest":"outside assumptions","edfTest":"feasible","rta":[],"rtaNote":"Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks."}},"oracle":[7,9,0,0],"id":"liu-01-6","kind":"simulation","expectedMiss":false},{"workload":{"version":1,"tasks":[{"id":"A","T":2,"C":1,"D":2,"offset":0,"priority":2},{"id":"B","T":5,"C":3,"D":5,"offset":0,"priority":1}],"policy":"EDF","horizon":10,"unit":"ticks"},"result":{"source":"simulation","jobs":[{"id":"A","seq":1,"nominal":0,"release":0,"deadline":2,"finish":1,"start":0,"executed":1,"blockedFor":0},{"id":"A","seq":2,"nominal":2,"release":2,"deadline":4,"finish":3,"start":2,"executed":1,"blockedFor":0},{"id":"A","seq":3,"nominal":4,"release":4,"deadline":6,"finish":6,"start":5,"executed":1,"blockedFor":0},{"id":"A","seq":4,"nominal":6,"release":6,"deadline":8,"finish":7,"start":6,"executed":1,"blockedFor":0},{"id":"A","seq":5,"nominal":8,"release":8,"deadline":10,"finish":11,"start":10,"executed":1,"blockedFor":0},{"id":"B","seq":1,"nominal":0,"release":0,"deadline":5,"finish":5,"start":1,"executed":3,"blockedFor":0},{"id":"B","seq":2,"nominal":5,"release":5,"deadline":10,"finish":10,"start":7,"executed":3,"blockedFor":0}],"events":[{"time":0,"event":"release","taskId":"A","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"release","taskId":"B","seq":1,"reason":"Job enters the ready queue."},{"time":0,"event":"dispatch","taskId":"A","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":1,"event":"finish","taskId":"A","seq":1,"reason":"Execution budget exhausted."},{"time":1,"event":"dispatch","taskId":"B","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":2,"event":"deadline_met","taskId":"A","seq":1,"reason":"Job already completed by its deadline."},{"time":2,"event":"release","taskId":"A","seq":2,"reason":"Job enters the ready queue."},{"time":2,"event":"preempt","taskId":"B","seq":1,"reason":"CPU reassigned to A#2."},{"time":2,"event":"dispatch","taskId":"A","seq":2,"reason":"Selected by EDF at this scheduling instant."},{"time":3,"event":"finish","taskId":"A","seq":2,"reason":"Execution budget exhausted."},{"time":3,"event":"resume","taskId":"B","seq":1,"reason":"Selected by EDF at this scheduling instant."},{"time":4,"event":"deadline_met","taskId":"A","seq":2,"reason":"Job already completed by its deadline."},{"time":4,"event":"release","taskId":"A","seq":3,"reason":"Job enters the ready queue."},{"time":5,"event":"finish","taskId":"B","seq":1,"reason":"Execution budget exhausted."},{"time":5,"event":"deadline_met","taskId":"B","seq":1,"reason":"Job already completed by its deadline."},{"time":5,"event":"release","taskId":"B","seq":2,"reason":"Job enters the ready queue."},{"time":5,"event":"dispatch","taskId":"A","seq":3,"reason":"Selected by EDF at this scheduling instant."},{"time":6,"event":"finish","taskId":"A","seq":3,"reason":"Execution budget exhausted."},{"time":6,"event":"deadline_met","taskId":"A","seq":3,"reason":"Job already completed by its deadline."},{"time":6,"event":"release","taskId":"A","seq":4,"reason":"Job enters the ready queue."},{"time":6,"event":"dispatch","taskId":"A","seq":4,"reason":"Selected by EDF at this scheduling instant."},{"time":7,"event":"finish","taskId":"A","seq":4,"reason":"Execution budget exhausted."},{"time":7,"event":"dispatch","taskId":"B","seq":2,"reason":"Selected by EDF at this scheduling instant."},{"time":8,"event":"deadline_met","taskId":"A","seq":4,"reason":"Job already completed by its deadline."},{"time":8,"event":"release","taskId":"A","seq":5,"reason":"Job enters the ready queue."},{"time":10,"event":"finish","taskId":"B","seq":2,"reason":"Execution budget exhausted."},{"time":10,"event":"deadline_met","taskId":"B","seq":2,"reason":"Job already completed by its deadline."},{"time":10,"event":"deadline_missed","taskId":"A","seq":5,"reason":"Absolute deadline reached with unfinished work."},{"time":10,"event":"dispatch","taskId":"A","seq":5,"reason":"Selected by EDF at this scheduling instant."},{"time":11,"event":"finish","taskId":"A","seq":5,"reason":"Execution budget exhausted."}],"segments":[{"start":0,"end":1,"id":"A","seq":1},{"start":1,"end":2,"id":"B","seq":1},{"start":2,"end":3,"id":"A","seq":2},{"start":3,"end":5,"id":"B","seq":1},{"start":5,"end":6,"id":"A","seq":3},{"start":6,"end":7,"id":"A","seq":4},{"start":7,"end":10,"id":"B","seq":2},{"start":10,"end":11,"id":"A","seq":5}],"end":11,"misses":1,"preemptions":1,"busy":11,"analysis":{"utilization":1.1,"rmBound":0.8284271247461901,"rmTest":"outside assumptions","edfTest":"over capacity","rta":[],"rtaNote":"Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks."}},"oracle":[7,11,1,0],"id":"liu-01-7","kind":"simulation","expectedMiss":true}],"formula":[{"name":"Above sufficient bound","method":"Exact radical comparison","domain":"Two periodic independent tasks, D = T","limit":"Only the trace and response-time test establish this example.","result":"True","expected":"True","passed":true},{"name":"Response of B","method":"Substitution at the least fixed point from 2 → 3 → 4","domain":"T=(2,5), C=(1,2), A higher priority","limit":"No blocking or release jitter.","result":"4","expected":"4","passed":true},{"name":"Utilization dimension","method":"SymPy SI cost/period ratio","domain":"Both measured in the same clock","limit":"Does not verify clock calibration.","result":"1","expected":"1","passed":true}],"verification":{"status":"REPRODUCED UNDER STATED CONDITIONS","targets":{"speedRelative":0.01,"reflectionAbsolute":0.01,"transmissionAbsolute":0.01,"powerAbsolute":0.02,"discreteComplexDistance":0.003,"modeFrequencyRelative":0.01,"orderMin":1.85,"orderMax":2.15,"exactTicks":0,"squareRelative":0.01},"evidence":["analytical","simulation"],"discrepancies":[],"scope":"Selected integer cases only. EDF is an extension."},"hashes":{"input":"aafd155c62d172711cd5f89b441094019b7b1fae1f5ea12a54bc09810e41f4d0","observations":"006641156b37ab7df2de3f199d0fe788de0eba5fd9ab0c5bd0ec5431260f84ca","payload":"f55b4d72150be5432d03b283f41168bd5bb1ee26a70b6a653f2d66792e7dd48e"}},"evaluation":{"kind":"synthetic","study":"leakage-demo","reference":"ce93a8b5dc2c0f2e5efb560b770f641b372db230","script":"0bfefb6becaa7014b8af2d769c07e0570b7eced85e63e822794982aaf74797c4","started":"2026-12-05T07:37:26.585340+00:00","seconds":0.3860925619992486,"verification":{"scenario":"leakage-demo","metrics":72,"thresholds":1818,"bins":144,"identical_audit_rows":720,"output_hashes":6},"manifest":{"config":{"audit_weeks":6,"bootstrap":200,"event_intercept":-2.3,"name":"leakage-demo","schema":1,"seed":1401,"shift_week":22,"units":120,"weeks":40},"dataset":{"excluded_feature":"event_receipt","features":["temperature","duty","season_sin","season_cos","unit_code"],"license":"Private original synthetic fixture. No outbound license assigned.","missing_temperature":396,"positives":979,"provenance":"Generator v1; fictional machine telemetry.","rows":4800,"sha256":"1369601ab2ec3d4cfea8f0600c1d5b69267571760bc84fe942870d286f2963fc","units":120},"design":{"bootstrap_seed":1442,"fn_cost":4,"fp_cost":1,"interval":"95% device-cluster percentile bootstrap, conditional on fitted model and calendar window","label_horizon_days":7,"probability_bins":8,"threshold":0.2,"threshold_grid":101},"environment":{"PyYAML":"6.0.3","evaluation-lab":"1.0.0","joblib":"1.5.3","numpy":"2.3.5","python":"3.12.16","scikit-learn":"1.8.0","scipy":"1.17.0","threadpoolctl":"3.6.0"},"files":{"dataset-card.md":"a5d59d881a411738347be612d8ca3b05c3d40bbe0c4a4bd48e8e7cca6dfc373e","index.html":"fc1065d83c8013d0f72dfcefb3ee020c55b80eeffae8f1bba6a26ff75d0294f7","membership.json":"4a2a28791a28ea68cb084beb54f0ac910686dc4ae9a12f4ea6753985971ab2b8","model-card.md":"755d7c452ea98c9654e67fb15c3f1a36ce36c77c19dcb272336dc1519cc7aa13","predictions.json":"e104773a99a369fd517192b6036a76e7368b20459486a5ad08c6aec3cd03282e","report.json":"75a85cfd4baee31c94d720b8579f5ac84cf2dfd597caead1b6a39ae1b5046ff7"},"report_sha256":"9dbeaa64ea6ceb3b7ff80824b2558ca755c5dec24e2f76382cecef6904d2b767","schema":1,"splits":{"group":{"roles":{"audit":{"first_day":238,"last_day":273,"last_label_day":280,"n":720,"positives":130,"row_sha256":"38b7e18abac25be604dae427c339d424afa6d9a48b003dc18899e16beb20066c","units":120},"calibration":{"first_day":0,"last_day":231,"last_label_day":238,"n":816,"positives":166,"row_sha256":"a8b859c511598c54e72941c670e8bcca55754120a970fa32cbabc050f9aa374b","units":24},"test":{"first_day":0,"last_day":231,"last_label_day":238,"n":816,"positives":155,"row_sha256":"e38d04fb6ceb2808b3a9b797dccadd0e760e53dc65a15b90e0e696f5e79d398f","units":24},"train":{"first_day":0,"last_day":231,"last_label_day":238,"n":2448,"positives":528,"row_sha256":"67b77fe64b403a44aa765212b43de7458272732af0ebd977919f39f1f5a58803","units":72}},"seen_units_audit":72,"seen_units_test":0,"train_after_test_start":2448},"random":{"roles":{"audit":{"first_day":238,"last_day":273,"last_label_day":280,"n":720,"positives":130,"row_sha256":"38b7e18abac25be604dae427c339d424afa6d9a48b003dc18899e16beb20066c","units":120},"calibration":{"first_day":0,"last_day":231,"last_label_day":238,"n":816,"positives":170,"row_sha256":"8aec1f710d7b40d8245afcfc19dcfcafd7c9c1f38e3f759271e1801f79311592","units":120},"test":{"first_day":0,"last_day":231,"last_label_day":238,"n":816,"positives":166,"row_sha256":"8530d03952310671a9f45736bcb7d04eb1e6cde2154db89e51043ab993d841aa","units":120},"train":{"first_day":0,"last_day":231,"last_label_day":238,"n":2448,"positives":513,"row_sha256":"0c0da80f26053005be608b91e8a0b6c4a92d6ecd6469caa4195e628b2270aa72","units":120}},"seen_units_audit":120,"seen_units_test":120,"train_after_test_start":2448},"temporal":{"roles":{"audit":{"first_day":238,"last_day":273,"last_label_day":280,"n":720,"positives":130,"row_sha256":"38b7e18abac25be604dae427c339d424afa6d9a48b003dc18899e16beb20066c","units":120},"calibration":{"first_day":140,"last_day":182,"last_label_day":189,"n":840,"positives":148,"row_sha256":"508564b0a20d89c25395b204589ab618aee87ad9e38a1f532ed07a6be01a1748","units":120},"test":{"first_day":189,"last_day":231,"last_label_day":238,"n":840,"positives":137,"row_sha256":"2597b97f2b54634b9e85bdb5e67489f8606778a3ec208609d7092819479ed446","units":120},"train":{"first_day":0,"last_day":133,"last_label_day":140,"n":2400,"positives":564,"row_sha256":"667a54ceef135e75b466826e0b3e61cea10fe95ead9ade30f14983c147962969","units":120}},"seen_units_audit":120,"seen_units_test":120,"train_after_test_start":0}}},"metrics":{"group":[{"ci":[0.6200928261067976,0.7126262217872291],"valid_draws":200,"value":0.6641745156410132},{"ci":[0.4652757039036517,0.5947450406376646],"valid_draws":200,"value":0.5270925684485006},{"ci":[0.1477664517368914,0.1905526729533398],"valid_draws":200,"value":0.1677383654433817},{"ci":[0.14982271123984006,0.1907997361088427],"valid_draws":200,"value":0.16942572873749162}],"random":[{"ci":[0.7263182466528327,0.8119030651246444],"valid_draws":200,"value":0.770064874884152},{"ci":[0.5118504780948219,0.6368520189058013],"valid_draws":200,"value":0.5790612777053455},{"ci":[0.14530617401719373,0.18805699741080897],"valid_draws":200,"value":0.16517654418733166},{"ci":[0.13862382980492077,0.180375652761926],"valid_draws":200,"value":0.15856689795925163}],"temporal":[{"ci":[0.42686585011256717,0.5385493753559552],"valid_draws":200,"value":0.4875974706938979},{"ci":[0.4275740402987667,0.5445776794756839],"valid_draws":200,"value":0.4889960886571056},{"ci":[0.18740832897992427,0.24563769891506707],"valid_draws":200,"value":0.21700687845909528},{"ci":[0.12997309875460036,0.17272854161815404],"valid_draws":200,"value":0.14970182506907345}]},"targets":{"random":[0.7701,0.5791,0.1652,0.1586],"temporal":[0.4876,0.489,0.217,0.1497],"group":[0.6642,0.5271,0.1677,0.1694]},"errors":{"group":[0.0000254843589868603,0.000007431551499403888,0.00003836544338170489,0.000025728737491625964],"random":[0.00003512511584802258,0.00003872229465440302,0.000023455812668354836,0.00003310204074835621],"temporal":[0.0000025293061020614793,0.000003911342894402647,0.0000068784590952775115,0.0000018250690734522568]},"tolerance":0.00005,"passed":true},"locality":{"date":"2026-12-05T07:49:41.523Z","ms":0.18665700000000385,"version":"v24.22.3","rows":[{"lines":4,"block":1,"addresses":[0,1,2,3,0,1,2,3],"expected":4,"hits":4,"accesses":[{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":false,"evicted":null,"tags":[0,null,null,null]},{"address":1,"blockNumber":1,"index":1,"tag":0,"hit":false,"evicted":null,"tags":[0,0,null,null]},{"address":2,"blockNumber":2,"index":2,"tag":0,"hit":false,"evicted":null,"tags":[0,0,0,null]},{"address":3,"blockNumber":3,"index":3,"tag":0,"hit":false,"evicted":null,"tags":[0,0,0,0]},{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,0,0,0]},{"address":1,"blockNumber":1,"index":1,"tag":0,"hit":true,"evicted":null,"tags":[0,0,0,0]},{"address":2,"blockNumber":2,"index":2,"tag":0,"hit":true,"evicted":null,"tags":[0,0,0,0]},{"address":3,"blockNumber":3,"index":3,"tag":0,"hit":true,"evicted":null,"tags":[0,0,0,0]}]},{"lines":4,"block":4,"addresses":[0,1,2,3,0,1,2,3],"expected":7,"hits":7,"accesses":[{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":false,"evicted":null,"tags":[0,null,null,null]},{"address":1,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":2,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":3,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":1,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":2,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]},{"address":3,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,null,null,null]}]},{"lines":4,"block":1,"addresses":[0,5,0,5],"expected":2,"hits":2,"accesses":[{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":false,"evicted":null,"tags":[0,null,null,null]},{"address":5,"blockNumber":5,"index":1,"tag":1,"hit":false,"evicted":null,"tags":[0,1,null,null]},{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":true,"evicted":null,"tags":[0,1,null,null]},{"address":5,"blockNumber":5,"index":1,"tag":1,"hit":true,"evicted":null,"tags":[0,1,null,null]}]},{"lines":1,"block":4,"addresses":[0,5,0,5],"expected":0,"hits":0,"accesses":[{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":false,"evicted":null,"tags":[0]},{"address":5,"blockNumber":1,"index":0,"tag":1,"hit":false,"evicted":0,"tags":[1]},{"address":0,"blockNumber":0,"index":0,"tag":0,"hit":false,"evicted":1,"tags":[0]},{"address":5,"blockNumber":1,"index":0,"tag":1,"hit":false,"evicted":0,"tags":[1]}]}],"kind":"simulation","commit":"b14c399d65ad74205b4846aff8f81a617ce05995","files":["28f2e3949e59933f61ecbbe959e09855ac4eba8105d36be4363c95ea018153ab","793e863a8f324cddeb3063e1d2309b0645378e89a4a4e8e23d8133bdf5afcfad"]}}</script><script>const $=id=>document.getElementById(id)
+const db=JSON.parse($('archive').textContent),limits=db.schneider.verification.targets
+const git='https://github.com/jorgescu/jorgescu.github.io/blob/'
+const revision=db.schneider.execution.commit
+const link=(path,label,rev=revision)=>'<a href="'+git+rev+'/science/'+path+'">'+label+' ↗</a>'
+const pretty=v=>JSON.stringify(v,null,2)
+const escapeHTML=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const raw=(t,x)=>'<details><summary>'+t+'</summary><pre tabindex="0">'+escapeHTML(pretty(x))+'</pre></details>'
+const num=(x,d=5)=>x==null?'—':x===0?'0':Math.abs(x)<10**(-d)?x.toExponential(2):String(+x.toFixed(d))
+const dl=rows=>'<dl>'+rows.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'
+const table=(headers,rows)=>'<div class="scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const pass=b=>b==null?'Unresolved':b?'<span class="good">Pass</span>':'<span class="warn">Outside</span>'
+function matrix(checks){
+  return table(['Metric','Observed Re','Im','Reference','Unit','|Δ|','Tolerance','Check'],checks.map(x=>
+    [x.name,num(x.observed,7),num(x.imag),num(x.expected,7),x.unit,num(x.error),num(x.tolerance),pass(x.passed)]))
+}
+function save(name,value){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([typeof value==='string'?value:pretty(value)],{type:'application/octet-stream'}))
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function evidenceExport(name,input,observation,started,seconds,diff){
+  const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(x)))),i=>i.toString(16).padStart(2,'0')).join('')
+  const payload={schemaVersion:'sep-browser/1',kind:'simulation',code:revision,mode:'local browser',
+    started,seconds,engine:navigator.userAgent,seed:null,targets:limits,input,observation,diff,status:'UNEXAMINED'}
+  save(name,{...payload,inputHash:await hash(input),payloadHash:await hash(payload)})
+}
+const diff=(p,b)=>Object.fromEntries(Object.keys(p).filter(k=>p[k]!==b[k]).map(k=>[k,[b[k],p[k]]]))
+const changes=d=>Object.entries(d).map(([k,v])=>k+' '+v.join(' → ')).join(' · ')||'No parameter change'
+const pink='#ff709e',blue='#80dcd6',ink='#dedbd8',dim='#b9b6b2'
+function chart(id){
+  const el=$(id), w=el.clientWidth,h=el.clientHeight,r=Math.min(devicePixelRatio,2)
+  el.width=w*r;el.height=h*r
+  const g=el.getContext('2d')
+  g.scale(r,r)
+  function label(s,x,y,color=dim,align='center'){
+    g.font='13px monospace';g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y)
+  }
+  function line(x1,y1,x2,y2,col='#343437',dash=[],size=1){
+    g.strokeStyle=col;g.lineWidth=size;g.beginPath();g.setLineDash(dash);g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])
+  }
+  return {g,w,h,label,line}
+}
+function palette(v){
+  const a=Math.min(1,Math.abs(v))
+  return [19+(v>0?235:63)*a,20+(v>0?65:183)*a,25+(v>0?116:176)*a]
+}
+const buttons=(opts,sel,cls='')=>opts.map((s,i)=>'<button class="'+cls+'" data-id="'+i+'" aria-pressed="'+(sel===i)+'">'+s+'</button>').join('')
+function bind(id,fn){
+  $(id).onclick=e=>{let b=e.target.closest('[data-id]');if(b){const i=+b.dataset.id;fn(i);$(id)?.querySelector('[data-id="'+i+'"]')?.focus({preventScroll:true})}}
+}
+function tabs(names,i,fn){
+  $('tabs').innerHTML=buttons(names.map((n,j)=>'<span class="n">0'+(j+1)+'</span>'+n),i)
+  bind('tabs',fn)
+}
+const stat=(label,id)=>'<div class="stat"><small>'+label+'</small><output id="'+id+'"></output></div>'
+function lens(values){
+  const names=['Claim','Origin','Assumptions','Equation','Parameters','Experiment','Method','Cross-check','Falsifier','Still unknown']
+  return dl(names.map((s,i)=>[s,values[i]]))
+}
+const refLink=s=>'<a href="'+s.url+'">'+s.authors+' · '+s.year+' ↗</a> · '+s.location
+
+;
+// E_y at (i,n), h = Z0 H_z at (i+1/2,n-1/2); lengths in m, times in ns.
+const Field = (() => {
+  const c=0.299792458, Z=376.7303134, L=10, pi=Math.PI
+  const base={kind:'interface', cells:1000, S:0.8, eps:4, mu:1, A:1, f:599.584916, x:2, boundary:'Mur', mode:4}
+  function validate(p) {
+    if(!p || Object.keys(p).sort().join()!==Object.keys(base).sort().join()) throw Error('Missing or unexpected parameter')
+    for(const [key,lo,hi] of [['S',.45,1],['cells',60,1200],['eps',1,9],['mu',1,4],
+          ['A',.01,10],['f',100,900],['x',1.8,3],['mode',2,10]]){
+      if(!Number.isFinite(p[key])||p[key]<lo||p[key]>hi)
+        throw Error(key==='S'?'CFL requires vₘₐₓ Δt / Δx ≤ 1. The run budget also requires S ≥ 0.45.':key+' must be between '+lo+' and '+hi)
+    }
+    if(!Number.isInteger(p.mode)||p.cells%2)throw Error('Use an even grid and an integer mode.')
+    if(!['interface','wave','cavity'].includes(p.kind)||!['Mur','PEC'].includes(p.boundary))throw Error('Unknown geometry or boundary')
+    if(p.kind==='cavity'&&p.boundary!=='PEC') throw Error('A closed cavity requires two PEC walls.')
+    if(p.kind!=='cavity' && c*1000/(p.f*Math.sqrt(p.eps*p.mu))*p.cells/L<4)
+      throw Error('Fewer than four cells per shortest carrier wavelength. Refine the mesh or lower the frequency.')
+    return p
+  }
+  function grid(p){
+    const {cells:N,eps,mu,S,A,f,x,mode}=validate(p)
+    const jump=p.kind==='interface', standing=p.kind==='cavity', q=Math.sqrt(eps*mu)
+    const dx=L/N, v=c/(jump?1:q), dt=dx*S/v, D=c*dt/dx, z=Math.sqrt(mu/eps)
+    const E=new Float64Array(N+1), h=new Float64Array(N)
+    const a=E.slice(), b=h.slice()
+    const k=standing?mode*pi/L:2*pi*f/1000/v
+    const pulse=d=>A*Math.exp(-.5*(d/.42)**2)*Math.cos(k*d)
+    for(let i=0;i<=N;i++){
+      a[i]=D/(jump&&i<=N/2?(i===N/2?(1+eps)/2:1):eps)
+      E[i]=standing?A*Math.sin(k*i*dx):pulse(i*dx-x)
+      if(i===N)break
+      b[i]=D/(jump&&i<N/2?1:mu)
+      h[i]=standing?A/z*Math.cos(k*(i+.5)*dx)*S*Math.sin(k*dx/2):
+        pulse((i+.5)*dx+v*dt/2-x)/(jump?1:z)
+    }
+    if(p.boundary==='PEC')E[0]=E[N]=0
+    const left=(S-1)/(S+1), right=(D/q-1)/(D/q+1)
+    function step(){
+      const e0=E[0],e1=E[1],en=E[N],em=E[N-1]
+      for(let i=0;i<N;i++)h[i]-=b[i]*(E[i+1]-E[i])
+      for(let i=1;i<N;i++)E[i]-=a[i]*(h[i]-h[i-1])
+      if(p.boundary==='Mur'){
+        E[0]=e1+left*(E[1]-e0)
+        E[N]=em+right*(E[N-1]-en)
+      }
+    }
+    function snapshot(n){
+      // Average the previous and next magnetic half steps, then adjacent faces.
+      const face=h.map((t,i)=>(t-.5*b[i]*(E[i+1]-E[i]))/Z)
+      const H=E.map((_,i)=>i===0?face[0]:i===N?face[N-1]:(face[i]+face[i-1])/2)
+      return {n,t:n*dt,E:E.slice(),H}
+    }
+    return {step,snapshot,E,h,dt,dx,v,z,k}
+  }
+  function centroid(E,dx){
+    let a=0,b=0
+    for(let i=0;i<E.length;i++){a+=dx*i*E[i]**2;b+=E[i]**2}
+    return a/b
+  }
+  function ratio(a,b,phase){
+    const d=b[0]**2+b[1]**2
+    if(d<1e-20)throw Error('Reference pulse has no resolvable spectral weight.')
+    const r=(a[0]*b[0]+a[1]*b[1])/d,i=(a[1]*b[0]-a[0]*b[1])/d
+    return [r*Math.cos(phase)-i*Math.sin(phase),r*Math.sin(phase)+i*Math.cos(phase)]
+  }
+  function run(p,limits,record=false){
+    const start=performance.now(),g=grid(p),{E,dx,dt,v,k,z}=g
+    const jump=p.kind==='interface',standing=p.kind==='cavity',N=p.cells
+    const ref=jump?grid({...p,eps:1,mu:1}):null
+    const steps=Math.ceil((standing?4*L/p.mode:12)/(v*dt)), mid=N/2
+    const stride=Math.ceil(steps/240),frames=[],checks=[],warnings=[]
+    const ppw=(standing?2*L/p.mode:c*1000/(p.f*Math.sqrt(p.eps*p.mu)))/dx
+    if(ppw<20)warnings.push('Below 20 cells per shortest wavelength. Inspect dispersion and the continuum residual.')
+    let data={dx,dt,steps,ppw,incidentSpeed:v,materialSpeed:c/Math.sqrt(p.eps*p.mu),materialImpedance:Z*z}
+    let zero=[],last=0,probe=Math.round(N/(2*p.mode)),u=centroid(E,dx)
+    const inc=[0,0],refl=[0,0],trans=[0,0],omega=2*pi*p.f/1000
+    function check(name,observed,expected,tolerance,unit='1',imag=0){
+      const error=Math.hypot(observed-expected,imag)
+      checks.push({name,observed,imag,expected,unit,error,relative:expected?error/Math.abs(expected):null,tolerance,passed:error<=tolerance})
+    }
+    for(let n=0;n<=steps;n++){
+      if(record&&(n%stride===0||n===steps))frames.push(g.snapshot(n))
+      if(jump&&v*n*dt<=5-p.x+2.4){
+        const a=Math.cos(omega*n*dt), b=-Math.sin(omega*n*dt)
+        const add=(pair,e)=>{pair[0]+=a*e;pair[1]+=b*e}
+        add(inc,ref.E[mid-1]);add(refl,E[mid-1]-ref.E[mid-1]);add(trans,E[mid+1])
+      }
+      if(standing){
+        if(last>0&&E[probe]<=0)zero.push((n-1+last/(last-E[probe]))*dt)
+        last=E[probe]
+      }
+      if(p.kind==='wave'&&n===Math.round(1.8/(v*dt))){
+        const x1=centroid(E,dx)
+        Object.assign(data,{x0:u,x1,t:n*dt})
+        check('Centroid speed',(x1-u)/(n*dt),v,v*limits.speedRelative,'m/ns')
+      }
+      if(n<steps){g.step();if(ref)ref.step()}
+    }
+    if(jump){
+      // Negative exponential DFT. Undo the two reference-plane propagation factors.
+      const K1=Math.asin(Math.sin(omega*dt/2)/p.S)
+      const K2=Math.asin(Math.sqrt(p.eps*p.mu)*Math.sin(omega*dt/2)/p.S)
+      const r=ratio(refl,inc,4*K1),t=ratio(trans,inc,2*(K1+K2))
+      const gamma=(z-1)/(z+1),tau=2*z/(z+1)
+      const R=r[0]**2+r[1]**2,T=(t[0]**2+t[1]**2)/z
+      Object.assign(data,{inc,refl,trans,r,t,R,T,powerTheory:[gamma**2,tau**2/z],K1,K2})
+      check('Reflection · continuum',r[0],gamma,limits.reflectionAbsolute,'1',r[1])
+      check('Transmission · continuum',t[0],tau,limits.transmissionAbsolute,'1',t[1])
+      check('R + T · continuum flux',R+T,1,limits.powerAbsolute)
+      if(p.mu===1){
+        const a=z*Math.cos(K1), b=Math.cos(K2)
+        check('Reflection · grid',r[0],(a-b)/(a+b),limits.discreteComplexDistance,'1',r[1])
+        check('Transmission · grid',t[0],2*a/(a+b),limits.discreteComplexDistance,'1',t[1])
+      }
+    }
+    if(standing){
+      if(zero.length<2)throw Error('Unresolved cavity frequency')
+      data.crossings=zero
+      const f=p.mode*v*1000/(2*L)
+      check('Free mode frequency',1000/(zero[1]-zero[0]),f,limits.modeFrequencyRelative*f,'MHz')
+    }
+    if(!checks.every(x=>Number.isFinite(x.error)))throw Error('Non-finite diagnostic')
+    return {p,data,checks,warnings,frames,ms:performance.now()-start}
+  }
+  function sweep(p,limits){
+    const rows=[]
+    for(const cells of [60,120,240,480]){
+      const start=performance.now(),g=grid({...p,kind:'cavity',boundary:'PEC',cells})
+      const n=cells/2, t=n*g.dt
+      for(let j=0;j<n;j++)g.step()
+      let sq=0,max=0
+      for(let i=0;i<cells;i++){
+        const d=g.E[i]-p.A*Math.sin(g.k*i*g.dx)*Math.cos(g.k*g.v*t)
+        sq+=d*d;max=Math.max(max,Math.abs(d))
+      }
+      const rms=Math.sqrt(sq/cells),relative=rms/(p.A/Math.SQRT2), prev=rows.at(-1)
+      const order=prev&&Math.min(prev.relative,relative)>1e-12?Math.log2(prev.relative/relative):null
+      rows.push({cells,n,dx:g.dx,dt:g.dt,t,rms,relative,max,order,ms:performance.now()-start,gridBytes:(4*cells+2)*8})
+    }
+    const order=rows.at(-1).order
+    return {rows,passed:order===null?null:order>=limits.orderMin&&order<=limits.orderMax}
+  }
+  return {base,validate,grid,run,sweep,centroid,c,Z}
+})()
+if(typeof module!=='undefined')module.exports=Field
+
+;
+const Chronos=(()=>{
+                                                 
+const MAX_JOBS = 1200;
+const record = (v         )                               =>
+  !!v && typeof v === "object" && !Array.isArray(v);
+function integer(v         , lo        , hi        , label        )         {
+  if (typeof v !== "number" || !Number.isSafeInteger(v) || v < lo || v > hi)
+    throw Error(`${label} must be an integer from ${lo} to ${hi}.`);
+  return v;
+}
+function keys(v                         , allowed          ) {
+  for (const name of Object.keys(v))
+    if (!allowed.includes(name))
+      throw Error("Unknown field: " + name.slice(0, 40));
+}
+function validate(input         )           {
+  if (!record(input)) throw Error("Expected a scenario object.");
+  keys(input, [
+    "version",
+    "name",
+    "policy",
+    "horizon",
+    "unit",
+    "protocol",
+    "tasks",
+  ]);
+  if (input.version !== 1) throw Error("Expected scenario version 1.");
+  const { name, unit, policy, protocol } = input;
+  if (name !== undefined && (typeof name !== "string" || name.length > 80))
+    throw Error("Name must be at most 80 characters.");
+  if (unit !== "ticks" && unit !== "us")
+    throw Error("Unit must be ticks or us.");
+  if (policy !== "FP" && policy !== "RM" && policy !== "EDF")
+    throw Error("Choose FP, RM or EDF.");
+  if (protocol !== undefined && protocol !== "plain" && protocol !== "inherit")
+    throw Error("Unknown mutex protocol.");
+  const max = 100_000_000;
+  const horizon = integer(input.horizon, 1, max, "Release horizon");
+  if (
+    !Array.isArray(input.tasks) ||
+    !input.tasks.length ||
+    input.tasks.length > 12
+  )
+    throw Error("Enter 1 to 12 tasks.");
+  const ids = new Set        ();
+  let count = 0;
+  const tasks         = input.tasks.map((t) => {
+    if (!record(t)) throw Error("Expected a task object.");
+    keys(t, ["id", "T", "C", "D", "offset", "priority", "jitter", "lock"]);
+    if (
+      typeof t.id !== "string" ||
+      !/^[A-Za-z][A-Za-z0-9_-]{0,11}$/.test(t.id) ||
+      ids.has(t.id)
+    )
+      throw Error(
+        "Use unique task IDs of 1–12 ASCII letters, digits, underscores or hyphens, starting with a letter.",
+      );
+    ids.add(t.id);
+    const T = integer(t.T, 1, max, "Period"),
+      C = integer(t.C, 1, max, "Execution"),
+      D = integer(t.D, 1, max, "Deadline");
+    const offset = integer(t.offset, 0, max, "Offset"),
+      priority = integer(t.priority, 0, 255, "Priority");
+    const task       = { id: t.id, T, C, D, offset, priority };
+    if (t.jitter !== undefined) {
+      if (!Array.isArray(t.jitter) || !t.jitter.length || t.jitter.length > 16)
+        throw Error("Jitter must contain 1–16 delays.");
+      task.jitter = t.jitter.map((v) =>
+        integer(v, 0, Math.min(T, D) - 1, "Release delay"),
+      );
+    }
+    if (t.lock !== undefined) {
+      if (!record(t.lock)) throw Error("Expected a lock object.");
+      keys(t.lock, ["at", "length"]);
+      const at = integer(t.lock.at, 0, C - 1, "Mutex entry");
+      task.lock = {
+        at,
+        length: integer(t.lock.length, 1, C - at, "Critical section"),
+      };
+    }
+    count += Math.max(0, Math.ceil((horizon - offset) / T));
+    return task;
+  });
+  if (count > MAX_JOBS)
+    throw Error("Release horizon exceeds the 1,200-job budget.");
+  return {
+    version: 1,
+    ...(name === undefined ? {} : { name }),
+    policy,
+    horizon,
+    unit,
+    ...(protocol ? { protocol } : {}),
+    tasks,
+  };
+}
+
+                                                                              
+
+                                                     
+                   
+             
+               
+                       
+                    
+                        
+  
+                                                                     
+const byId = (a        , b        ) => (a < b ? -1 : a > b ? 1 : 0);
+const tie = (a      , b      ) =>
+  a.release - b.release || byId(a.id, b.id) || a.seq - b.seq;
+// The entire external calendar is known at admission. A sorted cursor provides stable O(1) removal.
+function simulate(input         )         {
+  const s           = validate(input);
+  const work         = [],
+    calendar          = [],
+    events          = [],
+    segments            = [];
+  for (const task of s.tasks)
+    for (let seq = 1, n = task.offset; n < s.horizon; seq++, n += task.T) {
+      const j       = {
+        id: task.id,
+        seq,
+        nominal: n,
+        release: n + (task.jitter?.[(seq - 1) % task.jitter.length] ?? 0),
+        deadline: n + task.D,
+        start: -1,
+        finish: -1,
+        executed: 0,
+        blockedFor: 0,
+        task,
+        state: "future",
+        waitingSince: 0,
+        acquired: false,
+        releasedLock: false,
+      };
+      work.push(j);
+      calendar.push(
+        { at: j.release, kind: "release", job: j },
+        { at: j.deadline, kind: "deadline", job: j },
+      );
+    }
+  calendar.sort(
+    (a, b) =>
+      a.at - b.at ||
+      (a.kind === b.kind ? tie(a.job, b.job) : a.kind === "deadline" ? -1 : 1),
+  );
+  let time = 0,
+    cursor = 0,
+    done = 0,
+    misses = 0,
+    preemptions = 0,
+    busy = 0;
+  let previous              = null,
+    owner              = null;
+  const ready = new Set      (),
+    waiting = new Set      ();
+  function emit(event        , j      , reason        ) {
+    if (events.length >= 60_000)
+      throw Error("Trace exceeded the 60,000-event limit.");
+    events.push({ time, event, taskId: j.id, seq: j.seq, reason });
+  }
+  const base = (j      ) =>
+    s.policy === "FP"
+      ? j.task.priority
+      : s.policy === "RM"
+        ? j.task.T
+        : j.deadline;
+  function choose()              {
+    let donated = Infinity;
+    if (s.protocol === "inherit")
+      for (const j of waiting) donated = Math.min(donated, base(j));
+    const rank = (j      ) =>
+      j === owner ? Math.min(base(j), donated) : base(j);
+    let best              = null;
+    for (const j of ready)
+      if (
+        !best ||
+        rank(j) < rank(best) ||
+        (rank(j) === rank(best) && tie(j, best) < 0)
+      )
+        best = j;
+    return best;
+  }
+  function slice(end        , j             ) {
+    const last = segments.at(-1),
+      id = j?.id ?? null,
+      seq = j?.seq ?? null;
+    if (last && last.id === id && last.seq === seq) last.end = end;
+    else segments.push({ start: time, end, id, seq });
+  }
+  while (done < work.length) {
+    if (
+      owner &&
+      owner.executed === owner.task.lock .at + owner.task.lock .length
+    ) {
+      emit("unlock", owner, "Critical section completed.");
+      owner.releasedLock = true;
+      owner = null;
+      for (const j of waiting) {
+        j.blockedFor += time - j.waitingSince;
+        j.state = "ready";
+        ready.add(j);
+        emit("unblock", j, "Mutex is free; job can compete for dispatch.");
+      }
+      waiting.clear();
+    }
+    if (previous && previous.executed === previous.task.C) {
+      previous.finish = time;
+      previous.state = "done";
+      ready.delete(previous);
+      done++;
+      emit("finish", previous, "Execution budget exhausted.");
+      previous = null;
+    }
+    while (cursor < calendar.length && calendar[cursor].at === time) {
+      const { job: j, kind } = calendar[cursor++];
+      if (kind === "release") {
+        j.state = "ready";
+        ready.add(j);
+        emit("release", j, "Job enters the ready queue.");
+      } else if (j.state !== "done") {
+        misses++;
+        emit(
+          "deadline_missed",
+          j,
+          "Absolute deadline reached with unfinished work.",
+        );
+      } else emit("deadline_met", j, "Job already completed by its deadline.");
+    }
+    if (done === work.length) break;
+    let selected = choose();
+    while (
+      selected &&
+      selected.task.lock &&
+      !selected.acquired &&
+      selected.executed === selected.task.lock.at
+    ) {
+      if (owner) {
+        selected.state = "blocked";
+        selected.waitingSince = time;
+        ready.delete(selected);
+        waiting.add(selected);
+        emit(
+          "block",
+          selected,
+          "Mutex held by " + owner.id + "#" + owner.seq + ".",
+        );
+        if (s.protocol === "inherit" && base(selected) < base(owner))
+          emit(
+            "donation",
+            owner,
+            "Dispatch rank inherited from " +
+              selected.id +
+              "#" +
+              selected.seq +
+              ".",
+          );
+        selected = choose();
+      } else {
+        owner = selected;
+        selected.acquired = true;
+        emit("acquire", selected, "Job acquired the mutex.");
+      }
+    }
+    if (previous && previous !== selected && previous.state === "ready") {
+      preemptions++;
+      emit(
+        "preempt",
+        previous,
+        "CPU reassigned to " + selected?.id + "#" + selected?.seq + ".",
+      );
+    }
+    if (selected && previous !== selected) {
+      const first = selected.start < 0;
+      if (first) selected.start = time;
+      emit(
+        first ? "dispatch" : "resume",
+        selected,
+        "Selected by " + s.policy + " at this scheduling instant.",
+      );
+    }
+    let next = calendar[cursor]?.at ?? Infinity;
+    if (selected) {
+      let step = selected.task.C - selected.executed;
+      const l = selected.task.lock;
+      if (l && !selected.acquired)
+        step = Math.min(step, l.at - selected.executed);
+      if (selected === owner && l)
+        step = Math.min(step, l.at + l.length - selected.executed);
+      next = Math.min(next, time + step);
+    }
+    if (!Number.isSafeInteger(next) || next <= time)
+      throw Error("Scheduling invariant failed: time must advance.");
+    slice(next, selected);
+    if (selected) {
+      selected.executed += next - time;
+      busy += next - time;
+    }
+    previous = selected;
+    time = next;
+  }
+  const jobs        = work.map(
+    ({
+      id,
+      seq,
+      nominal,
+      release,
+      deadline,
+      finish,
+      start,
+      executed,
+      blockedFor,
+    }) => ({
+      id,
+      seq,
+      nominal,
+      release,
+      deadline,
+      finish,
+      start,
+      executed,
+      blockedFor,
+    }),
+  );
+  return {
+    source: "simulation",
+    jobs,
+    events,
+    segments,
+    end: time,
+    misses,
+    preemptions,
+    busy,
+  };
+}
+
+                                                 
+function responseTime(
+  C        ,
+  D        ,
+  higher                         ,
+  B = 0,
+) {
+  let r = C + B;
+  const steps                      = [r];
+  for (let i = 0; i < 512; i++) {
+    if (r > D) return { status: "exceeds"         , value: r, steps };
+    const exact =
+      BigInt(C + B) +
+      higher.reduce(
+        (sum, t) => sum + BigInt(Math.ceil(r / t.T)) * BigInt(t.C),
+        0n,
+      );
+    if (exact > BigInt(Number.MAX_SAFE_INTEGER)) {
+      const value = exact.toString();
+      steps.push(value);
+      return { status: "exceeds"         , value, steps };
+    }
+    const next = Number(exact);
+    if (next === r) return { status: "within"         , value: r, steps };
+    steps.push(next);
+    r = next;
+  }
+  return { status: "iteration limit"         , value: r, steps };
+}
+function analyze(s          ) {
+  const u = s.tasks.reduce((a, t) => a + t.C / t.T, 0);
+  let num = 0n,
+    den = 1n;
+  for (const t of s.tasks) {
+    num = num * BigInt(t.T) + BigInt(t.C) * den;
+    den *= BigInt(t.T);
+  }
+  const clean = s.tasks.every((t) => !t.lock && !t.jitter?.some(Boolean));
+  const implicit = s.tasks.every((t) => t.D === t.T);
+  const key = (t      ) => (s.policy === "RM" ? t.T : t.priority);
+  const sorted = [...s.tasks].sort((a, b) => key(a) - key(b));
+  const constrained = s.tasks.every((t) => t.D <= t.T);
+  const unique = new Set(sorted.map(key)).size === sorted.length;
+  const canRta = clean && constrained && s.policy !== "EDF" && unique;
+  const rmBound = s.tasks.length * Math.expm1(Math.LN2 / s.tasks.length);
+  const edfTest =
+    clean && implicit
+      ? num <= den
+        ? "feasible"
+        : "over capacity"
+      : "outside assumptions";
+  return {
+    utilization: u,
+    rmBound,
+    rmTest:
+      clean && implicit && s.policy === "RM"
+        ? u <= rmBound
+          ? "sufficient"
+          : "inconclusive"
+        : "outside assumptions",
+    edfTest,
+    rta: canRta
+      ? sorted.map((t, i) => ({
+          id: t.id,
+          D: t.D,
+          ...responseTime(t.C, t.D, sorted.slice(0, i)),
+        }))
+      : [],
+    rtaNote: canRta
+      ? "Independent critical-instant bound; fixed offsets can be less demanding."
+      : "Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks.",
+  };
+}
+
+return {validate,simulate,analyze}})();
+;
+// Review never transfers status or code from a supplied document.
+function review(){
+  $('view').innerHTML=`<section class="flow panel pad"><div class="tag pink">Private workspace · nothing uploaded</div>
+    <h2>Review a source</h2>
+    <p>Import a SEP specification, Markdown notes, Crossref metadata or a CLI extraction. For a text PDF run <code>python study.py ingest article.pdf review.json</code> locally. Open-access links belong in the source record. No remote fetch or OCR.</p>
+    <label>Local text or JSON · up to 2 MB <input type="file" accept=".md,.txt,.yaml,.json" id="upload"></label>
+    <label>Literal excerpts or imported metadata<textarea id="notes" maxlength="2000000" placeholder="Keep the original wording and page or section numbers here."></textarea></label>
+    <div class="row"><button id="tpl0">Copy interface template</button><button id="tpl1">Copy scheduling template</button></div>
+    <p>Template values belong to the original study. Replace the citation, claim, assumptions and parameters. Leave unknowns blank. Select literal, manual interpretation or inferred in claim.review.</p>
+    <label>Editable model_spec.yaml · JSON syntax<textarea id="draft" maxlength="64000"></textarea></label>
+    <div class="actions"><button id="notesSave">Save review notes</button><button id="draftSave">Save draft</button><button class="primary" id="test">Check & execute template</button></div>
+    <div id="msg" class="error" role="status"></div><div id="imported"></div></section>`
+  const clear=()=>{$('imported').replaceChildren();$('msg').textContent='UNEXAMINED · changes have no verified evidence.'}
+  $('draft').oninput=clear
+  $('notesSave').onclick=()=>save('notes.txt',$('notes').value)
+  $('draftSave').onclick=()=>save('model_spec.yaml',$('draft').value)
+  for(const [i,s] of [db.schneider,db.liu].entries())$('tpl'+i).onclick=()=>{
+    const draft=structuredClone(s.study)
+    draft.model_spec.parameters=draft.model_spec.parameters.slice(0,1)
+    draft.id='draft';draft.claim.id='draft-01'
+    draft.source={authors:'',title:'',year:null,identifier:'',url:'',location:''}
+    draft.claim.statement='';draft.claim.parameterOrigin=''
+    $('draft').value=pretty(draft);clear()
+  }
+  $('upload').onchange=async e=>{
+    const f=e.target.files?.[0]
+    if(!f)return
+    clear();$('draft').value=''
+    if(f.size>2000000){$('msg').textContent='File exceeds 2 MB';return}
+    const text=await f.text()
+    $('notes').value=text
+    const block=text.match(/^```model_spec.yaml\s*\n([\s\S]*?)^```/m)
+    try{
+      const j=JSON.parse(block?block[1]:text)
+      const s=j.draft??j.study??j
+      if(s.schemaVersion==='sep/1')$('draft').value=pretty(s)
+    }catch{}
+    $('msg').textContent='Imported as untrusted text. Any existing result or status is ignored.'
+  }
+  $('test').onclick=()=>{
+    clear()
+    try{
+      const t=$('draft').value
+      if(t.length>64000)throw Error('Draft exceeds 64,000 characters')
+      const s=JSON.parse(t), m=s.model_spec
+      const em=m?.solver==='yee/1'
+      const base=(em?db.schneider:db.liu).study
+      const keys=o=>JSON.stringify(Object.keys(o).sort())
+      function shape(x,y){
+        if(Array.isArray(y)){
+          if(!Array.isArray(x)||x.length<1||x.length>16)throw Error('Missing or oversized list')
+          x.forEach(v=>shape(v,y[0]))
+        }else if(y && typeof y==='object'){
+          if(!x||keys(x)!==keys(y))throw Error('Missing or unexpected keys')
+          Object.keys(y).forEach(k=>shape(x[k],y[k]))
+        }else if(typeof x!==typeof y || (typeof y==='string'?(!x.trim()||x.length>2000):!Number.isFinite(x))){
+          throw Error('Missing or invalid value')
+        }
+      }
+      shape(s,base)
+      if(!['literal','manual interpretation','inferred'].includes(s.claim.review)||
+        !['mathematical','computational','comparative','methodological'].includes(s.claim.type))
+        throw Error('Unsupported review or claim type. Causal and empirical claims need different evidence.')
+      if(!Number.isSafeInteger(s.source.year)||!s.source.url.startsWith('https://')||s.source.url.length>500||/\s/.test(s.source.url)||
+        ![s.id,s.claim.id].every(x=>/^[a-z][a-z0-9-]{1,39}$/.test(x))||!s.claim.id.startsWith(s.id+'-'))
+        throw Error('Missing source or orphan claim')
+      if(s.schemaVersion!=='sep/1'||['geometry','excitation','solver'].some(k=>m[k]!==base.model_spec[k])||
+        Object.entries(m.units).some(([k,u])=>u!==base.model_spec.units[k])||m.parameters.length>10)
+        throw Error('Incompatible geometry, solver, units or batch size')
+      const params=m.parameters.map(p=>{
+        if(em)return Field.validate(p)
+        for(const [k,lo,hi] of [['periodA',2,12],['periodB',2,12],['cost',1,5],['costA',1,5],['horizon',2,60]])
+          if(!Number.isSafeInteger(p[k])||p[k]<lo||p[k]>hi)throw Error('Invalid '+k)
+        return Chronos.validate({version:1,policy:p.policy,horizon:p.horizon,unit:'ticks',
+          tasks:['A','B'].map((id,i)=>({id,T:p['period'+id],D:p['period'+id],C:i?p.cost:p.costA,priority:2-i,offset:0}))})
+      })
+      const started=new Date().toISOString(),time=performance.now()
+      const results=params.map(p=>em?Field.run(p,limits):{...Chronos.simulate(p),analysis:Chronos.analyze(p)})
+      const seconds=(performance.now()-time)/1000
+      $('msg').textContent='UNEXAMINED · '+results.length+' local template runs. No semantic verification of supplied text or equations. Use the CLI for strict parsing, formula checks and the tick oracle.'
+      $('imported').innerHTML=raw('Template results',results)+'<button id="localExport">Export local runs</button>'
+      $('localExport').onclick=()=>evidenceExport('local.json',s,results,started,seconds,{})
+    }catch(e){$('msg').textContent='INSUFFICIENT INFORMATION · '+e.message}
+  }
+}
+
+;
+const names=['Schneider','Liu & Layland','Evaluation','Research gaps','Import']
+let redraw,rec,em,caseId,node
+function select(i){
+  tabs(names,i,select);redraw=null
+  $('modeLabel').textContent=i<=2?'Recorded · evidence':'Local · review'
+  if(i===2)return evaluation()
+  if(i===3)return gaps()
+  if(i===4)return review()
+  em=i===0;rec=em?db.schneider:db.liu;caseId=1
+  const s=rec.study
+  $('view').innerHTML=`<div class="papers"><aside class="side"><div class="tag">Epistemic Lens</div>
+    <label class="row compact">Epistemic Lens <select id="lens"></select></label><div id="chain" class="chain" role="group" aria-label="Evidence dependencies"></div>
+    <div class="cite small">${refLink(s.source)}<br>${link('studies/'+s.id+'/model_spec.yaml','Study specification')}</div></aside>
+    <article class="flow dossier"><div class="bar"><span class="tag pink">${s.claim.id} / ${s.claim.type}</span>
+    <span class="status ${em?'warn':'good'}">${rec.verification.status}</span></div><h2>${s.title}</h2>
+    <p class="claim">${s.claim.statement}</p>
+    <div id="content" class="flow"></div>
+    <div class="bar cite"><span class="small">${refLink(s.source)}</span><button id="save">Export evidence ↓</button></div>
+    </article></div>`
+  $('save').onclick=()=>save(s.id+'.json',rec)
+  show(3)
+}
+function show(k){
+  const {study:s,execution:e,verification:v,formula,observations:obs}=rec
+  const c=s.claim,m=s.model_spec
+  const code=em?'field-lab/yee.js':'vendor/chronos/packages/scheduler-core/src/simulate.ts'
+  const nodes=[
+    ['Claim & source',s.source],['Assumptions',m.assumptions],['Equation',formula],
+    ['Evidence',obs],['Execution',e.trace.events],['Discrepancies',v.discrepancies],['Counterfactual',m.parameters]]
+  $('chain').innerHTML=buttons(nodes.map(([name,data],i)=>'<span>0'+(i+1)+'</span>'+name+(i===5?' · '+data.length:'')),k)
+  $('lens').innerHTML=nodes.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
+  $('lens').value=k;$('lens').onchange=()=>show(+$('lens').value)
+  bind('chain',show);node=k;redraw=null
+  $('modeLabel').textContent=k===6?'Browser · new run':'Recorded · evidence'
+  const content=$('content')
+  const record=obs[caseId]
+  if(k===0)content.innerHTML='<section class="panel pad"><h3>Epistemic Lens</h3>'+lens([
+    c.statement+' · '+c.review,refLink(s.source)+'<br>'+s.source.title+' · '+s.source.identifier,
+    m.assumptions.join('. ')+'.','<span class="formula">'+c.equation+'</span>',c.parameterOrigin+raw('Parameters & units',m),
+    record.id+' · '+v.scope,link(code,m.solver),c.requires+' '+link('study.py','Comparison code'),
+    c.falsifier,s.limitations.join(' ')])+'</section>'
+  if(k===0){
+    const graph=document.createElement('section')
+    graph.className='panel pad'
+    graph.innerHTML='<div class="tag pink">'+c.id+' · dependencies</div>'+
+      '<div class="dependencies"><button data-id="1">'+m.assumptions.length+' assumptions</button><button data-id="2">'+formula.length+' formula checks</button><button data-id="4">'+m.solver+' · '+e.trace.events.length+' events</button></div>'+
+      '<p>↓ Observations produced by this execution</p><div class="dependencies">'+obs.map((o,i)=>
+        '<button data-id="'+(10+i)+'">'+o.id+'<br><small>'+(em?o.p.kind+' · '+o.p.cells+' cells':o.workload.policy+' · C₂ '+o.workload.tasks[1].C)+'</small></button>').join('')+
+      '</div><p>↓ Verification under the stated assumptions</p><button data-id="5">'+v.discrepancies.length+' discrepancies · '+s.limitations.length+' limitations</button>'
+    graph.onclick=event=>{
+      const b=event.target.closest('button')
+      if(!b)return
+      const i=+b.dataset.id
+      if(i<10)show(i)
+      else if(em&&i>=12){
+        const control=obs[i-10]
+        content.innerHTML='<h3>'+control.id+' · original '+control.p.kind+' control</h3>'+matrix(control.checks)+raw('Control evidence',control)+'<button id="back">Back to claim</button>'
+        $('back').onclick=()=>show(0)
+      }else{caseId=i-10;show(3)}
+    }
+    content.prepend(graph)
+  }
+  if(k===1)content.innerHTML='<div class="panel pad"><h3>Domain of the claim</h3>'+dl(m.assumptions.map((a,j)=>['0'+(j+1),a]))+
+    '<h3>Parameter origin</h3><p>'+c.parameterOrigin+'</p><p>'+s.limitations.join(' ')+'</p>'+raw('Full specification',m)+'</div>'
+  if(k===2)content.innerHTML='<section class="panel pad"><div class="formula">'+c.equation+'</div><p>'+
+    (em?'κᵢ is half the numerical phase advance per cell. The symbolic checks below address the continuum limit.':'The sum is over higher priorities. Response-time analysis is a separate check, only for supported fixed-priority cases.')+
+    '</p>'+link('formulas.py','SymPy checks')+' · '+link(code,'Numerical implementation')+
+    formula.map(x=>'<details><summary>'+x.name+' · '+pass(x.passed)+'</summary>'+dl([['Method',x.method],['Domain',x.domain],['Observed / expected',x.result+' / '+x.expected],['Limit',x.limit]])+'</details>').join('')+
+    '<p>These establish specific identities and example outcomes within the stated domains.</p></section>'
+  if(k===3)evidence()
+  if(k===4)content.innerHTML='<section class="panel pad"><h3>Execution journal</h3><p>Agent Trace SQLite ledger · deterministic local actions · no model or remote tool. The run reads a reviewed local spec. Manual source retrieval precedes this trace.</p>'+
+    dl([['UTC',e.started],['Wall time',num(e.seconds,4)+' s'],['Code',link(code,revision.slice(0,12))+' · '+link('journal.py','Ledger adapter')],['Input SHA-256','<code>'+rec.hashes.input+'</code>']])+
+    table(['Seq','Operation','Event','State','Chain'],e.trace.events.map(x=>[x.seq,x.operation,x.code,x.state,x.hash.slice(0,10)]))+
+    raw('Full evidence & hashes',rec)+'</section>'
+  if(k===5)content.innerHTML='<section class="panel pad"><h3>Discrepancy explorer</h3><p>'+v.scope+'</p>'+
+    (v.discrepancies.map(d=>'<details open><summary>'+d.id+' / '+d.metric+'</summary>'+
+      dl([['Measured |Δ|',num(d.error)],['Demonstrated',d.demonstrated],['Plausible',d.plausible],['Unknown',d.unknown]])+'</details>').join('')||
+      '<p>No disagreements with the declared miss pattern or tick oracle. A deadline miss can be the expected result.</p>')+
+    '<p>'+s.limitations.join(' ')+'</p>'+raw('Predeclared criteria',v.targets)+'</section>'
+  if(k===6)counter()
+}
+function evidence(){
+  const obs=rec.observations.slice(0,em?2:7),r=obs[caseId]
+  const choices=obs.map(x=>em?(x.p.cells/20)+' cells / λ₀':x.workload.policy+' · '+x.workload.tasks[1].C)
+  $('content').innerHTML=`<div class="switch" id="cases">${buttons(choices,caseId)}</div>
+    <section class="panel"><div class="label bar"><span class="tag">${em?'Electric reflection · Re Γ':'Dispatch trace · C₂ in ticks'}</span>
+    <span class="small mono">${em?r.p.cells+' cells':r.result.misses+' missed'}</span></div>
+    <canvas class="plot" id="outcome" aria-label="Recorded outcome comparison"></canvas>
+    <div class="pad" id="conclusion"></div></section><details><summary>Comparison matrix</summary><div id="matrix"></div></details>
+    ${raw('Raw observation · '+r.id,r)}${raw('All cases & controls',rec.observations)}`
+  bind('cases',i=>{caseId=i;evidence()})
+  if(em){
+    const g=r.checks[3],c=r.checks[0]
+    redraw=()=>reflection(c,g)
+    $('conclusion').innerHTML='<div class="bar"><span>Grid theory &nbsp; '+pass(g.passed)+'</span><span>Continuum &nbsp; '+pass(c.passed)+'</span></div>'+
+      '<p>Complex error against the continuum is '+num(c.error,6)+' (limit '+c.tolerance+'). '+(c.passed?'Refinement brings both comparisons within tolerance.':'The solver follows the grid even where the continuum target fails.')+'</p>'+
+      link('field-lab/yee.js#L92','Spectral comparison')+' · <a href="../field-lab/index.html'+(caseId?'#coarse':'')+'">Inspect fields ↗</a>'
+    $('matrix').innerHTML=matrix(r.checks)
+  }else{
+    redraw=()=>gantt(r.result)
+    const a=r.result.analysis
+    $('conclusion').innerHTML='<div class="bar"><span>Utilization '+num(a.utilization*100,1)+'%</span><span class="good">Tick oracle · matched</span></div>'+
+      '<p>RM sufficient bound '+num(a.rmBound)+' · '+a.rmTest+'. FP puts B first. EDF cases extend the published example. RTA '+(a.rta.map(r=>r.id+' ['+r.steps.join(' → ')+'] '+r.status).join(' · ')||'inapplicable')+'.</p>'+
+      link('vendor/chronos/tests/oracle.py#L117','Tick verifier')+' · '+link('vendor/chronos/packages/scheduler-core/src/analysis.ts','Analysis')
+    $('matrix').innerHTML=table(['Rule','C₂','Expected miss?','Misses','Oracle jobs'],obs.map(x=>[x.workload.policy,x.workload.tasks[1].C,x.expectedMiss,x.result.misses,x.oracle[0]]))
+  }
+  redraw()
+}
+function reflection(c,d){
+  const {g,w,h,label,line}=chart('outcome')
+  const x=v=>94+(v+.36)/.14*(w-190)
+  for(const v of [-.36,-.29,-.22]){
+    label(v,x(v),h-9);line(x(v),12,x(v),h-32,'#383838',[3,4])
+  }
+  const rows=[['Continuum',c.expected,ink],['Grid',d.expected,blue],['Yee',c.observed,pink]]
+  let last
+  rows.forEach(([n,v,col],i)=>{
+    const y=34+47*i
+    line(94,y,w-96,y)
+    if(last)line(...last,x(v),y,'#906d7d',[4,3])
+    label(n,13,y+4,col,'left');label(num(v,6),w-12,y+4,col,'right')
+    g.fillStyle=col;g.beginPath();g.arc(x(v),y,5,0,7);g.fill()
+    last=[x(v),y]
+  })
+}
+function gantt(r){
+  const {g,w,h,label,line}=chart('outcome')
+  const n=Math.max(r.end,10),x=k=>40+k*(w-62)/n
+  for(let i=0;i<=n;i++){
+    line(x(i),22,x(i),135);label(i,x(i),158)
+  }
+  for(const [id,col,y] of [['A',pink,34],['B',blue,86]]){
+    label(id,19,y+22,col)
+    for(const b of r.segments.filter(s=>s.id===id)){
+      g.fillStyle=col;g.fillRect(x(b.start),y,x(b.end)-x(b.start)-1,36)
+      label(b.seq,(x(b.end)+x(b.start))/2,y+22,'#141414')
+    }
+    for(const j of r.jobs.filter(j=>j.id===id&&j.finish>j.deadline))
+      line(x(j.deadline),y-6,x(j.deadline),y+38,'#ffc19d',[],3)
+  }
+  label('Job number · amber = missed deadline',w/2,h-5)
+}
+function counter(){
+  const c=$('content')
+  const original=rec.study.model_spec.parameters[caseId]
+  c.innerHTML='<form id="variant" class="panel pad"><h3>Counterfactual Lab</h3><div class="controls">'+
+    (em?'<label>Relative ε<input type="number" step="any" id="eps" value="4"></label><label>Cells<input type="number" id="grid" value="'+(original.cells===200?1000:200)+'"></label>':
+    '<label>Priority<select id="pol"><option>FP</option><option>RM</option><option>EDF</option></select></label><label>C₂ · ticks<input type="number" id="cost" value="2"></label><label>Resource<select id="lock"><option>Independent</option><option>Shared lock</option></select></label>')+
+    '</div><button class="primary">Run variant</button><div role="alert" class="error" id="err"></div></form><div id="new" class="flow"></div>'
+  function go(){
+    const start=performance.now(),date=new Date().toISOString()
+    let p,delta,result,html
+    const base=rec.observations[caseId]
+    try{
+      if(em){
+        p={...original,cells:$('grid').valueAsNumber,eps:$('eps').valueAsNumber}
+        result=Field.run(p,limits);delta=diff(p,original)
+        html='<p>Re Γ '+num(base.data.r[0])+' → '+num(result.data.r[0])+'. The continuum reference uses the new impedance.</p>'+matrix(result.checks)
+      }else{
+        const cost=$('cost').valueAsNumber,policy=$('pol').value,lock=$('lock').selectedIndex
+        if(!Number.isInteger(cost)||cost<1||cost>5)throw Error('C₂ must be 1–5 integer ticks.')
+        p=structuredClone(base.workload);p.tasks[1].C=cost;p.policy=policy
+        if(lock)p.tasks.forEach(t=>t.lock={at:0,length:t.C})
+        result={...Chronos.simulate(p),analysis:Chronos.analyze(p)}
+        delta=diff({cost,policy,lock},{...original,lock:0})
+        html='<p>Misses '+base.result.misses+' → '+result.misses+'. RM test '+result.analysis.rmTest+'. EDF utilization test '+result.analysis.edfTest+'. '+
+          (lock?'Both jobs lock for their whole execution. Independence fails.':'Independent tasks.')+' Python oracle not run in browser.</p><canvas id="outcome" class="plot" aria-label="New schedule"></canvas>'
+      }
+      const seconds=(performance.now()-start)/1000
+      $('err').textContent=''
+      $('new').innerHTML='<p class="blue">Computed against '+base.id+' · '+changes(delta)+'</p>'+html+
+        '<p>This new run does not change the evidence for the published claim.</p>'+raw('Variant and result',{p,result})+'<button id="exp">Export variant ↓</button>'
+      $('exp').onclick=()=>evidenceExport('variant.json',{origin:base.id,parameters:p},result,date,seconds,delta)
+      if(!em){redraw=()=>gantt(result);redraw()}
+    }catch(e){$('err').textContent=e.message;$('new').textContent='';redraw=null}
+  }
+  $('variant').onsubmit=e=>{e.preventDefault();go()}
+  $('variant').oninput=()=>{$('new').textContent='Run to apply changes.';redraw=null}
+  go()
+}
+function evaluation(){
+  const v=db.evaluation
+  $('view').innerHTML='<article class="panel pad"><div class="tag pink">Evaluation Lab / synthetic evidence</div><h2>Hold the future fixed</h2>'+
+    '<p class="claim">Does calibration improve probability estimates across every split? On the same 720 future observations, recalibration lowers Brier error for the temporal model and raises it for the device holdout.</p>'+
+    '<div class="switch" id="confidence"></div><div id="compare"></div>'+
+    '<p>Internal test rows differ by protocol. Only the forward columns use identical rows. Lower Brier is better. The group split holds out devices. Interval overlap does not test a paired difference.</p>'+
+    dl([['Method',v.manifest.design.interval+' · '+v.manifest.config.bootstrap+' draws. Seed '+v.manifest.config.seed+'.'],['Verification',pass(v.passed)+' · twelve README values within 0.00005. '+v.verification.metrics+' metrics recomputed from generated rows.'],
+    ['Source','<a href="https://github.com/jorgescu/evaluation-lab/tree/'+v.reference+'">Evaluation Lab ↗</a> · '+link('paper-lab/eval_audit.py','Recorder')],
+    ['Limit','No population inference or causal attribution to leakage. Fictional device telemetry only.']])+
+    raw('Manifest, checks and estimates',v)+'<button id="export">Download record</button></article>'
+  function draw(i){
+    $('confidence').innerHTML=buttons(['Point estimates','95% intervals'],i)
+    $('compare').innerHTML=table(['Protocol','Test AUC','Forward AUC','Forward Brier','Recalibrated Brier'],Object.entries(v.metrics).map(([k,metrics])=>[k,...metrics.map(q=>i?q.ci?.map(v=>num(v,4)).join(' – ')||'Unavailable':num(q.value,4))]))
+  }
+  bind('confidence',draw);draw(0)
+  $('export').onclick=()=>save('evaluation.json',v)
+}
+function gaps(){
+  $('view').innerHTML='<section class="panel pad"><h2>Where do the models stop?</h2><p>Both studies compare an ideal model with a finite computation. Their applicability conditions differ. These are research hypotheses.</p>'+
+    [db.schneider,db.liu].map(({study:s,verification:v})=>'<details open><summary>'+s.title+'</summary>'+
+      dl([['Assumptions',s.model_spec.assumptions.join(' · ')],['Coverage',v.scope],['Gap',s.limitations.join(' ')],['Hypothesis',s.hypothesis]])+'</details>').join('')+'</section>'
+  const r=db.locality
+  $('view').insertAdjacentHTML('beforeend','<section class="panel pad below"><div class="tag blue">Machine Room · recorded control</div><h3>What stays fixed?</h3><p>Larger blocks help the adjacent read pattern, but that comparison increases capacity. Hold capacity at four bytes and alternate addresses 0 and 5. The one-line cache thrashes. These are exact cold-start traces of the Reed-8 direct-mapped cache model.</p>'+
+    table(['Address trace','Lines','Block · B','Capacity · B','Expected hits','Observed hits'],r.rows.map(x=>[x.addresses.join(' '),x.lines,x.block,x.lines*x.block,x.expected,x.hits]))+
+    '<a href="https://github.com/jorgescu/machine-room/blob/'+r.commit+'/packages/machine-core/cache.ts">Cache model ↗</a>'+raw('Trace and hashes',r)+'</section>')
+}
+window.addEventListener('resize',()=>redraw?.())
+select(0)
+</script></body></html>

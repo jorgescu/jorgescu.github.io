@@ -1,0 +1,16 @@
+{
+  "field-lab": {
+    "repo": "jorgescu/field-lab",
+    "revision": "c3b3e0d6fac96839f90e5df79dca32ad5af2a32a",
+    "screenshots": "https://github.com/jorgescu/paper-lab/actions/runs/47496091441",
+    "preview.png": "5b9d558d5ca6de97f52f46dbb153e894bd8d39f2ef8b6896bf287de4f859b89f",
+    "index.html": "70b49b720658e62be36a5847dd23270770c231eab355363dc25262ed1d4fa8db"
+  },
+  "paper-lab": {
+    "repo": "jorgescu/paper-lab",
+    "revision": "2283bdae336136ac588b5fdaf7454643a869987a",
+    "screenshots": "https://github.com/jorgescu/paper-lab/actions/runs/47496091441",
+    "preview.png": "1b68bf394f46bba3e9f0e1b239eccc78c4de8503cd87ad9b78f597e531d06455",
+    "index.html": "6bde9024fb4e857d283ac5fc7e95a52d9ec9b742a9fe135bc557d62d077eeebd"
+  }
+}

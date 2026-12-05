@@ -7,6 +7,7 @@ on:
       - INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip
       - .github/workflows/pages.yml
       - "brand/**"
+      - "science-pages/**"
   workflow_dispatch:
 
 permissions:
@@ -276,6 +277,8 @@ jobs:
           PY
       - name: Apply the portfolio identity
         run: python3 brand/apply.py
+      - name: Publish verified scientific instruments
+        run: python3 science-pages/install.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
