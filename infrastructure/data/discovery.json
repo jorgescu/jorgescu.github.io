@@ -1,0 +1,40 @@
+{
+  "scope": "Accessible public repositories on main. Private metadata excluded. Branch observations are historical.",
+  "branches": [
+    {
+      "project": "Field Lab",
+      "status": "in development at discovery",
+      "path": "science/field-lab",
+      "sha": "624230e522d094ea8342391dd35fe1ca59703340",
+      "integration": "Inspect simulation manifests and fixture hashes locally. No solver provisioned."
+    },
+    {
+      "project": "Paper Lab",
+      "status": "in development at discovery",
+      "path": "science/paper-lab",
+      "sha": "624230e522d094ea8342391dd35fe1ca59703340",
+      "integration": "Inspect claim registries, audits and evidence files. No claim promoted to verified."
+    },
+    {
+      "project": "Geometry Lab",
+      "status": "in development at discovery",
+      "sha": "551d4ef289a7226b8a16425faca3c860071b0be6",
+      "path": "geometry-lab",
+      "integration": "Keep pair and validation ledgers as evidence files. Hashing cannot establish geometric correctness."
+    },
+    {
+      "project": "Mechanical Observability",
+      "path": "brand/mechanical.py",
+      "sha": "a46436a95e0366e8c99818f1ffbca5be69695ae9",
+      "status": "pinned in portfolio",
+      "integration": "See Drum Interlock for the mechanical workflow, case evidence and delivered digests. Agent Trace has a geometry workflow."
+    }
+  ],
+  "notLocatedAtDiscovery": [
+    "Loptr",
+    "standalone FreeRTOS repository"
+  ],
+  "proposed": [
+    "Managed telemetry sink \u00b7 no account activated"
+  ]
+}

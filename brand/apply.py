@@ -110,9 +110,12 @@ assert {"index.html", "work/index.html", "labs/index.html", "writing/index.html"
         "writing/the-machinery-of-permission/index.html", "about/index.html"} <= updated
 print(f"Applied Tránsito and Obsidian to {len(updated)} portfolio pages.")
 
+from design_lab import install as install_design_lab
+install_design_lab(root, brand)
+
 # Install the pinned independent instrument only after the portfolio transforms.
 from mechanical import install
 install(root, brand)
 
-from design_lab import install as install_design_lab
-install_design_lab(root, brand)
+from perception import install as install_perception
+install_perception(root, brand)

@@ -1,0 +1,1686 @@
+[
+  {
+    "name": "jorgescu.github.io",
+    "key": "Portfolio",
+    "sha": "681c7621958e80fce0a2ddba60ee055aeb4976b4",
+    "date": "2026-12-05T08:04:10Z",
+    "observed": "2026-12-05T08:07:07.645Z",
+    "status": "verified tree",
+    "stack": "Static Astro distribution + Python transforms \u2192 GitHub Pages",
+    "api": "HTML / JS / proof JSON",
+    "persistence": "Archive + versioned evidence",
+    "observability": "Public build and release index",
+    "risk": "Build transforms depend on fixed markup. Check delivery hashes against the published artifact.",
+    "build": "Pages / ZIP \u2192 brand transforms",
+    "testing": "Publish-time assertions",
+    "deploy": "Pages (portfolio)",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "critical hosting",
+        "dep": "GitHub Pages",
+        "source": ".github/workflows/pages.yml"
+      },
+      {
+        "group": "critical build",
+        "dep": "GitHub Actions",
+        "source": ".github/workflows/pages.yml"
+      },
+      {
+        "group": "build",
+        "dep": "Pillow",
+        "source": ".github/workflows/pages.yml"
+      }
+    ],
+    "manifests": {
+      ".github/workflows/pages.yml": "cee3f692303e9ade27ae917dfcb649b7171c2bcb",
+      "INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip": "bb13da602e73d096ce8699bd3d82f2245782157f",
+      "README.md": "3469be802bb9f872a27db3d17dfa6fcae2f0050c",
+      "brand/apply.py": "6e59632cd3fed32911c3f0b0121415be5c3e3c13",
+      "brand/mechanical.py": "0a2f420259d3f523b97047be4a63a979f3709503",
+      "science-pages/manifest.json": "10e7b3e92fbcc65a1601c3a5b3d11149a79ce623"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47497202844,
+        "head_sha": "681c7621958e80fce0a2ddba60ee055aeb4976b4",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T08:05:24Z"
+      },
+      {
+        "id": 47496732973,
+        "head_sha": "5d90e2af1fcb247d312558f2e5fee2e531f65ad5",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T08:00:07Z"
+      },
+      {
+        "id": 47496424227,
+        "head_sha": "a46436a95e0366e8c99818f1ffbca5be69695ae9",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:55:26Z"
+      },
+      {
+        "id": 47496305679,
+        "head_sha": "11b7621aa55073b6ff46687276016de2f7bd7ab3",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:53:58Z"
+      },
+      {
+        "id": 47488315196,
+        "head_sha": "7319105f8d30231cfcfee97fea361252eb99de71",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T06:19:47Z"
+      },
+      {
+        "id": 47487285109,
+        "head_sha": "5d6a7a831c51b510b957840d1619a7880264ca87",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T06:07:56Z"
+      },
+      {
+        "id": 47485716706,
+        "head_sha": "52f5ab718974bfc468428b12d26e5166a1d79237",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T05:49:19Z"
+      },
+      {
+        "id": 47483754775,
+        "head_sha": "e93bcda1aa4a4ea8d8bf91f272642a744b04d973",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T05:25:50Z"
+      },
+      {
+        "id": 47481664247,
+        "head_sha": "2c56e0b7419612e4089fdd899ea4124bcc4d28a9",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T05:02:00Z"
+      },
+      {
+        "id": 47468721665,
+        "head_sha": "0d37300f98e4fa42a533069820aba6cb7c59c2d1",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T02:38:47Z"
+      },
+      {
+        "id": 47467702294,
+        "head_sha": "58c3a80a78c834df861473e5c5e1649b13071691",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T02:28:30Z"
+      },
+      {
+        "id": 47467632342,
+        "head_sha": "aa1cfecf185666315d0e83d05fe64c9b87d601de",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-05T02:27:43Z"
+      },
+      {
+        "id": 47467185042,
+        "head_sha": "91fbf88dfc69a4ff0367812cad8268bbb3ff2923",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T02:23:17Z"
+      },
+      {
+        "id": 47465176893,
+        "head_sha": "6275501287d0e1a531a48c961c5c913d16095d53",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T02:03:32Z"
+      },
+      {
+        "id": 47464731128,
+        "head_sha": "1aff4f59a91c75b2aee5cbdf313b0eb641a2118d",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-05T01:59:15Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "deploy",
+        "id": 145602869600,
+        "status": "success",
+        "steps": [
+          [
+            "Checkout",
+            "success"
+          ],
+          [
+            "Extract public static distribution",
+            "success"
+          ],
+          [
+            "Feature the personal essay and retire the briefing",
+            "success"
+          ],
+          [
+            "Publish first name only",
+            "success"
+          ],
+          [
+            "Normalize social sharing metadata",
+            "success"
+          ],
+          [
+            "Apply the portfolio identity",
+            "success"
+          ],
+          [
+            "Publish verified scientific instruments",
+            "success"
+          ],
+          [
+            "Fetch pinned spatial workbench",
+            "success"
+          ],
+          [
+            "Install Geometry Lab and verify selection order",
+            "success"
+          ],
+          [
+            "Test and stage both infrastructure instruments",
+            "success"
+          ],
+          [
+            "Configure Pages",
+            "success"
+          ],
+          [
+            "Upload site artifact",
+            "success"
+          ],
+          [
+            "Confirm Pages artifact is indexed",
+            "success"
+          ],
+          [
+            "Deploy Pages",
+            "success"
+          ],
+          [
+            "Compare public infrastructure routes and bytes anonymously",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "infrastructure-inspection",
+        "id": 145602977378,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "success"
+          ],
+          [
+            "Replay pinned source ingestion",
+            "success"
+          ],
+          [
+            "Check both instruments as an anonymous mobile visitor",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "spatial-inspection",
+        "id": 145602979260,
+        "status": "skipped",
+        "steps": []
+      }
+    ]
+  },
+  {
+    "name": "chronos-lab",
+    "key": "chronos",
+    "sha": "5646a261fcea7a3c62d281c645435e4be5947600",
+    "date": "2026-12-05T00:47:10Z",
+    "observed": "2026-12-05T07:35:47.685Z",
+    "status": "verified tree",
+    "stack": "TypeScript / React \u00b7 event-driven scheduling engine",
+    "api": "Browser worker + CLI",
+    "persistence": "Local configurations and trace export",
+    "observability": "Dispatch events \u00b7 reference oracle",
+    "risk": "One simulated CPU. Compare fixture hashes and versions before timing regressions.",
+    "build": "node scripts/build.mjs",
+    "testing": "node --test tests/core.test.mjs && python3 tests/oracle.py",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "runtime",
+        "dep": "react 19.2.0",
+        "source": "package.json"
+      },
+      {
+        "group": "runtime",
+        "dep": "react-dom 19.2.0",
+        "source": "package.json"
+      },
+      {
+        "group": "development",
+        "dep": "@playwright/test ^1.56.1",
+        "source": "package.json"
+      },
+      {
+        "group": "development",
+        "dep": "esbuild 0.25.12",
+        "source": "package.json"
+      },
+      {
+        "group": "development",
+        "dep": "typescript 5.9.3",
+        "source": "package.json"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "3deee26f41523b5f50601e47b460b690905901da",
+      ".github/workflows/benchmarks.yml": "a56dfbfb4b7a227b0ab173caee6fe753fa1a88fb",
+      ".github/workflows/ci.yml": "420712b4c33b9a8eaa8181d1c0bde0e8653c684a",
+      ".github/workflows/release.yml": "f24da399d4e89f94e4f596401d590b55a7c8432b",
+      ".github/workflows/security.yml": "bc2c859667b8398c9d4b765d6cbe5e78b70f5e44",
+      "README.md": "61f1979f7dd229b4f92e18f446cd5c728e5f47e0",
+      "package-lock.json": "713d1fe032c717fdd6c62c6db7ba341ce8687c6b",
+      "package.json": "9191197b36278ffa92d562176591afe44c82b0e2",
+      "scripts/verify.sh": "15c64322301e8d01a4e6928463582935b9c41e18"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47456892523,
+        "head_sha": "5646a261fcea7a3c62d281c645435e4be5947600",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:47:27Z"
+      },
+      {
+        "id": 47456892585,
+        "head_sha": "5646a261fcea7a3c62d281c645435e4be5947600",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:48:48Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145472488920,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh integration",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "faultline-queue",
+    "key": "faultline",
+    "sha": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+    "date": "2026-12-05T00:48:35Z",
+    "observed": "2026-12-05T07:35:49.844Z",
+    "status": "verified tree",
+    "stack": "Java 21 / Maven \u00b7 transactional queue & outbox",
+    "api": "JDBC + local workers / Compose",
+    "persistence": "PostgreSQL",
+    "observability": "OTel SDK \u00b7 attempts and effects",
+    "risk": "Database is critical to delivery. Inspect core CI before replaying locally.",
+    "build": "Maven / Dockerfile",
+    "testing": "scripts/verify.sh",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "runtime",
+        "dep": "io.opentelemetry:opentelemetry-sdk 1.68.0",
+        "source": "pom.xml"
+      },
+      {
+        "group": "runtime",
+        "dep": "org.postgresql:postgresql 42.7.15",
+        "source": "pom.xml"
+      },
+      {
+        "group": "runtime",
+        "dep": "com.fasterxml.jackson.core:jackson-databind 2.23.0",
+        "source": "pom.xml"
+      },
+      {
+        "group": "test",
+        "dep": "org.junit.jupiter:junit-jupiter 5.11.4",
+        "source": "pom.xml"
+      },
+      {
+        "group": "test",
+        "dep": "org.testcontainers:postgresql 1.21.3",
+        "source": "pom.xml"
+      },
+      {
+        "group": "critical runtime",
+        "dep": "PostgreSQL",
+        "source": "compose.yaml"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "56af3774406afe2c733e739d6401a1b5ce3ad7f2",
+      ".github/workflows/benchmarks.yml": "f4c9cce31a63ddbded168ea757311b02f98b6b8c",
+      ".github/workflows/ci.yml": "5493db59221d6ee06a670d56fc50ad2f599547ba",
+      ".github/workflows/release.yml": "1667d7b5e5942b12b93b652973eddb7896b7512e",
+      ".github/workflows/security.yml": "f7afa6135f7d844c8a0afe89152e53957024bce4",
+      "Dockerfile": "e869479b3e222df956403070633536dc4995a187",
+      "README.md": "ce85837206662d686797f0c908c9202c026a3c53",
+      "compose.yaml": "95ca84a73b93ba147a7d1162ad1019470f8837b7",
+      "pom.xml": "63ba80c7322a9c06f95a743ef974e81a467fd65f",
+      "scripts/verify.sh": "a99ff074f32202cfae97efc7c4f1dc5fba4d356a"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47457053594,
+        "head_sha": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:49:09Z"
+      },
+      {
+        "id": 47457053601,
+        "head_sha": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-05T00:49:06Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145473041007,
+        "status": "failure",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "failure"
+          ],
+          [
+            "Run bash scripts/verify.sh integration",
+            "skipped"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "agent-trace-lab",
+    "key": "agent-trace",
+    "sha": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+    "date": "2026-12-05T07:53:25Z",
+    "observed": "2026-12-05T07:57:23.672Z",
+    "status": "verified tree",
+    "stack": "Python 3.13 \u00b7 deterministic tool executor",
+    "api": "CLI / offline replay",
+    "persistence": "SQLite",
+    "observability": "OTel SDK \u00b7 permission decisions and effects",
+    "risk": "Deterministic provider. No real token billing or private prompts collected.",
+    "build": "uv.lock / setuptools",
+    "testing": "scripts/verify.sh",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "runtime",
+        "dep": "pydantic==2.13.4",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "opentelemetry-sdk==1.45.3",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "pytest==9.2.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "build==1.3.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "ruff==0.14.6",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "mypy==1.18.2",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "setuptools==84.2.1",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "wheel==0.48.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "build",
+        "dep": "setuptools==84.2.1",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "build",
+        "dep": "wheel==0.48.0",
+        "source": "pyproject.toml"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "14d49bcfbcdcb35c3a4e5af76eec25e0582ff6c4",
+      ".github/workflows/benchmarks.yml": "3bd21ba9f75d4f2483924136b8d6a71cc7d39222",
+      ".github/workflows/ci.yml": "ab9a9a9c08b9a288c7b42e62f363923ce88513cb",
+      ".github/workflows/geometry.yml": "01e6161162444e9b7616bc2af5d3d3dd594ea8d9",
+      ".github/workflows/release.yml": "8e5f21fc4b2d2be4d54befb4d7f448a5ae96e98a",
+      ".github/workflows/security.yml": "bc2c859667b8398c9d4b765d6cbe5e78b70f5e44",
+      "README.md": "a53e223b0395cafd53f25bdf8276b2519ea3e407",
+      "pyproject.toml": "4c3e4112bf4ccb5ce9c05b55eff5a368222f7676",
+      "requirements.lock": "3f45cb6b00d91e51375d24117e4f11dbf4336665",
+      "scripts/verify.sh": "d11e3d4bf34a4a23cc9c999fa40add1225634ff3",
+      "uv.lock": "3dcb8640ecd8b4976461e12d47115929b2b977c3"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47496302828,
+        "head_sha": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:53:39Z"
+      },
+      {
+        "id": 47496302820,
+        "head_sha": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:53:52Z"
+      },
+      {
+        "id": 47496302829,
+        "head_sha": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+        "path": ".github/workflows/geometry.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:54:51Z"
+      },
+      {
+        "id": 47495904634,
+        "head_sha": "86920b2216df5e24a26f389a8a44f5ee65beb9ec",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:48:51Z"
+      },
+      {
+        "id": 47495904721,
+        "head_sha": "86920b2216df5e24a26f389a8a44f5ee65beb9ec",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:49:03Z"
+      },
+      {
+        "id": 47456938339,
+        "head_sha": "7a43400ed0284ea9746c8f64d5b30a78cdde95ae",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:48:05Z"
+      },
+      {
+        "id": 47456938297,
+        "head_sha": "7a43400ed0284ea9746c8f64d5b30a78cdde95ae",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:48:14Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145600076355,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "drum-interlock-lab",
+    "key": "drum-interlock",
+    "sha": "53e2d66fb874676bb97002716068ceca3875f8e4",
+    "date": "2026-12-05T07:48:32Z",
+    "observed": "2026-12-05T07:57:29.769Z",
+    "status": "verified tree",
+    "stack": "C state machine \u00b7 Zephyr firmware / Python simulator",
+    "api": "Console and telemetry schemas",
+    "persistence": "Replay fixtures",
+    "observability": "Controller states \u00b7 fault latches",
+    "risk": "Virtual replay cannot establish device timing. Keep firmware and simulation evidence separate.",
+    "build": "CMake / Zephyr",
+    "testing": "scripts/verify.sh",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "firmware only",
+        "dep": "Zephyr",
+        "source": "firmware/prj.conf"
+      },
+      {
+        "group": "mechanical checks",
+        "dep": "Runout",
+        "source": "README.md"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "8ffc48d8912af634f8fc0c394fc4a592568a5510",
+      ".github/workflows/benchmarks.yml": "a56dfbfb4b7a227b0ab173caee6fe753fa1a88fb",
+      ".github/workflows/ci.yml": "af448cdf433be8b4f22bf8415617b537467ac25a",
+      ".github/workflows/mechanical.yml": "456ab06991b3c78342fdf3735488cbd31c13328f",
+      ".github/workflows/release.yml": "f24da399d4e89f94e4f596401d590b55a7c8432b",
+      ".github/workflows/security.yml": "bc2c859667b8398c9d4b765d6cbe5e78b70f5e44",
+      "README.md": "91c1eb3659ec5e9297fca7f573c19c435b11d11a",
+      "firmware/CMakeLists.txt": "7ba6161b13481b924aa2567faa20e521f0460c9f",
+      "firmware/prj.conf": "ef28356e62436775ba8453afe5ab3bd8da73b12b",
+      "mechanical/README.md": "48c35403c2de3dedbc3a84e59ec62ef5ce6a490d",
+      "scripts/verify.sh": "3224ec80774bebfdd2f600caa6fb580b6a6d31bd"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47495906026,
+        "head_sha": "53e2d66fb874676bb97002716068ceca3875f8e4",
+        "path": ".github/workflows/mechanical.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:51:02Z"
+      },
+      {
+        "id": 47495906135,
+        "head_sha": "53e2d66fb874676bb97002716068ceca3875f8e4",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:49:10Z"
+      },
+      {
+        "id": 47495906197,
+        "head_sha": "53e2d66fb874676bb97002716068ceca3875f8e4",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:48:54Z"
+      },
+      {
+        "id": 47495684953,
+        "head_sha": "969516b6e1b87fecd7c6e5083e8a2021cef0feac",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:46:14Z"
+      },
+      {
+        "id": 47495684943,
+        "head_sha": "969516b6e1b87fecd7c6e5083e8a2021cef0feac",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:46:27Z"
+      },
+      {
+        "id": 47495684976,
+        "head_sha": "969516b6e1b87fecd7c6e5083e8a2021cef0feac",
+        "path": ".github/workflows/mechanical.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:48:10Z"
+      },
+      {
+        "id": 47457106799,
+        "head_sha": "decae3249d2edd6b475e0a29500820ad909d7a15",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:49:41Z"
+      },
+      {
+        "id": 47457106735,
+        "head_sha": "decae3249d2edd6b475e0a29500820ad909d7a15",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:49:36Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145598836299,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "evaluation-lab",
+    "key": "evaluation-lab",
+    "sha": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+    "date": "2026-12-05T00:48:03Z",
+    "observed": "2026-12-05T07:35:57.461Z",
+    "status": "verified tree",
+    "stack": "Python 3.12 \u00b7 split and calibration study",
+    "api": "CLI / HTML report",
+    "persistence": "Synthetic datasets and artifacts",
+    "observability": "Leakage audit \u00b7 paired results",
+    "risk": "Synthetic data limits external validity. Match dataset hashes.",
+    "build": "uv.lock / setuptools",
+    "testing": "scripts/verify.sh",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "runtime",
+        "dep": "numpy==2.3.5",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "scipy==1.17.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "scikit-learn==1.8.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "PyYAML==6.0.3",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "threadpoolctl==3.6.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "runtime",
+        "dep": "joblib==1.5.3",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "mypy==1.18.2",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "types-PyYAML==6.0.12.20250915",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "pytest==9.2.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "ruff==0.14.6",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "build==1.3.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "setuptools==84.2.1",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "wheel==0.48.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "development",
+        "dep": "playwright==1.62.0",
+        "source": "pyproject.toml"
+      },
+      {
+        "group": "build",
+        "dep": "setuptools==84.2.1",
+        "source": "pyproject.toml"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "14d49bcfbcdcb35c3a4e5af76eec25e0582ff6c4",
+      ".github/workflows/benchmarks.yml": "5e9ba6560552b080eb275e29d3fc58f263123786",
+      ".github/workflows/ci.yml": "6ebe7012a4fe7163c817af79c3fd69497326f82a",
+      ".github/workflows/release.yml": "235ba3cf9ec3ea504328858011b2a9f740b0f63e",
+      ".github/workflows/security.yml": "bc2c859667b8398c9d4b765d6cbe5e78b70f5e44",
+      "README.md": "5e1063f8b0c0d906daeb403bcb9b8e8f496bc5dd",
+      "pyproject.toml": "4c5f2fd80a3750934f870c0f551c6941134a2431",
+      "scripts/verify.sh": "473e5812d5b84bbe79f14cfccd8b8883fee36a9a",
+      "uv.lock": "19cdf83607fe3b0cf6061c6b72740d696f9f0eda"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47456988898,
+        "head_sha": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:49:30Z"
+      },
+      {
+        "id": 47456988837,
+        "head_sha": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:48:22Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145472821779,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh integration",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "machine-room",
+    "key": "machine-room",
+    "sha": "b30e9ccea81322a3c41fbdd6f9e5148a2af0cc9c",
+    "date": "2026-12-05T07:51:56Z",
+    "observed": "2026-12-05T07:57:26.750Z",
+    "status": "verified tree",
+    "stack": "TypeScript / esbuild \u00b7 ISA and cache simulation",
+    "api": "Reed-8 CLI and standalone HTML",
+    "persistence": "Local execution frames",
+    "observability": "Instruction and memory traces",
+    "risk": "Simulated timing only. Compare current and historical integration runs.",
+    "build": "node scripts/build.mjs",
+    "testing": "node --test tests/*.test.mjs && python3 tests/reference.py",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "development",
+        "dep": "esbuild 0.25.12",
+        "source": "package.json"
+      },
+      {
+        "group": "development",
+        "dep": "typescript 5.9.3",
+        "source": "package.json"
+      }
+    ],
+    "manifests": {
+      ".github/dependabot.yml": "c03320c45f3bc21c32bb3291452850b77678f805",
+      ".github/workflows/benchmarks.yml": "a56dfbfb4b7a227b0ab173caee6fe753fa1a88fb",
+      ".github/workflows/ci.yml": "420712b4c33b9a8eaa8181d1c0bde0e8653c684a",
+      ".github/workflows/release.yml": "f24da399d4e89f94e4f596401d590b55a7c8432b",
+      ".github/workflows/security.yml": "bc2c859667b8398c9d4b765d6cbe5e78b70f5e44",
+      "README.md": "00e4d9c03d408ae9542966c66db5bce0c91d5ef0",
+      "package-lock.json": "3e4f4acb2658a6f838b75f252a088f49d3d2bbe3",
+      "package.json": "c2fb41d858979687b3fcc46fd5480346a31f1fab",
+      "scripts/verify.sh": "6b5524441a287e400f68f12a4df7819bb7108134"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47496183042,
+        "head_sha": "b30e9ccea81322a3c41fbdd6f9e5148a2af0cc9c",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:52:18Z"
+      },
+      {
+        "id": 47496183074,
+        "head_sha": "b30e9ccea81322a3c41fbdd6f9e5148a2af0cc9c",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:53:05Z"
+      },
+      {
+        "id": 47495902856,
+        "head_sha": "f90f36f9b27dd5ee477e10b793bb66a2dc902473",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:48:55Z"
+      },
+      {
+        "id": 47495902927,
+        "head_sha": "f90f36f9b27dd5ee477e10b793bb66a2dc902473",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-05T07:49:57Z"
+      },
+      {
+        "id": 47456773726,
+        "head_sha": "b14c399d65ad74205b4846aff8f81a617ce05995",
+        "path": ".github/workflows/ci.yml",
+        "conclusion": "failure",
+        "updated_at": "2026-12-05T00:47:03Z"
+      },
+      {
+        "id": 47456773636,
+        "head_sha": "b14c399d65ad74205b4846aff8f81a617ce05995",
+        "path": ".github/workflows/security.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T00:46:29Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "verify",
+        "id": 145599698363,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh core",
+            "success"
+          ],
+          [
+            "Run bash scripts/verify.sh integration",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "field-lab",
+    "key": "field-lab",
+    "sha": "c3b3e0d6fac96839f90e5df79dca32ad5af2a32a",
+    "date": "2026-12-05T07:50:56Z",
+    "observed": "2026-12-05T07:57:35.377Z",
+    "status": "verified tree",
+    "stack": "JavaScript \u00b7 Yee FDTD / recorded Meep run",
+    "api": "Browser + local CLI",
+    "persistence": "Scientific evidence files",
+    "observability": "Mesh and analytical targets \u00b7 pinned claims",
+    "risk": "Lossless models only. Check fixture IDs and numerical targets. Keep solvers local.",
+    "build": "node build.mjs",
+    "testing": "checks.yml \u00b7 browser and native",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [],
+    "manifests": {
+      ".github/workflows/checks.yml": "bf82d1e923b5c4248652640f53445738a9154bca",
+      "README.md": "c587a1bac2df60f4b0f060842120c90060674a95",
+      "build.mjs": "92da92137d77c489013fa073ab059c907565f98c",
+      "build.sha256": "8b4db72400b3c1798938e4b375ad469509d381bc",
+      "evidence/schneider.json": "3d07d33e8912fc1b385f9937c2c7d44313420b64",
+      "evidence/square.json": "ab98aab2cdcadb02d868be9c8359f0dbf40ff2cf",
+      "sep.schema.json": "45f212176be2a70ad36e1be084495ab122667258"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47496140544,
+        "head_sha": "c3b3e0d6fac96839f90e5df79dca32ad5af2a32a",
+        "path": ".github/workflows/checks.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:51:50Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "browser",
+        "id": 145599568739,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@v6",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run python -m pip install playwright==1.62.0",
+            "success"
+          ],
+          [
+            "Run node --test tests/native.cjs",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "paper-lab",
+    "key": "paper-lab",
+    "sha": "2283bdae336136ac588b5fdaf7454643a869987a",
+    "date": "2026-12-05T07:50:49Z",
+    "observed": "2026-12-05T07:57:38.001Z",
+    "status": "verified tree",
+    "stack": "Python / JS \u00b7 claims, executable checks and journal",
+    "api": "CLI / static reader",
+    "persistence": "SQLite and evidence JSON",
+    "observability": "Protocol schema \u00b7 study criteria \u00b7 hashes",
+    "risk": "Reproduction is bounded by assumptions. A digest does not verify a claim.",
+    "build": "node build.mjs",
+    "testing": "checks.yml \u00b7 browser and native",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "locked local environment",
+        "dep": "annotated-types==0.8.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "attrs==26.1.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "contourpy==1.3.3",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "cycler==0.12.1",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "fonttools==4.61.1",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "greenlet==3.5.5",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "jsonschema==4.26.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "jsonschema-specifications==2025.9.1",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "kiwisolver==1.4.9",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "matplotlib==3.10.8",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "mpmath==1.3.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "numpy==2.3.5",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "packaging==26.4",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "pillow==13.0.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "playwright==1.62.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "pydantic==2.13.4",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "pydantic-core==2.46.4",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "pyee==13.0.1",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "pyparsing==3.3.2",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "python-dateutil==4.0.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "referencing==0.37.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "rpds-py==2026.6.3",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "scipy==1.17.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "sympy==1.14.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "typing-extensions==4.16.0",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "typing-inspection==0.4.3",
+        "source": "requirements.lock"
+      },
+      {
+        "group": "locked local environment",
+        "dep": "tzdata==2026.6",
+        "source": "requirements.lock"
+      }
+    ],
+    "manifests": {
+      ".github/workflows/checks.yml": "cb17b963dbc871c17feaa4a36a513b55c353fd50",
+      "README.md": "ccb23e2a4d808feddf9906212c2c2e85e8c899be",
+      "build.mjs": "92da92137d77c489013fa073ab059c907565f98c",
+      "build.sha256": "b717839eec979e223adfdfced9c5172fce17c8bd",
+      "evidence/evaluation.json": "ee179e7041532faf95af580a0ee0200a022283b0",
+      "evidence/liu.json": "5ad7f16970e3a94414733a32a2b89ff632f67070",
+      "evidence/locality.json": "e0c050e88a3bdce6febde47b2e09da046b666317",
+      "evidence/schneider.json": "3d07d33e8912fc1b385f9937c2c7d44313420b64",
+      "evidence/square.json": "ab98aab2cdcadb02d868be9c8359f0dbf40ff2cf",
+      "evidence/upstream/checks.json": "0144122ae32715c171fbdcd057f308626db77f59",
+      "requirements.lock": "1f030965e0df9a8e4b5d773f5fec6e402b12f2be",
+      "sep.schema.json": "45f212176be2a70ad36e1be084495ab122667258"
+    },
+    "releases": [],
+    "runs": [
+      {
+        "id": 47496091441,
+        "head_sha": "2283bdae336136ac588b5fdaf7454643a869987a",
+        "path": ".github/workflows/checks.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:51:44Z"
+      },
+      {
+        "id": 47495746909,
+        "head_sha": "d02d9fdbce3651d5eba42ee47f9d8012d9f88fb0",
+        "path": ".github/workflows/checks.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T07:47:19Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "browser",
+        "id": 145599414147,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@v6",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run python -m pip install -r requirements.lock",
+            "success"
+          ],
+          [
+            "Run python -m unittest discover -s tests -v",
+            "success"
+          ],
+          [
+            "Run node --test tests/native.cjs",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "geometry-lab",
+    "key": "geometry-lab",
+    "sha": "79dd140f80f2e2aa65d97373dfc161a44b797625",
+    "date": "2026-12-05T07:57:41Z",
+    "observed": "2026-12-05T08:00:46.458Z",
+    "status": "verified tree",
+    "stack": "Forma / Rust + JavaScript \u00b7 spatial workbench",
+    "api": "Browser worker + CLI replay",
+    "persistence": "Evidence JSON \u00b7 model and mesh exports",
+    "observability": "State digests \u00b7 recorded Runout and Meep checks",
+    "risk": "Compare the exact state before interpreting a recorded result. Kernel loading has separate dependencies.",
+    "build": "scripts/prepare.py / stage.py",
+    "testing": "node --test tests/core.mjs",
+    "deploy": "Versioned static instrument on portfolio",
+    "license": "GPL-3.0",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "runtime",
+        "dep": "Forma kernel",
+        "source": "README.md"
+      }
+    ],
+    "manifests": {
+      ".github/workflows/geometry.yml": "0bb6faedc58dbbc59034ded6fc95321476d0e377",
+      "AGENTS.md": "7f339d48734249600a5f64d4fbbe5e62dbe88daa",
+      "README.md": "0979378fea998ae067a514d9b43abdeff68d1bb9",
+      "evidence/benchmark.json": "55f9366ac01f9f5ae546cff5addde9c14d3308a2",
+      "evidence/datapath.json": "62051267e2b9c26a26b1af7e949b285a97e306a7",
+      "evidence/domain.json": "e540b2de812f212ab17e10fd8c98229f71888f58",
+      "evidence/forma-licenses.json": "c8919180f548436217633ca7613d24370afc635d",
+      "evidence/ledger.json": "ae284f05c0252c38bf00ad13ee965c279a74a8ab",
+      "evidence/pairs.json": "e406bf0ac69999a074528ea868d642f6b272b323",
+      "evidence/render.json": "5d411ad98c3379828f91cdcdf05a2db42fd63b37"
+    },
+    "releases": [
+      {
+        "tag_name": "v1.0.0",
+        "published_at": "2026-12-05T08:00:08Z",
+        "html_url": "https://github.com/jorgescu/geometry-lab/releases/tag/v1.0.0"
+      }
+    ],
+    "runs": [
+      {
+        "id": 47496728209,
+        "head_sha": "79dd140f80f2e2aa65d97373dfc161a44b797625",
+        "path": ".github/workflows/geometry.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T08:00:12Z"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "field",
+        "id": 145601421228,
+        "status": "success",
+        "steps": [
+          [
+            "Initialize containers",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run apt-get update -qq && apt-get install --no-install-recommends -y ca-certificates curl python3-scipy python3-meep python3-matplotlib",
+            "success"
+          ],
+          [
+            "Run curl -fsSL https://raw.githubusercontent.com/jorgescu/field-lab/c3b3e0d6fac96839f90e5df79dca32ad5af2a32a/field-lab/meep_square.py -o square.py",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success"
+          ],
+          [
+            "Stop containers",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "inspect",
+        "id": 145601421429,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run python scripts/prepare.py",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "browser",
+        "id": 145601421472,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "success"
+          ],
+          [
+            "Run python scripts/prepare.py",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "upstream",
+        "id": 145601421541,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run node tests/npm_smoke.mjs",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "release",
+        "id": 145601646524,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Package the checked source and observed outputs",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "jorgescu",
+    "key": "Profile",
+    "sha": "9dbcc476ae282868eb808381c9aeca2117399025",
+    "date": "2026-12-05T00:49:27Z",
+    "observed": "2026-12-05T07:35:34.779Z",
+    "status": "verified tree",
+    "stack": "Markdown",
+    "api": "GitHub profile",
+    "persistence": "Repository files",
+    "observability": "None identified",
+    "risk": "Index links can drift. Compare to portfolio releases.",
+    "build": "UNKNOWN",
+    "testing": "UNKNOWN",
+    "deploy": "UNKNOWN",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [],
+    "manifests": {
+      "README.md": "e2b0e6d8e930995cb8a35e89627b3e53a246097a"
+    },
+    "releases": [],
+    "runs": [],
+    "jobs": []
+  },
+  {
+    "name": "Pokemon-Recognizer",
+    "key": "Archive",
+    "sha": "41d25c571e4f48d65c1390d3ef069c635b4772fa",
+    "date": "2024-11-29T19:21:11Z",
+    "observed": "2026-12-05T07:35:38.161Z",
+    "status": "verified tree",
+    "stack": "Python \u00b7 image processing and classification",
+    "api": "Local application",
+    "persistence": "Data files",
+    "observability": "UNKNOWN",
+    "risk": "Unpinned dependencies. Dataset rights and reproducibility need review.",
+    "build": "requirements.txt / main.py",
+    "testing": "UNKNOWN",
+    "deploy": "UNKNOWN",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "declared",
+        "dep": "numpy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "opencv-python",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "matplotlib",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-image",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-learn",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "deap",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-fuzzy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "Pillow",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scipy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "kagglehub",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "pandas",
+        "source": "requirements.txt"
+      }
+    ],
+    "manifests": {
+      "README.md": "fd580500c3dbd094c17eba2a989d06782804907a",
+      "requirements.txt": "d64aa89d97d036582c0a7e480926c92de6d48830"
+    },
+    "releases": [],
+    "runs": [],
+    "jobs": []
+  },
+  {
+    "name": "Pokemon-Recognizer2",
+    "key": "Archive",
+    "sha": "30f5d7fb1f564d3aaee2865c6068dfe77a3cf05f",
+    "date": "2025-01-12T09:06:36Z",
+    "observed": "2026-12-05T07:35:41.906Z",
+    "status": "verified tree",
+    "stack": "Python \u00b7 model training and recognition",
+    "api": "Local application",
+    "persistence": "Data and models",
+    "observability": "UNKNOWN",
+    "risk": "Unpinned dependencies and model provenance. Isolate before running.",
+    "build": "requirements.txt / main.py",
+    "testing": "UNKNOWN",
+    "deploy": "UNKNOWN",
+    "license": "UNKNOWN",
+    "cost": null,
+    "dependencies": [
+      {
+        "group": "declared",
+        "dep": "opencv-python",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-learn",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-image",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "scikit-fuzzy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "pandas",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "numpy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "matplotlib",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "pillow",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "fuzzywuzzy",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "python-levenshtein",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "requests",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "folium",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "plotly",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "tensorflow",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "pygments",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "tk",
+        "source": "requirements.txt"
+      },
+      {
+        "group": "declared",
+        "dep": "tkhtmlview",
+        "source": "requirements.txt"
+      }
+    ],
+    "manifests": {
+      "README.md": "fd580500c3dbd094c17eba2a989d06782804907a",
+      "requirements.txt": "ad3eb4646ec9727200a43297cc121529f16a46a5"
+    },
+    "releases": [],
+    "runs": [],
+    "jobs": []
+  }
+]
