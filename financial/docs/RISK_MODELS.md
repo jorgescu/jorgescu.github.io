@@ -1,0 +1,12 @@
+# Risk models and uncertainty
+
+| Model | Controls and interpretation | Main assumption |
+|---|---|---|
+| Index processes | Same seed and paths across modified parameters. Eight browser models, 26–104 weeks, 128–1,024 paths. GBM, arithmetic Brownian, sign walk, OU, switching volatility, downward jumps, t(4) innovations and two correlated GBMs. | Per-week h=1/52. The browser has its own seeded generator. NumPy's seed 35 is reproducible within its engine. The generators differ. |
+| Predictive fiber and Monte Carlo error | Inspect P05, P25, P50, P75, P95 at any week and the terminal histogram. The 95% normal-approximation interval around the mean uses ±1.96 SD/√n. | Conditional on the model. The confidence interval excludes model error and parameter uncertainty. |
+| Tail | Positive loss convention, losses in USD fractions or synthetic index points. Historical 99% VaR uses a discrete order statistic, ES uses all ties. Browser VaR uses the lower 5% order statistic. | Horizon is one observation for E06 and the selected elapsed horizon in the path field. Sparse historical tails. |
+| Correlation network | Rolling sample covariance, Pearson correlations and a three-vertex MST. Rolling 26-return density with five-step smoothing and enter/exit thresholds .65/.45. | All currencies have a common USD denominator. Edge strength and fused labels are descriptive. No contagion identification. |
+| Basket and geometry | Equal, concentrated and hierarchical risk parity weights. Euler components, conditional lower-tail co-occurrence, eigenvalues, HHI and exposures. Interactive EUR/GBP minimum variance under weight and turnover caps. | The estimated means can be unstable and a near-singular covariance can make optimal weights very sensitive. |
+| Derivatives | 155 modeled combinations of spot and volatility. Call, put and straddle payoffs. Upstream European pricing and Greeks. Independent 600-step CRR comparator. | Constant volatility and continuous compounding. The displayed grid is a model scenario grid. No observed smile or option quotes. |
+
+For the constrained two-asset locus a portfolio takes EUR weight w and GBP weight 1−w. Historical marginal volatilities and means stay fixed when the correlation changes. Only the upper branch beyond the minimum variance point is efficient. Equal-risk weights can lie outside the chosen interval. A zero-risk boundary under perfect anticorrelation makes Euler risk shares undefined. The separate HRP study uses the full three-asset covariance.

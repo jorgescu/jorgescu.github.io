@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+fresh/
+public/
+.ruff_cache/

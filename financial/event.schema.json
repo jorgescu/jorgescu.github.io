@@ -1,0 +1,12 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","event_id","experiment_id","run_id","parent_event_id","event_type","event_time","knowledge_time","producer","inputs","outputs","dataset_refs","artifact_refs","verification_status"],
+ "properties":{
+ "schema_version":{"const":"1.0"},"event_id":{"type":"string"},"experiment_id":{"enum":["E07","E10","E12"]},"run_id":{"type":"string"},"parent_event_id":{"type":["string","null"]},
+ "event_type":{"enum":["Signal","Order","Fill","PortfolioState","RiskEstimate","AgentEvent"]},
+ "event_time":{"type":"string","format":"date-time"},"knowledge_time":{"type":"string","format":"date-time"},
+ "producer":{"type":"string"},"inputs":{"type":"object"},"outputs":{"type":"object"},
+ "dataset_refs":{"const":["h10-fri-v1"]},"artifact_refs":{"type":"array","items":{"type":"string"},"minItems":1},"verification_status":{"const":"checked"}
+ }
+}

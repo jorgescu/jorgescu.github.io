@@ -1,0 +1,19 @@
+# Verification
+
+[Independent Linux reproduction, acquisition, Lean and advisory jobs](https://github.com/jorgescu/jorgescu.github.io/actions/runs/47499991477) · [Lean declarations](../Ledger.lean) · [Python controls](../test_lab.py) · [JavaScript checks](../tests.js).
+
+| Claim | Method and tolerance | Scope |
+|---|---|---|
+| A funded debit leaves nonnegative cash. Entry at its fill price decreases NAV by precisely its fee. Round-trip cash changes by net proceeds less fees. A duplicate ID is rejected after insertion. | Lean 4.18.0, four elaborated theorems. Axiom output contains propext and Quot.sound. No sorry or added axioms. | Algebra over integers and a list membership gate. No refinement proof connecting this model to Python floats or browser code. |
+| Cash, virtual units, requested quantity, execution cost, NAV and P&L agree with actual engine states. | Per-fill differential accounting, absolute tolerance USD 1e−7. Cash-only terminal reviewer to 1e−10 in return units. 500 generated round trips. | Integer EUR units, full long entries/exits, leverage one. |
+| Past causal features remain stable when future inputs change. | Prefix equality at four cut points for all seven rules, adversarial mutation changes the oracle action. | Detects this leakage pattern. Vintage uncertainty remains. |
+| Three-asset risk is numerically coherent. | Positive spectrum, covariance and independent component calculation. Sum of Euler contributions to 1e−12. Sorted tail checks including ties. | Sample covariance and chosen models. |
+| Two-asset optimum is feasible. | Closed form with clipping checked against a 201-point grid at 18 constraint/correlation combinations. Equal risk analytic comparison to 1e−12. | Long-only feasible interval. |
+| Random processes are reproducible. | Python GBM vs exact discretization on shared shocks, relative tolerance 1e−12. JS seeded paths, ordered bands, ES≥VaR. Sample means of four nested sizes are within 5 estimated SE. | Mathematical identity tested numerically. Sampling test is empirical. |
+| Options agree with reference values. | 155 parity and bounds cases. Independent CRR difference <0.01 at ATM. Finite-difference Greeks within 1e−7. IV within 1e−6. | No-dividend European examples. |
+| Result provenance | JSON Schema, 7,540 unique event IDs with earlier parents, real artifact pointers, strict thread read and file digests. | Trace covers 7 development accounts, 10 annual accounts and the research DAG. |
+| No live order path | Fixed package inventory, AST checks, no server in the runtime, prohibited-mode tests, disabled socket connections/process starts, read-only browser CSP and client-side network request checks. | Architectural controls for the distributed project. Python's audit hook cannot confine hostile Python code. |
+
+Twelve unittest methods include generated, metamorphic, differential, mutation and regression tests. Chromium smoke checks traverse the views at 320, 390, 820 and 1360 CSS px, control sliders and playback, compare a changed seed, inspect a DAG node, check keyboard input, reduced-motion layout and verify all accounts. Local axe-core checks on the default views used WCAG 2 A/AA and 2.1 A/AA tags and returned no violations. This provides limited accessibility evidence. CI separately exercises clean Linux wheels and Chrome. No user study, screen-reader audit or exhaustive browser matrix.
+
+The first development workflow had an invalid YAML scalar. The subsequent runner reproduced the numbers but mistook a local folder named public for an unpublished URL. The first HTTP client received a 403 from the Board. Quoted YAML, a distinct --public switch and an identified acquisition client resolved these failures. A later source scan flagged a PEM header in an upstream redaction comment. The release scanner now tests for a header followed by key data. Historical failed runs remain visible.

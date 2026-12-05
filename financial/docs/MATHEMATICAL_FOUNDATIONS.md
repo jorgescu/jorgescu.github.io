@@ -1,0 +1,11 @@
+# Mathematical conventions
+
+Let q be signed units, m the observed proxy, s adverse slip per side and f the cash fee rate. The fill price is m(1+sign(q)s), the fee is |q| times fill price times f, and cash moves by −q times fill price minus fee. NAV equals cash plus marked units. The entry fee belongs to the position basis until disposal. The cash-only terminal result is independent of intermediate displayed P&L.
+
+The maximum drawdown magnitude is max(1−NAV/running peak). Sharpe uses mean simple return divided by sample SD with a zero risk-free rate and √52 scaling. Sortino uses the square root of the mean of squared negative parts over all observations. CAGR uses actual elapsed days over 365.2425 and is omitted for runs shorter than a year. Rolling volatility is a 13-return sample SD. Missing Fridays make regular-period annualization approximate. Turnover is both sides' absolute notional divided by initial capital. The factor top-quartile turnover uses one-way changes in equal weights.
+
+Gaussian GBM is exponential accumulation of (μ−σ²/2)h + σ√hZ. The additive walk uses the same Gaussian shocks for E01. Expected terminal index is 100 exp(μT). The browser jump experiment uses a single Bernoulli event with probability λh and a fixed downward log jump. There is no compensator; changing jump intensity changes the expected return. OU uses the exact normal transition to a long-run index of 100. The t(4) experiment scales the innovation to unit variance.
+
+For covariance Σ and long weights w, volatility is √(wᵀΣw). Marginal volatility is Σw/σ. Each Euler component is its marginal value times its weight. Correlation distance for a spanning tree is √(2−2ρ). E04 keeps marginal volatilities fixed while changing all off-diagonal correlations. Positive definiteness requires −1/2 < ρ < 1 in the three-asset example.
+
+Under a no-dividend European model put-call parity is C−P = S−K exp(−rT). Greeks are compared at a nondegenerate central case with centered finite differences. Theta is per day; rho and vega are per percentage point. Risk-neutral valuation is a theoretical price and requires model assumptions. See [verification](VERIFICATION.md) for tolerances and scope of the Lean statements.

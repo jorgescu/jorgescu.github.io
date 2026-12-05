@@ -1,0 +1,23 @@
+{
+  "id": "h10-fri-v1",
+  "schema_version": "1.0",
+  "provider": "Board of Governors of the Federal Reserve System, H.10",
+  "urls": ["https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm","https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm","https://www.federalreserve.gov/releases/h10/hist/dat00_al.htm"],
+  "license": "Board public-domain numerical data, https://www.federalreserve.gov/disclaimer.htm",
+  "retrieved_utc": "2026-12-05T08:09:00.122Z",
+  "coverage": ["2017-01-06","2025-12-26"],
+  "frequency": "Friday subsample of daily FX, America/New_York",
+  "units": "USD per EUR, GBP or AUD",
+  "market": "NY noon buying reference rate",
+  "observation": "Friday 12:00",
+  "publication": "Scheduled next Monday 16:15 or next business day. Individual releases not verified.",
+  "knowledge": "Assume following Wednesday 18:00 New York. No vintage or revision timestamps.",
+  "transforms": "Select Fridays, join dates, retain ND. No interpolation, inversion, price adjustment, carry or corporate actions. Skip 11 ND dates for all assets.",
+  "sha256": "daf7bcce15a7807fad5d5d6a1d7060272314c391323652198a01acc9ff441939",
+  "selection": "WF years 2021..2025. Rank momentum windows 4,8,16,26 on prior expanding train through Y-2, take top two, choose larger net return in Y-1 (shorter window wins ties). Reset accounts, embargo final price of each selection period. Lagged warmup. Score Y once by this rule and compare to fixed hold. All other historical studies end 2024.",
+  "capital":10000,
+  "entry_weight":0.8,
+  "fee_bps":2,
+  "slip_bps":3,
+  "seed":35
+}

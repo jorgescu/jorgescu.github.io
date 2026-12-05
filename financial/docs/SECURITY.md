@@ -1,0 +1,9 @@
+# Operational boundary
+
+No broker module, key field, bank endpoint, user-supplied strategy program or shell tool is part of the application. The backtest function accepts only paper mode. Limits apply to observations, parameters, browser paths and simulation horizon. Prices must be finite and positive. The vendor manifest is checked before importing the engine. A process audit hook rejects socket connections and process starts while running experiments. This runtime executes reviewed, repository-owned modules and must never be treated as a sandbox for third-party code.
+
+Browser documents use same-origin external scripts/styles and a restrictive CSP with connect-src, object-src, form-action and base-uri disabled. No analytics, upload API, external fonts, interactive financial endpoints, service worker, remote execution or client-side storage. DOM updates write textContent and typed controls. The data script escapes opening angle brackets. The acquisition script has separate, fixed public Board/FRED URLs. Only numeric observations and ND values are distributed as CSV. There is no arbitrary CSV export or user-controlled spreadsheet formula surface.
+
+Eight tool IDs form a hard-coded research itinerary. External text, archived events and financial data never become instructions. Thread parsing is local, size-bounded, strict and preserves original records. No upload or publication of arbitrary session logs. Only the known credential-free deterministic run is included.
+
+Release checks validate the inventory, pinned dataset, manifests and public hashes, scan known secret signatures, check rendered page links and run an independent account verifier. The online OSV job checks the six locked PyPI requirements. A passing result means no listed advisory at query time. Upstream modules are a reviewed subset. The full parent project, OS and dev dependencies are outside this audit.
