@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "sep/1",
+  "id": "liu",
+  "title": "When priority changes feasibility",
+  "source": {
+    "authors": "C. L. Liu & James W. Layland",
+    "year": 1973,
+    "title": "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment",
+    "identifier": "10.1145/321738.321743",
+    "location": "JACM 20(1) · Fig. 2(a–c) and accompanying text",
+    "url": "https://doi.org/10.1145/321738.321743"
+  },
+  "claim": {
+    "id": "liu-01",
+    "statement": "With periods 2 and 5 and C₁ = 1, raising C₂ to 2 preserves feasibility under rate-monotonic priority. Reversing priority causes a deadline miss.",
+    "type": "computational",
+    "equation": "Rᵢ = Cᵢ + Σⱼ∈hp(i) ⌈Rᵢ / Tⱼ⌉ Cⱼ",
+    "requires": "Compare the published feasibility pattern with the Chronos event engine, Python tick oracle and integer time-demand test.",
+    "falsifier": "Any contrary miss classification or oracle tick disagreement rejects this reproduction.",
+    "review": "manual interpretation",
+    "parameterOrigin": "Fig. 2 and its text give periods and costs. We choose integer ticks, horizon 10 and the extra overload and EDF cases. RTA is a separate modern check."
+  },
+  "model_spec": {
+    "geometry": "One processor, A and B, D = T, no blocking",
+    "excitation": "Periodic releases from tick zero, B first for FP",
+    "solver": "chronos/5646a26",
+    "benchmarks": "Any contrary miss classification or oracle tick disagreement rejects this reproduction.",
+    "assumptions": [
+      "One fully preemptive processor",
+      "Independent periodic tasks with synchronous releases",
+      "Implicit deadlines, fixed costs and no blocking, jitter or overhead"
+    ],
+    "units": {
+      "policy": "enum",
+      "cost": "ticks",
+      "periodA": "ticks",
+      "periodB": "ticks",
+      "costA": "ticks",
+      "horizon": "ticks"
+    },
+    "parameters": [
+      {
+        "policy": "RM",
+        "cost": 1,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "RM",
+        "cost": 2,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "RM",
+        "cost": 3,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "FP",
+        "cost": 1,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "FP",
+        "cost": 2,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "EDF",
+        "cost": 2,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      },
+      {
+        "policy": "EDF",
+        "cost": 3,
+        "periodA": 2,
+        "periodB": 5,
+        "costA": 1,
+        "horizon": 10
+      }
+    ]
+  },
+  "limitations": [
+    "One hyperperiod of integer releases, drained to completion. No hardware timing.",
+    "An example cannot establish optimality. The RM utilization bound is sufficient only. EDF is an extension."
+  ],
+  "hypothesis": "How much blocking suffices to break feasibility at U = 0.9? Design a lock workload and test it outside the independent-task theorem."
+}

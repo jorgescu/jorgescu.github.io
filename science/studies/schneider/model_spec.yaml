@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "sep/1",
+  "id": "schneider",
+  "title": "Where the wave turns",
+  "source": {
+    "authors": "John B. Schneider",
+    "year": 2010,
+    "title": "Understanding the FDTD Method",
+    "identifier": "WSU · chapter 7",
+    "location": "§7.8 · pp. 177–179 · Fig. 7.7 · Eqs. 7.96–97",
+    "url": "https://eecs.wsu.edu/~schneidj/ufdtd/chap7.pdf"
+  },
+  "claim": {
+    "id": "schneider-01",
+    "statement": "At an averaged dielectric node, a finite grid predicts a reflection coefficient different from the continuum value of −1/3.",
+    "type": "computational",
+    "equation": "Γₕ = (Z₂ cos κ₁ − Z₁ cos κ₂) / (Z₂ cos κ₁ + Z₁ cos κ₂)",
+    "requires": "Measure electric spectra in two runs and de-embed to the interface. Compare with discrete and continuum theory separately.",
+    "falsifier": "A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.",
+    "review": "manual interpretation",
+    "parameterOrigin": "Fig. 7.7 gives εr = 1 and 4, mean 2.5 and 10 vacuum cells per wavelength. We choose S = 0.8, the SI scale, pulse, window, walls and 50-cell refinement. Wave and cavity controls are original."
+  },
+  "model_spec": {
+    "geometry": "10 m line with a midpoint interface or uniform control",
+    "excitation": "Right-going Gaussian packet of width σ = 0.42 m or a free PEC sine mode",
+    "solver": "yee/1",
+    "benchmarks": "A complex grid residual above 0.003 challenges the selected coefficient. Continuum errors above 0.01 reject continuum agreement.",
+    "assumptions": [
+      "Normal incidence in one dimension",
+      "Linear, lossless, nondispersive media with equal permeability",
+      "Mean permittivity at the interface E node",
+      "Isolate the first encounter before a boundary return"
+    ],
+    "units": {
+      "kind": "enum",
+      "cells": "1",
+      "S": "1",
+      "eps": "1",
+      "mu": "1",
+      "A": "V/m",
+      "f": "MHz",
+      "x": "m",
+      "boundary": "enum",
+      "mode": "1"
+    },
+    "parameters": [
+      {
+        "kind": "interface",
+        "cells": 1000,
+        "S": 0.8,
+        "eps": 4,
+        "mu": 1,
+        "A": 1,
+        "f": 599.584916,
+        "x": 2,
+        "boundary": "Mur",
+        "mode": 4
+      },
+      {
+        "kind": "interface",
+        "cells": 200,
+        "S": 0.8,
+        "eps": 4,
+        "mu": 1,
+        "A": 1,
+        "f": 599.584916,
+        "x": 2,
+        "boundary": "Mur",
+        "mode": 4
+      },
+      {
+        "kind": "wave",
+        "cells": 1000,
+        "S": 0.8,
+        "eps": 1,
+        "mu": 1,
+        "A": 1,
+        "f": 599.584916,
+        "x": 2,
+        "boundary": "Mur",
+        "mode": 4
+      },
+      {
+        "kind": "cavity",
+        "cells": 240,
+        "S": 0.8,
+        "eps": 1,
+        "mu": 1,
+        "A": 1,
+        "f": 599.584916,
+        "x": 2,
+        "boundary": "PEC",
+        "mode": 4
+      }
+    ]
+  },
+  "limitations": [
+    "One point of Fig. 7.7. Neither the full complex locus nor universal optimality is tested.",
+    "The benchmark specifies no pulse or time window. No material loss or measurement is represented."
+  ],
+  "hypothesis": "Would a non-averaged interface node introduce a phase shift? Sweep its permittivity with a two-probe phase reference."
+}

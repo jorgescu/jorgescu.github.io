@@ -1,0 +1,603 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input",
+          "type": "string"
+        },
+        "observations": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Observations",
+          "type": "string"
+        },
+        "payload": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Payload",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input",
+        "observations",
+        "payload"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{1,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "mathematical",
+            "empirical",
+            "computational",
+            "comparative",
+            "predictive",
+            "methodological",
+            "causal"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "equation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Equation",
+          "type": "string"
+        },
+        "requires": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Requires",
+          "type": "string"
+        },
+        "falsifier": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Falsifier",
+          "type": "string"
+        },
+        "review": {
+          "enum": [
+            "manual interpretation",
+            "literal",
+            "inferred"
+          ],
+          "title": "Review",
+          "type": "string"
+        },
+        "parameterOrigin": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Parameterorigin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "type",
+        "equation",
+        "requires",
+        "falsifier",
+        "review",
+        "parameterOrigin"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Commit",
+          "type": "string"
+        },
+        "files": {
+          "additionalProperties": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Runtime",
+          "type": "object"
+        },
+        "started": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Started",
+          "type": "string"
+        },
+        "seconds": {
+          "minimum": 0,
+          "title": "Seconds",
+          "type": "number"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "null"
+        },
+        "state": {
+          "const": "SUCCEEDED",
+          "title": "State",
+          "type": "string"
+        },
+        "trace": {
+          "additionalProperties": true,
+          "title": "Trace",
+          "type": "object"
+        }
+      },
+      "required": [
+        "commit",
+        "files",
+        "runtime",
+        "started",
+        "seconds",
+        "seed",
+        "state",
+        "trace"
+      ],
+      "title": "Execution",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "properties": {
+        "geometry": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Geometry",
+          "type": "string"
+        },
+        "excitation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Excitation",
+          "type": "string"
+        },
+        "solver": {
+          "enum": [
+            "yee/1",
+            "chronos/5646a26"
+          ],
+          "title": "Solver",
+          "type": "string"
+        },
+        "benchmarks": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Benchmarks",
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "units": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Units",
+          "type": "object"
+        },
+        "parameters": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Pulse"
+              },
+              {
+                "$ref": "#/$defs/TaskCase"
+              }
+            ]
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "geometry",
+        "excitation",
+        "solver",
+        "benchmarks",
+        "assumptions",
+        "units",
+        "parameters"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "Pulse": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "interface",
+            "wave",
+            "cavity"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "cells": {
+          "maximum": 1200,
+          "minimum": 60,
+          "multipleOf": 2,
+          "title": "Cells",
+          "type": "integer"
+        },
+        "S": {
+          "maximum": 1,
+          "minimum": 0.45,
+          "title": "S",
+          "type": "number"
+        },
+        "eps": {
+          "maximum": 9,
+          "minimum": 1,
+          "title": "Eps",
+          "type": "number"
+        },
+        "mu": {
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Mu",
+          "type": "number"
+        },
+        "A": {
+          "maximum": 10,
+          "minimum": 0.01,
+          "title": "A",
+          "type": "number"
+        },
+        "f": {
+          "maximum": 900,
+          "minimum": 100,
+          "title": "F",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 3,
+          "minimum": 1.8,
+          "title": "X",
+          "type": "number"
+        },
+        "mode": {
+          "maximum": 10,
+          "minimum": 2,
+          "title": "Mode",
+          "type": "integer"
+        },
+        "boundary": {
+          "enum": [
+            "PEC",
+            "Mur"
+          ],
+          "title": "Boundary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "cells",
+        "S",
+        "eps",
+        "mu",
+        "A",
+        "f",
+        "x",
+        "mode",
+        "boundary"
+      ],
+      "title": "Pulse",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "authors": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Authors",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "identifier": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "location": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 500,
+          "pattern": "^https://[^\\s]+$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authors",
+        "year",
+        "title",
+        "identifier",
+        "location",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Study": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "sep/1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{1,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "claim": {
+          "$ref": "#/$defs/Claim"
+        },
+        "model_spec": {
+          "$ref": "#/$defs/Model"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        },
+        "hypothesis": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Hypothesis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "title",
+        "source",
+        "claim",
+        "model_spec",
+        "limitations",
+        "hypothesis"
+      ],
+      "title": "Study",
+      "type": "object"
+    },
+    "TaskCase": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "enum": [
+            "RM",
+            "FP",
+            "EDF"
+          ],
+          "title": "Policy",
+          "type": "string"
+        },
+        "cost": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "costA": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Costa",
+          "type": "integer"
+        },
+        "periodA": {
+          "maximum": 12,
+          "minimum": 2,
+          "title": "Perioda",
+          "type": "integer"
+        },
+        "periodB": {
+          "maximum": 12,
+          "minimum": 2,
+          "title": "Periodb",
+          "type": "integer"
+        },
+        "horizon": {
+          "maximum": 60,
+          "minimum": 2,
+          "title": "Horizon",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "policy",
+        "cost",
+        "costA",
+        "periodA",
+        "periodB",
+        "horizon"
+      ],
+      "title": "TaskCase",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "UNEXAMINED",
+            "INSUFFICIENT INFORMATION",
+            "INCONSISTENT",
+            "SUPPORTED BY ANALYTICAL CHECK",
+            "SUPPORTED BY NUMERICAL EVIDENCE",
+            "REPRODUCED UNDER STATED CONDITIONS",
+            "PARTIALLY REPRODUCED",
+            "CONTRADICTED UNDER STATED CONDITIONS",
+            "INCONCLUSIVE",
+            "NOT APPLICABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "targets": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Targets",
+          "type": "object"
+        },
+        "evidence": {
+          "items": {
+            "enum": [
+              "analytical",
+              "simulation",
+              "synthetic",
+              "published physical",
+              "own physical",
+              "imported",
+              "not obtained"
+            ],
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "discrepancies": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Discrepancies",
+          "type": "array"
+        },
+        "scope": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "targets",
+        "evidence",
+        "discrepancies",
+        "scope"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "$ref": "#/$defs/Study"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "formula": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Formula",
+      "type": "array"
+    },
+    "observations": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Observations",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "hashes": {
+      "$ref": "#/$defs/Artifact"
+    }
+  },
+  "required": [
+    "study",
+    "execution",
+    "formula",
+    "observations",
+    "verification",
+    "hashes"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

@@ -1,0 +1,196 @@
+{
+  "up": {
+    "commit": "92fce47d702ff37a655ec3d165c8eaffa70fc363",
+    "tree": "92fce47d702ff37a655ec3d165c8eaffa70fc363",
+    "releases": [],
+    "paths": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "skills/cst-automation/SKILL.md",
+      "skills/cst-automation/scripts/remote/run_remote_cst.py",
+      "skills/cst-automation/scripts/remote/spawn_detached.py",
+      "skills/cst-em-sim/SKILL.md",
+      "skills/cst-em-sim/references/cst-interface-guide.md",
+      "skills/cst-em-sim/references/cst-project-layout.md",
+      "skills/cst-em-sim/references/paper-ant3-spec.md",
+      "skills/cst-em-sim/references/solver-startup-troubleshooting.md",
+      "skills/cst-em-sim/references/step-import-guide.md",
+      "skills/cst-em-sim/scripts/build_ant3.py",
+      "skills/cst-em-sim/scripts/cst_runner.py",
+      "skills/cst-em-sim/scripts/fix_export_history.py",
+      "skills/cst-em-sim/scripts/params.py",
+      "skills/cst-modeling-guide/SKILL.md",
+      "skills/cst-modeling-guide/references/boundary-guide.md",
+      "skills/cst-modeling-guide/references/mesh-guide.md",
+      "skills/cst-modeling-guide/references/port-guide.md",
+      "skills/cst-modeling-guide/references/solver-params.md",
+      "skills/cst-result-report/SKILL.md",
+      "skills/cst-result-report/templates/analyze_s11.py",
+      "skills/cst-result-report/templates/paper_compare.py",
+      "skills/cst-result-report/templates/plot_report.py",
+      "skills/cst-result-report/templates/plots_config_example.json",
+      "skills/cst-result-report/templates/report_template.md",
+      "skills/em-innovation/SKILL.md",
+      "skills/em-simulation-pipeline/SKILL.md",
+      "skills/em-verification/SKILL.md",
+      "skills/paper-formula-falsify/SKILL.md",
+      "skills/paper-formula-falsify/references/checklist.md",
+      "skills/paper-formula-falsify/references/flaw_taxonomy.md",
+      "skills/paper-formula-falsify/references/two-stage-review-workflow.md",
+      "skills/paper-formula-falsify/scripts/falsify_template.py",
+      "skills/paper-parser/SKILL.md",
+      "skills/vision/.env.example",
+      "skills/vision/SKILL.md",
+      "skills/vision/vision.js"
+    ]
+  },
+  "portfolio": {
+    "commit": "4dad99cd0f54a57780bb9eb074c245ae82ef1d11",
+    "tree": "4dad99cd0f54a57780bb9eb074c245ae82ef1d11",
+    "releases": [],
+    "paths": [
+      ".github/workflows/azure-static-web-apps-green-moss-0d80b3e03.yml",
+      ".github/workflows/close-pull-requests.yml"
+    ]
+  },
+  "chronos-lab": {
+    "commit": "5646a261fcea7a3c62d281c645435e4be5947600",
+    "tree": "5646a261fcea7a3c62d281c645435e4be5947600",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/case-study.md",
+      "docs/ci-and-supply-chain.md",
+      "docs/model.md",
+      "docs/proofs.md",
+      "docs/try.md",
+      "docs/verification.md",
+      "tests/bench.mjs",
+      "tests/browser/workbench.spec.mjs",
+      "tests/core.test.mjs",
+      "tests/golden/schedules.json",
+      "tests/oracle.py"
+    ]
+  },
+  "faultline-queue": {
+    "commit": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+    "tree": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/benchmark.md",
+      "docs/ci-and-supply-chain.md",
+      "docs/decisions.md",
+      "docs/failures.md",
+      "docs/guarantees.md",
+      "docs/local-service.md",
+      "docs/operations.md",
+      "docs/quickstart.md",
+      "docs/third-party.md",
+      "tests/contracts.py",
+      "tests/extras.py",
+      "tests/integration.py",
+      "tests/locustfile.py",
+      "tests/requirements-extra.txt",
+      "tests/requirements.txt"
+    ]
+  },
+  "agent-trace-lab": {
+    "commit": "7a43400ed0284ea9746c8f64d5b30a78cdde95ae",
+    "tree": "7a43400ed0284ea9746c8f64d5b30a78cdde95ae",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/ci-and-supply-chain.md",
+      "docs/dependencies.md",
+      "docs/evaluations.md",
+      "docs/execution-model.md",
+      "docs/operations.md",
+      "docs/telemetry.md",
+      "docs/threat-model.md",
+      "docs/walkthrough.md",
+      "tests/test_interfaces.py",
+      "tests/test_runtime.py"
+    ]
+  },
+  "machine-room": {
+    "commit": "b14c399d65ad74205b4846aff8f81a617ce05995",
+    "tree": "b14c399d65ad74205b4846aff8f81a617ce05995",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/architecture.md",
+      "docs/ci-and-supply-chain.md",
+      "docs/isa-spec.md",
+      "docs/references.md",
+      "docs/verification.md",
+      "tests/batch.mjs",
+      "tests/bench.mjs",
+      "tests/browser.py",
+      "tests/core.test.mjs",
+      "tests/reference.py"
+    ]
+  },
+  "evaluation-lab": {
+    "commit": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+    "tree": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/ci-and-supply-chain.md",
+      "docs/dataset-card.md",
+      "docs/limitations.md",
+      "docs/methodology.md",
+      "docs/model-card.md",
+      "docs/study-protocol.md",
+      "tests/browser_acceptance.py",
+      "tests/test_delivery.py",
+      "tests/test_validity.py"
+    ]
+  },
+  "drum-interlock-lab": {
+    "commit": "decae3249d2edd6b475e0a29500820ad909d7a15",
+    "tree": "decae3249d2edd6b475e0a29500820ad909d7a15",
+    "releases": [],
+    "paths": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "docs/ci-and-supply-chain.md",
+      "docs/hardware-evidence.md",
+      "docs/safety-model.md",
+      "docs/sim-assumptions.md",
+      "tests/test_replay.py",
+      "tests/wasm_parity.mjs",
+      "tests/ztest/CMakeLists.txt",
+      "tests/ztest/prj.conf",
+      "tests/ztest/src/main.c",
+      "tests/ztest/testcase.yaml"
+    ]
+  },
+  "jorgescu.github.io": {
+    "commit": "7319105f8d30231cfcfee97fea361252eb99de71",
+    "tree": "7319105f8d30231cfcfee97fea361252eb99de71",
+    "releases": [],
+    "paths": [
+      ".github/workflows/pages.yml"
+    ]
+  }
+}
