@@ -7,6 +7,7 @@ on:
       - INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip
       - .github/workflows/pages.yml
       - "brand/**"
+      - "spatial-pages/**"
       - "science-pages/**"
   workflow_dispatch:
 
@@ -279,6 +280,15 @@ jobs:
         run: python3 brand/apply.py
       - name: Publish verified scientific instruments
         run: python3 science-pages/install.py
+      - name: Fetch pinned spatial workbench
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jorgescu/geometry-lab
+          path: spatial-src
+          ref: 79dd140f80f2e2aa65d97373dfc161a44b797625
+          persist-credentials: false
+      - name: Install Geometry Lab and verify selection order
+        run: python3 spatial-pages/install.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
@@ -301,3 +311,41 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  spatial-inspection:
+    needs: deploy
+    if: contains(github.event.head_commit.message, 'MP-31') || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jorgescu/geometry-lab
+          ref: 79dd140f80f2e2aa65d97373dfc161a44b797625
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - name: Anonymous public route and browser checks
+        env:
+          PUBLIC_URL: https://jorgescu.github.io/work/geometry-lab/
+        run: |
+          python -m pip install --only-binary=:all: playwright==1.62.0
+          python scripts/prepare.py
+          for attempt in $(seq 1 20); do
+            rev=$(curl -fsSL "${PUBLIC_URL}rev.txt?check=$attempt" || true)
+            if [ "$rev" = "79dd140f80f2e2aa65d97373dfc161a44b797625" ]; then break; fi
+            sleep 5
+          done
+          test "$rev" = 79dd140f80f2e2aa65d97373dfc161a44b797625
+          for route in "" "work/" "labs/"; do
+            curl -fsSL "https://jorgescu.github.io/$route?check=$GITHUB_SHA" -o route.html
+            grep -q 'class="geometry-project"' route.html
+          done
+          CHROME=$(which google-chrome) python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-geometry
+          path: out/
