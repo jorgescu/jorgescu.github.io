@@ -122,3 +122,7 @@ install_perception(root, brand)
 
 from formal import install as install_formal
 install_formal(root, brand)
+
+# Publish presentation-only editions without changing archived instrument bytes.
+from obsidian_studio import install as install_obsidian
+install_obsidian(root, brand)

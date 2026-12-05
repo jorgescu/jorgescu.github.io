@@ -1,0 +1,102 @@
+/* Presentation projection for the original workbenches. IDS / Tránsito B5.
+   Preserve data, event timing, layout and independently archived builds. */
+:root {
+  color-scheme: dark;
+  --is-canvas: var(--ids-surface-canvas,#000000);
+  --is-panel: var(--ids-surface-panel,#0d0d0d);
+  --is-raised: var(--ids-surface-raised,#101010);
+  --is-overlay: var(--ids-surface-overlay,#1f1e20);
+  --is-ink: var(--ids-text-primary,#d2cfcc);
+  --is-head: var(--ids-text-heading,#e9e5df);
+  --is-muted: var(--ids-text-secondary,#b9b6b2);
+  --is-line: var(--ids-border-subtle,#363636);
+  --is-edge: var(--ids-border-default,#797679);
+  --is-brand: var(--ids-accent-brand,#c8115c);
+  --is-focus: var(--ids-accent-interactive,#ff97b9);
+  --is-good: var(--ids-state-completed,#9bdaae);
+  --is-bad: var(--ids-state-failed,#ff9283);
+  --is-warn: var(--ids-state-warning,#ffc19d);
+  --is-cyan: var(--ids-signal-input,#7adbcf);
+  --is-brass: var(--ids-signal-output,#edbf74);
+  --bg:var(--is-canvas);--paper:var(--is-canvas);--sand:var(--is-canvas);
+  --ink:var(--is-ink);--text:var(--is-ink);--muted:var(--is-muted);
+  --line:var(--is-line);--border:var(--is-line);--nav:var(--is-panel);--dark:var(--is-panel);
+  --accent:var(--is-focus);--purple:var(--is-focus);--teal:var(--is-cyan);--aqua:var(--is-cyan);
+  --green:var(--is-good);--red:var(--is-bad);--orange:var(--is-warn);--mint:var(--is-focus);--blue:var(--is-cyan);
+  --a:#8ebdf8;--b:#ffc19d;
+  --labs-accent:var(--is-focus);--labs-surface:var(--is-raised);--labs-line:var(--is-edge);--labs-focus:var(--is-head);
+  background:var(--is-canvas);color:var(--is-ink);
+}
+body{background:var(--is-canvas);color:var(--is-ink)}
+header,body>.top{background:var(--is-canvas);color:var(--is-head);border-bottom:1px solid var(--is-line);box-shadow:none}
+header .brand,header .top strong{color:var(--is-head);font-weight:600;letter-spacing:-.02em}
+header .brandmark,header .mark,header .logo,header .chip,header .brand>svg{background:var(--is-mark) center/contain no-repeat!important;color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:34px;height:34px;flex-shrink:0}
+header .brandmark>*,header .mark>*,header .brand>svg>*{visibility:hidden}
+header .brand b{color:var(--is-ink)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;color:var(--is-head)}
+h2,h3{color:var(--is-head);letter-spacing:-.025em}
+.eyebrow,.kicker,.over,.scopeKicker{color:var(--is-muted);letter-spacing:.11em}
+.eyebrow::before,.kicker::before,.over::before{content:"";display:inline-block;width:14px;height:2px;vertical-align:middle;background:var(--is-brand);margin-right:8px}
+.kicker i{display:none}
+.card,.panel,aside,.notes,.arm,.telemetry,.scope{background:var(--is-panel);color:var(--is-ink);border:1px solid var(--is-line);border-radius:4px;box-shadow:none}
+.arm{border-top:3px solid var(--arm)}
+.scope,.machine{background:var(--is-raised)}
+.asideHead,.metrics,.meters,.scrub,.toolbar:not(:has(.buttons)),.detail,.binInfo,.formula,.notice,.state.panel,#graph{background:var(--is-raised);border-color:var(--is-line);color:var(--is-ink);box-shadow:none;border-radius:4px}
+#graph{background:var(--is-raised)}
+.maincard,.detail,.dataset{border-left-color:var(--is-brand)}
+.summary.card{border-top-color:var(--is-brand)}
+.metrics>div,.meters>div,.state dl div,.stats div,.sectionHead,th,td,.reg,.cell{border-color:var(--is-line)}
+.metrics span,.meters span,.field,.paramrow label,.codeRow .addr,.codeRow .word,.reg span,.reg small,.cell small,.phase,.state:not(.panel),footer,nav,.guide{color:var(--is-muted)}
+button,select,input:not([type=range],[type=checkbox],[type=radio]),textarea{color:var(--is-ink);background-color:var(--is-raised);border-color:var(--is-edge);border-radius:4px;box-shadow:none}
+select{appearance:auto;background-image:none;padding-right:.6em}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--is-brand)}
+button:hover:not(:disabled),select:hover,.accent:hover,.guide:hover{background:#27141e;color:var(--is-head);border-color:var(--is-focus)}
+button.primary,button.accent,.timeline button{background:#86103e;color:var(--is-head);border-color:var(--is-brand)}
+button[aria-pressed=true]:not(:disabled),.seg button[aria-pressed=true],nav button.active{background:#27141e;color:var(--is-focus);border-color:var(--is-brand)}
+nav button,nav a{color:var(--is-muted)}
+nav button[aria-pressed=true],nav button.active{box-shadow:inset 0 -2px var(--is-brand)}
+:focus-visible{outline:2px solid var(--is-head)!important;outline-offset:3px}
+a,summary{color:var(--is-focus)}
+.seg{background:var(--is-panel);border-color:var(--is-line)}
+.status,.badge,.mode:not(.control),.tag:not(.arm .tag),.node{background:var(--is-overlay);color:var(--is-ink);border-color:var(--is-edge);border-radius:4px}
+.status:not(.bad),.tag.good,.ok{color:var(--is-good);background:#14231b;border-color:#41604b}
+.badge.bad,.tag.attn,.late,.error{color:var(--is-bad);background:#291714;border-color:#9c554b}
+.warn,.faultinfo.tripped{color:var(--is-warn)}
+.node.current,.codeRow.active,.changed{background:#291722!important;border-color:var(--is-brand)!important;color:var(--is-head)}
+.flags .on,.phase.active{background:#20332d;color:var(--is-good);border-color:var(--is-good)}
+.phase.active.fault{background:#301a18;color:var(--is-bad);border-color:var(--is-bad)}
+th,thead th{background:var(--is-raised);color:var(--is-muted);border-color:var(--is-line)}
+#events tr:last-child{background:#21151d}
+.scope p,.scope small,.scope #pcChip,.wordBits,.liveRow span{color:var(--is-muted)}
+.scope b,.liveRow strong{color:var(--is-cyan)}
+.addressParts div,.threadGrid div{background:var(--is-overlay);border-color:var(--is-line)}
+.liveRow,.seq{border-color:var(--is-edge)}
+.machine h2,.out.on,.out.on b{color:var(--is-cyan)}.machine.bad h2{color:var(--is-bad)}
+.out{border-color:var(--is-edge);color:var(--is-muted)}.out.on{border-color:var(--is-cyan)}
+.axis,.chronos-chart-svg .chronos-axis{fill:var(--is-muted)}
+.chronos-chart-frame,.chronos-chart-legend,.chronos-chart-note,.chronos-chart-empty{color:var(--is-muted)}
+.chronos-chart-svg [fill="#e5edeb"],.chronos-chart-svg [fill="#f0f4f3"]{fill:var(--is-overlay)}
+.chronos-chart-svg [stroke="#d7e1df"]{stroke:var(--is-line)}
+.chronos-chart-svg [fill="#294c51"],.chronos-chart-svg [fill="#173e43"],.chronos-chart-svg [fill="#3f5b5f"]{fill:var(--is-muted)}
+.chronos-chart-svg [stroke="#173e43"],.chronos-chart-svg [stroke="#3f5b5f"]{stroke:var(--is-muted)}
+.chronos-chart-svg [fill="#f7e3cf"]{fill:#4a3429}
+.chronos-chart-svg [fill="#a23235"]{fill:var(--is-bad)}.chronos-chart-svg [stroke="#a23235"]{stroke:var(--is-bad)}
+.chronos-chart-tip{background:var(--is-overlay);color:var(--is-head);border:1px solid var(--is-line)}
+.chronos-mark-ready{border-color:var(--is-muted)}.chronos-mark-release{border-top-color:var(--is-muted)}
+/* Preserve distinct scientific/operational signal colors; adapt only contrast. */
+#graph svg text{fill:var(--is-muted)}
+#graph svg [stroke="#dfdce8"],#graph svg [stroke="#a7a5bb"]{stroke:var(--is-edge)}
+#graph svg [fill="white"]{fill:var(--is-raised)}
+#graph svg [fill="#5c4a95"]{fill:#bda6f5}#graph svg [stroke="#51408b"]{stroke:#bda6f5}
+#graph svg [fill="#207260"]{fill:var(--is-cyan)}#graph svg [fill="#a34a24"]{fill:var(--is-warn)}#graph svg [stroke="#a34a24"]{stroke:var(--is-warn)}
+#plot [fill="#50635d"]{fill:var(--is-muted)}#plot [stroke="#dce5df"]{stroke:var(--is-line)}
+#plot [stroke="#086956"],.graphline{stroke:var(--is-cyan)}#plot [stroke="#a74721"]{stroke:var(--is-warn)}#plot [stroke="#233c31"]{stroke:var(--is-focus)}
+svg [stroke="#c4d2d7"]{stroke:var(--is-line)}
+svg [fill="#576782"],svg [fill="#48566b"],svg [fill="#546077"]{fill:var(--is-muted)}
+svg [stroke="#dce1ea"],svg [stroke="#cdd4df"]{stroke:var(--is-line)}
+svg [stroke="#8c96a6"],svg [stroke="#23334d"]{stroke:var(--is-edge)}
+svg [fill="#3949a4"]{fill:#8ebdf8}svg [stroke="#3949a4"]{stroke:#8ebdf8}
+svg [fill="#ae451f"]{fill:#ffc19d}svg [stroke="#ae451f"]{stroke:#ffc19d}
+.arm{--arm:var(--a)!important}.arm:nth-child(2){--arm:var(--b)!important}
+/* The original hidden state, layout and motion semantics remain intact. */
+[hidden]{display:none!important}
