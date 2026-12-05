@@ -24,38 +24,38 @@ old_mark = '<img src="/assets/mark.svg" width="25" height="25" alt="">'
 new_mark = '<img src="/assets/transito-b5.svg" width="36" height="36" alt="">'
 
 images = {
-    "/assets/social-jorge.png": "/assets/social-c2.png",
-    "/assets/social-chronos-jorge.png": "/assets/chronos-c2.png",
-    "/assets/social-faultline-jorge.png": "/assets/faultline-c2.png",
-    "/essay-assets/machinery/cover.png": "/assets/machinery-c2.png",
+    "/assets/social-jorge.png": "/assets/social-c2a.png",
+    "/assets/social-chronos-jorge.png": "/assets/chronos-c2a.png",
+    "/assets/social-faultline-jorge.png": "/assets/faultline-c2a.png",
+    "/essay-assets/machinery/cover.png": "/assets/machinery-c2a.png",
 }
 
 # Create separate display versions. The evidence manifest and its original
 # media, including the recordings, stay byte-for-byte intact.
 diagram_palette = {
-    "#f7f5eb": "#101010", "#252d27": "#f4f4f4", "#49574c": "#bfbfbf",
+    "#f7f5eb": "#101010", "#252d27": "#d2cfcc", "#49574c": "#b9b6b2",
     "#314a3c": "#c8115c", "#fffaf0": "#ffffff", "#94432b": "#ffc19d",
     "#dce6c5": "#2d2d2d", "#efe0d5": "#333333", "#bac3af": "#777777",
-    "#25332b": "#0d0d0d", "#536458": "#555555", "#d7dfd7": "#bfbfbf",
-    "#e1edaa": "#d4d4d4", "#f2f1e7": "#101010", "#25342b": "#f4f4f4",
-    "#c8ccbf": "#4a4a4a", "#426450": "#d4d4d4", "#a74929": "#c8115c",
-    "#ffffff": "#ffffff", "#172f27": "#f4f4f4", "#963d22": "#ffc19d",
+    "#25332b": "#0d0d0d", "#536458": "#555555", "#d7dfd7": "#b9b6b2",
+    "#e1edaa": "#d2cfcc", "#f2f1e7": "#101010", "#25342b": "#d2cfcc",
+    "#c8ccbf": "#4a4a4a", "#426450": "#d2cfcc", "#a74929": "#c8115c",
+    "#ffffff": "#ffffff", "#172f27": "#d2cfcc", "#963d22": "#ffc19d",
     "#78361e": "#ffc19d",
 }
 for diagram in sorted((assets / "diagrams").glob("*.svg")):
-    if diagram.stem.endswith(("-c2", "-n2")):
+    if diagram.stem.endswith(("-c2a", "-c2", "-n2")):
         continue
     colors = diagram_palette.copy()
     svg = diagram.read_text(encoding="utf-8")
     if diagram.stem == "faultline":
-        colors["#f7f5eb"] = "#f4f4f4"  # text on an already dark background
+        colors["#f7f5eb"] = "#d2cfcc"  # text on an already dark background
     elif diagram.stem == "chronos":
         svg = re.sub(r'fill="#ffffff"([^>]*>A[12]</text>)', r'fill="#000000"\1', svg)
     elif diagram.stem == "chronos-comparison":
-        colors["#dce6c5"] = "#d4d4d4"
+        colors["#dce6c5"] = "#d2cfcc"
         svg = re.sub(r'fill="#252d27"([^>]*>A[12]</text>)', r'fill="#000000"\1', svg)
     rendered = re.sub(r"#[0-9a-f]{6}\b", lambda m: colors.get(m[0], m[0]), svg)
-    target = diagram.with_stem(diagram.stem + "-c2")
+    target = diagram.with_stem(diagram.stem + "-c2a")
     target.write_text(rendered, encoding="utf-8")
     images["/" + diagram.relative_to(root).as_posix()] = "/" + target.relative_to(root).as_posix()
 for path in images.values():
@@ -70,7 +70,7 @@ def prepare_rings(html):
     for key in ("capability", "legitimacy", "role"):
         field = field.replace(f'<g id="{key}"', f'<g class="ring ring-{key}"')
     for old, new in {
-        "#283a32": "#0d0d0d", "#63735f": "#363636", "#bcc9a9": "#bfbfbf",
+        "#283a32": "#0d0d0d", "#63735f": "#363636", "#bcc9a9": "#b9b6b2",
         "#23362e": "#000000", "#f3e8b3": "currentColor",
         "#d4e5ac": "currentColor", "#f3b39a": "currentColor",
     }.items():

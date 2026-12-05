@@ -1,13 +1,13 @@
-/* C2 Obsidian. Reserve B5 for graphics and underlines; use light type. */
+/* Obsidian A. Warm gray for reading, lighter headings, B5 for emphasis. */
 :root {
   color-scheme: dark;
   --paper: #000;
-  --ink: #f4f4f4;
-  --muted: #bfbfbf;
+  --ink: #d2cfcc;
+  --muted: #b9b6b2;
   --line: #363636;
   --panel: #0d0d0d;
   --card-bg: #101010;
-  --trace: #d4d4d4;
+  --trace: var(--ink);
   --brand: #c8115c;
   --focus: var(--ink);
   --forest: var(--panel);
@@ -19,6 +19,9 @@
   --hardware: #d5d5d5;
   --unverified: #e3cbac;
 }
+:where(main p, main li, main blockquote) { color:var(--muted); }
+:where(main h1, main h2, main h3, main h4) { color:var(--essay-ink, var(--ink)); }
+.cardtext>p.card-result { color:var(--muted); }
 .mast { border-bottom:0; }
 .mast .brand img { display:block; width:36px; height:36px; flex-shrink:0; }
 .mast nav a { color:var(--muted); }
@@ -111,7 +114,7 @@ details > summary::-webkit-details-marker { color:var(--brand); }
 .featured-essay { color:var(--ink); background:var(--panel); border-color:var(--line); }
 .featured-essay :is(.essay-kicker,.essay-themes,.essay-personal,.essay-summary),
 .featured-essay .essay-cover figcaption { color:var(--muted); }
-.featured-essay .essay-opening { color:var(--ink); border-color:var(--brand); }
+.featured-essay .essay-opening { color:var(--muted); border-color:var(--brand); }
 .featured-essay .essay-cover img { border-color:var(--line); }
 .essay-reader {
   --essay-ink:var(--ink);
@@ -127,6 +130,8 @@ details > summary::-webkit-details-marker { color:var(--brand); }
   background:black;
   box-shadow:none;
 }
+.essay-reader :where(p, li, blockquote) { color:var(--essay-secondary); }
+.essay-reader:has(#essay-contrast:checked) .essay-paragraph { color:var(--essay-ink); }
 .essay-intro h1 em, .essay-reader .lens-controls input:checked+span,
 .essay-sidenote strong, .essay-noteref, .spoiler strong { color:var(--essay-ink); }
 .essay-navigation li::marker, .essay-intro .eyebrow { color:var(--essay-secondary); }
