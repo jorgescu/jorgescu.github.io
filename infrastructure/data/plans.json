@@ -1,0 +1,338 @@
+[
+  {
+    "id": "gh",
+    "provider": "GitHub",
+    "name": "GitHub Pages",
+    "listing": "github.com",
+    "capability": "Static delivery",
+    "freeTierType": "Public repository eligibility",
+    "refs": [
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+    ],
+    "description": "1 GB published site. Soft bandwidth guideline of 100 GB/month.",
+    "decision": "Existing public portfolio host. Static output can move.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "siteMB": 1000,
+      "transferGBMonth": 100
+    },
+    "commercial": "No commercial SaaS or transaction-first site",
+    "overage": "Soft bandwidth limit. Throttling possible.",
+    "portability": "Static files",
+    "protocols": "HTTPS",
+    "deployment": "Static",
+    "alternatives": [
+      "pages"
+    ],
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Monthly soft transfer. Size does not reset."
+  },
+  {
+    "id": "actions",
+    "provider": "GitHub",
+    "name": "GitHub Actions",
+    "listing": "github.com",
+    "capability": "Build",
+    "freeTierType": "Public standard runners",
+    "refs": [
+      "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "https://docs.github.com/en/actions/concepts/billing-and-usage"
+    ],
+    "description": "Public standard compute is free. Larger runners, storage and private usage require separate review.",
+    "decision": "Reuse existing public standard Pages job. No new cache or separate upload.",
+    "verified": "2026-12-05",
+    "overage": "Billable products exist"
+  },
+  {
+    "id": "api",
+    "provider": "GitHub",
+    "name": "GitHub REST",
+    "listing": "github.com",
+    "capability": "Evidence",
+    "freeTierType": "Renewable",
+    "refs": [
+      "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+    ],
+    "description": "60 primary unauthenticated requests/hour per IP. Secondary limits apply.",
+    "decision": "Optional public read. Stop on throttle. Bundled snapshot stays usable.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "requestsHour": 60
+    },
+    "overage": "Rate limited",
+    "auth": "No token on selected endpoints",
+    "protocols": "HTTPS / JSON"
+  },
+  {
+    "id": "releases",
+    "provider": "GitHub",
+    "name": "GitHub Releases",
+    "listing": "github.com",
+    "capability": "Artifacts",
+    "freeTierType": "Repository feature",
+    "refs": [
+      "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+    ],
+    "description": "Each asset under 2 GiB. Up to 1000 per release.",
+    "decision": "Inspect published versions. No new release or storage allocation.",
+    "verified": "2026-12-05"
+  },
+  {
+    "id": "codeql",
+    "provider": "GitHub",
+    "name": "CodeQL",
+    "listing": "github.com",
+    "capability": "Security",
+    "freeTierType": "Public repo eligibility",
+    "refs": [
+      "https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql",
+      "https://docs.github.com/en/code-security/getting-started/github-security-features"
+    ],
+    "description": "Code scanning availability depends on visibility and product.",
+    "decision": "Not enabled here. Aggregate workflow results only.",
+    "verified": "2026-12-05"
+  },
+  {
+    "id": "dependabot",
+    "provider": "GitHub",
+    "name": "Dependabot",
+    "listing": "github.com",
+    "capability": "Security",
+    "freeTierType": "Repository feature",
+    "refs": [
+      "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts",
+      "https://docs.github.com/en/code-security/getting-started/github-security-features"
+    ],
+    "description": "Alert access depends on repository permissions.",
+    "decision": "Existing update manifests only. Do not publish alert payloads.",
+    "verified": "2026-12-05"
+  },
+  {
+    "id": "pages",
+    "provider": "Cloudflare",
+    "name": "Cloudflare Pages",
+    "listing": "developers.cloudflare.com/pages",
+    "capability": "Static delivery",
+    "freeTierType": "Renewable",
+    "refs": [
+      "https://developers.cloudflare.com/pages/platform/limits/",
+      "https://developers.cloudflare.com/pages/functions/pricing/"
+    ],
+    "description": "Free allows 500 builds/month and 20,000 files. Static requests do not invoke Functions.",
+    "decision": "Alternate static host only. No migration.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "buildsMonth": 500,
+      "files": 20000,
+      "fileMiB": 25
+    },
+    "portability": "Static files",
+    "deployment": "Static",
+    "protocols": "HTTPS",
+    "alternatives": [
+      "gh"
+    ],
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Monthly builds. Capacity does not reset."
+  },
+  {
+    "id": "worker",
+    "provider": "Cloudflare",
+    "name": "Workers",
+    "listing": "developers.cloudflare.com/workers",
+    "capability": "API",
+    "freeTierType": "Renewable",
+    "refs": [
+      "https://developers.cloudflare.com/workers/platform/limits/",
+      "https://developers.cloudflare.com/pages/functions/pricing/"
+    ],
+    "description": "Shared Workers Free allowance including Pages Functions. 128 MB per isolate.",
+    "decision": "Modeled API. No remote state required by these apps.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "requestsDay": 100000,
+      "cpuMs": 10,
+      "memoryMB": 128
+    },
+    "overage": "Request limit. Route failure mode matters.",
+    "protocols": "HTTPS",
+    "lockIn": "Bindings require an adapter",
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Daily at 00:00 UTC for counts. Capacity does not reset."
+  },
+  {
+    "id": "d1",
+    "provider": "Cloudflare",
+    "name": "D1",
+    "listing": "developers.cloudflare.com/d1",
+    "capability": "Persistence",
+    "freeTierType": "Renewable + stock cap",
+    "refs": [
+      "https://developers.cloudflare.com/d1/platform/pricing/",
+      "https://developers.cloudflare.com/d1/platform/limits/",
+      "https://developers.cloudflare.com/d1/best-practices/import-export-data/"
+    ],
+    "description": "Free: 500 MB per database and 5 GB across the account. The catalog storage figure disagrees. Count scanned and indexed rows.",
+    "decision": "SQL option for modeling only.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "readsDay": 5000000,
+      "writesDay": 100000,
+      "storageMB": 500,
+      "accountMB": 5000
+    },
+    "overage": "Daily quota errors or blocked growth",
+    "persistence": "SQLite semantics",
+    "export": "SQL dump",
+    "retention": "7 days of Time Travel on Free",
+    "alternatives": [
+      "kv",
+      "neon"
+    ],
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Daily at 00:00 UTC for counts. Capacity does not reset.",
+    "billingUnits": "Rows scanned / written and storage"
+  },
+  {
+    "id": "kv",
+    "provider": "Cloudflare",
+    "name": "Workers KV",
+    "listing": "developers.cloudflare.com/kv",
+    "capability": "Persistence",
+    "freeTierType": "Renewable + stock cap",
+    "refs": [
+      "https://developers.cloudflare.com/kv/platform/pricing/",
+      "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+      "https://developers.cloudflare.com/kv/platform/limits/"
+    ],
+    "description": "Free also limits deletes and lists to 1000/day each. One write/second to the same key.",
+    "decision": "Read-heavy modeling option only.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "readsDay": 100000,
+      "writesDay": 1000,
+      "storageMB": 1000
+    },
+    "overage": "Operation fails",
+    "persistence": "Eventually consistent keys",
+    "lockIn": "Key schema and bindings",
+    "alternatives": [
+      "d1"
+    ],
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Daily at 00:00 UTC for counts. Capacity does not reset.",
+    "billingUnits": "Keys read / written and storage"
+  },
+  {
+    "id": "ai",
+    "provider": "Cloudflare",
+    "name": "Workers AI",
+    "listing": null,
+    "capability": "Inference",
+    "freeTierType": "Renewable",
+    "refs": [
+      "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    ],
+    "description": "10,000 neurons/day. Workers Paid prices excess at USD 0.011 per 1000 neurons.",
+    "decision": "Free envelope only. No model invoked.",
+    "verified": "2026-12-05",
+    "quotas": {
+      "neuronsDay": 10000
+    },
+    "overage": "Upgrade required for excess on Free",
+    "billingUnits": "Neurons",
+    "pricing": "Free envelope reviewed. Account plan unknown.",
+    "period": "Daily"
+  },
+  {
+    "id": "r2",
+    "provider": "Cloudflare",
+    "name": "R2",
+    "listing": "developers.cloudflare.com/r2",
+    "capability": "Objects",
+    "freeTierType": "Renewable with billable excess",
+    "refs": [
+      "https://developers.cloudflare.com/r2/pricing/"
+    ],
+    "description": "Standard storage includes 10 GB-month each month. Storage and request classes have separate rates.",
+    "decision": "Denied. Metered exposure.",
+    "verified": "2026-12-05",
+    "overage": "Billable"
+  },
+  {
+    "id": "grafana",
+    "provider": "Grafana",
+    "name": "Grafana Cloud",
+    "listing": "grafana.com/products/cloud",
+    "capability": "Observability",
+    "freeTierType": "Advertised always free",
+    "refs": [
+      "https://grafana.com/pricing/"
+    ],
+    "description": "Free telemetry retention is 14 days. Paid plans meter usage.",
+    "decision": "No collector needed. Local OTLP export.",
+    "verified": "2026-12-05",
+    "retention": "14 days on Free"
+  },
+  {
+    "id": "better",
+    "provider": "Better Stack",
+    "name": "Better Stack",
+    "listing": "betterstack.com/better-uptime",
+    "capability": "Observability",
+    "freeTierType": "Personal use",
+    "refs": [
+      "https://betterstack.com/pricing"
+    ],
+    "description": "Personal free offer. Paid incident and telemetry products are distinct.",
+    "decision": "No external monitor enabled.",
+    "verified": "2026-12-05"
+  },
+  {
+    "id": "supabase",
+    "provider": "Supabase",
+    "name": "Supabase",
+    "listing": "supabase.com",
+    "capability": "Persistence",
+    "freeTierType": "Renewable with inactivity pause",
+    "refs": [
+      "https://supabase.com/pricing"
+    ],
+    "description": "Free includes a 500 MB database and 5 GB egress. Two active projects.",
+    "decision": "No shared state required.",
+    "verified": "2026-12-05",
+    "inactivity": "Pause after one inactive week",
+    "persistence": "PostgreSQL"
+  },
+  {
+    "id": "neon",
+    "provider": "Neon",
+    "name": "Neon",
+    "listing": "neon.com",
+    "capability": "Persistence",
+    "freeTierType": "Renewable",
+    "refs": [
+      "https://neon.com/pricing"
+    ],
+    "description": "100 CU-hours/month and 1 GB storage per Free project. Catalog storage differs.",
+    "decision": "No shared database required.",
+    "verified": "2026-12-05",
+    "card": "Not required on Free",
+    "persistence": "PostgreSQL"
+  },
+  {
+    "id": "osv",
+    "provider": "Google",
+    "name": "OSV-Scanner",
+    "listing": null,
+    "capability": "Security",
+    "freeTierType": "Local OSS tool",
+    "refs": [
+      "https://google.github.io/osv-scanner/"
+    ],
+    "description": "Scanner for dependency inventories. Online databases and local snapshots have distinct freshness.",
+    "decision": "No third-party runtime packages here. External scans not executed.",
+    "verified": "2026-12-05"
+  }
+]
