@@ -1,0 +1,11 @@
+.mechanical-work{margin-top:1.5rem;display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.9fr);align-items:center;border:1px solid var(--line);background:var(--panel)}
+.mechanical-work>div{padding:clamp(1.3rem,3.6vw,3rem)}
+.mechanical-image{display:grid;place-items:center;align-self:stretch;background:#090a0c radial-gradient(#303035 .75px,transparent .75px) 0 0/19px 19px;border-right:1px solid var(--line)}
+.mechanical-image img{display:block;width:100%;height:auto}
+#main .mechanical-work h3{font-size:clamp(1.75rem,3.3vw,3.15rem);letter-spacing:-.025em;line-height:1.12;margin:.7rem 0}
+.mechanical-work h3 a{text-decoration:none}
+.mechanical-work p{max-width:60ch;line-height:1.55;margin:.65rem 0}
+.mechanical-caption{font-size:.85rem}
+.mechanical-links{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;margin-top:1.3rem;font-size:.92rem;text-underline-offset:.24em}
+.mechanical-links a:first-child{color:#ff83ab}
+@media(max-width:740px){.mechanical-work{grid-template-columns:minmax(0,1fr)}.mechanical-image{border:0;border-bottom:1px solid var(--line)}.mechanical-image img{max-width:380px}}

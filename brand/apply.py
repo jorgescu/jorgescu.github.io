@@ -109,3 +109,7 @@ for page in root.rglob("*.html"):
 assert {"index.html", "work/index.html", "labs/index.html", "writing/index.html",
         "writing/the-machinery-of-permission/index.html", "about/index.html"} <= updated
 print(f"Applied Tránsito and Obsidian to {len(updated)} portfolio pages.")
+
+# Install the pinned independent instrument only after the portfolio transforms.
+from mechanical import install
+install(root, brand)
