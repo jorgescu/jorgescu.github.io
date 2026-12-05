@@ -6,6 +6,7 @@ on:
     paths:
       - INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip
       - .github/workflows/pages.yml
+      - "brand/**"
   workflow_dispatch:
 
 permissions:
@@ -273,6 +274,8 @@ jobs:
           assert count > 0
           print(f"Normalized social cards on {count} HTML pages")
           PY
+      - name: Apply the portfolio identity
+        run: python3 brand/apply.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact

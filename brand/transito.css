@@ -1,0 +1,89 @@
+/* B5. Leave chart series, evidence categories and result colors intact. */
+:root {
+  --brand: #c8115c;
+  --brand-ink: #aa104f;
+  --brand-hover: #930840;
+  --brand-soft: #fbe2ec;
+  --brand-light: #ffbad5;
+  --interactive: var(--brand-ink);
+  --focus: var(--brand);
+}
+
+.mast .brand img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.mast nav a[aria-current="page"] {
+  color: var(--interactive);
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 2px;
+}
+.hero-label span { background-color: var(--brand); }
+.hero h1 em span { color: var(--brand); }
+
+.primary,
+.featured-essay .essay-action {
+  color: white;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.primary:is(:hover,:active),
+.featured-essay .essay-action:is(:hover,:active) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: white;
+}
+a:not(.primary,.essay-action):is(:hover,:active),
+.featured-essay h2 a:is(:hover,:active),
+summary:is(:hover,:active) {
+  color: var(--interactive);
+  text-decoration-color: currentColor;
+}
+.textlink, .small-link, .card-links a, .foot a,
+.essay-navigation a, .prose a:not(.primary) {
+  text-decoration-color: var(--interactive);
+}
+details > summary::marker { color: var(--interactive); }
+details > summary::-webkit-details-marker { color: var(--interactive); }
+
+/* Brighter controls on the dark trace panel. */
+.instrument {
+  --interactive: var(--brand-light);
+  --focus: var(--brand-light);
+}
+.rule-switch button[aria-pressed="true"] {
+  background-color: var(--brand-light);
+  color: var(--ink);
+}
+.rule-switch button[aria-pressed="false"]:hover { color: var(--interactive); }
+.controlrow button:is(:hover,:active) {
+  color: var(--interactive);
+  border-color: currentColor;
+}
+.controlrow input, .contrast-control input { accent-color: var(--focus); }
+.source-line:target {
+  background-color: var(--brand-soft);
+  box-shadow: inset 4px 0 var(--brand);
+}
+
+.essay-reader { --essay-accent: var(--interactive); }
+.essay-reader:has(#essay-contrast:checked) {
+  --interactive: #740637;
+  --focus: #740637;
+  --essay-accent: var(--interactive);
+}
+@media (prefers-contrast: more) {
+  .essay-reader { --interactive: #740637; --focus: #740637; }
+}
+::selection { background: var(--brand); color: white; }
+:is(a,button,input,select,summary,textarea):focus-visible,
+.featured-essay .essay-action:focus-visible,
+.featured-essay h2 a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .rule-switch button[aria-pressed="true"] { border: 1px solid Highlight; }
+}
