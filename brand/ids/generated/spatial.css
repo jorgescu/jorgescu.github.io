@@ -1,0 +1,11 @@
+/* IDS 1.0.0 */
+:root {
+  --ids-text-primary: #D2CFCC;
+  --ids-text-secondary: #B9B6B2;
+  --ids-accent-brand: #C8115C;
+  --ids-border-subtle: #363636;
+  --ink: var(--ids-text-primary);
+  --muted: var(--ids-text-secondary);
+  --brand: var(--ids-accent-brand);
+  --line: var(--ids-border-subtle);
+}

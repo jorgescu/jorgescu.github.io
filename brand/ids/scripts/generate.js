@@ -97,3 +97,6 @@ for (const [name, map] of Object.entries(mappings)) {
   );
 }
 console.log("IDS", version, Object.keys(tokens).length, "tokens");
+
+import { exchange } from "./dtcg.js";
+emit("dtcg.json", JSON.stringify(exchange(tokens), null, 2));

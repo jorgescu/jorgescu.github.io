@@ -29,5 +29,18 @@
     "--panel": "surface.panel",
     "--card-bg": "surface.raised",
     "--warning": "state.warning"
+  },
+  "spatial": {
+    "--ink": "text.primary",
+    "--muted": "text.secondary",
+    "--brand": "accent.brand",
+    "--line": "border.subtle"
+  },
+  "science": {
+    "--ink": "text.primary",
+    "--muted": "text.secondary",
+    "--brand": "accent.brand",
+    "--line": "border.subtle",
+    "--panel": "surface.panel"
   }
 }

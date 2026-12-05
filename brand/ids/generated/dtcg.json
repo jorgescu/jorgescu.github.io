@@ -1,0 +1,942 @@
+{
+  "accent": {
+    "brand": {
+      "$type": "color",
+      "$value": "{p.raspberry}",
+      "$description": "IDS decision obsidian"
+    },
+    "interactive": {
+      "$type": "color",
+      "$value": "{p.rose}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "border": {
+    "default": {
+      "$type": "color",
+      "$value": "{p.pewter}",
+      "$description": "IDS decision github"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{p.ash}",
+      "$description": "IDS decision github"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{p.lead}",
+      "$description": "IDS decision github"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{p.rule}",
+      "$description": "IDS decision github"
+    }
+  },
+  "chronos": {
+    "blocked": {
+      "$type": "color",
+      "$value": "{p.lightblocked}",
+      "$description": "IDS decision chronos"
+    },
+    "deadline": {
+      "$type": "color",
+      "$value": "{p.lightdeadline}",
+      "$description": "IDS decision chronos"
+    },
+    "idle": {
+      "$type": "color",
+      "$value": "{p.lightidle}",
+      "$description": "IDS decision chronos"
+    },
+    "lane1": {
+      "$type": "color",
+      "$value": "{p.lightlane1}",
+      "$description": "IDS decision chronos"
+    },
+    "lane2": {
+      "$type": "color",
+      "$value": "{p.lightlane2}",
+      "$description": "IDS decision chronos"
+    },
+    "lane3": {
+      "$type": "color",
+      "$value": "{p.lightlane3}",
+      "$description": "IDS decision chronos"
+    },
+    "lane4": {
+      "$type": "color",
+      "$value": "{p.lightlane4}",
+      "$description": "IDS decision chronos"
+    },
+    "lane5": {
+      "$type": "color",
+      "$value": "{p.lightlane5}",
+      "$description": "IDS decision chronos"
+    },
+    "lane6": {
+      "$type": "color",
+      "$value": "{p.lightlane6}",
+      "$description": "IDS decision chronos"
+    },
+    "miss": {
+      "$type": "color",
+      "$value": "{p.lightmiss}",
+      "$description": "IDS decision chronos"
+    },
+    "release": {
+      "$type": "color",
+      "$value": "{p.lightrelease}",
+      "$description": "IDS decision chronos"
+    }
+  },
+  "disabled": {
+    "opacity": {
+      "$type": "number",
+      "$value": "{p.dim}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "evidence": {
+    "alert": {
+      "$type": "color",
+      "$value": "{state.failed}",
+      "$description": "IDS decision contrast"
+    },
+    "rail": {
+      "$type": "color",
+      "$value": "{accent.brand}",
+      "$description": "IDS decision obsidian"
+    },
+    "update": {
+      "$type": "duration",
+      "$value": "{motion.data}",
+      "$description": "IDS decision timing"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{p.chalk}",
+      "$description": "IDS decision contrast"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{p.ring}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "font": {
+    "annotation": {
+      "$type": "fontFamily",
+      "$value": "{p.sans}",
+      "$description": "IDS decision vercel"
+    },
+    "code": {
+      "$type": "fontFamily",
+      "$value": "{p.mono}",
+      "$description": "IDS decision vercel"
+    },
+    "docs": {
+      "$type": "fontFamily",
+      "$value": "{p.sans}",
+      "$description": "IDS decision vercel"
+    },
+    "essay": {
+      "$type": "fontFamily",
+      "$value": "{p.serif}",
+      "$description": "IDS decision anthropic"
+    },
+    "interface": {
+      "$type": "fontFamily",
+      "$value": "{p.sans}",
+      "$description": "IDS decision vercel"
+    },
+    "math": {
+      "$type": "fontFamily",
+      "$value": "{p.math}",
+      "$description": "IDS decision vercel"
+    },
+    "number": {
+      "$type": "fontFamily",
+      "$value": "{p.mono}",
+      "$description": "IDS decision palantir"
+    },
+    "unit": {
+      "$type": "fontFamily",
+      "$value": "{p.mono}",
+      "$description": "IDS decision vercel"
+    }
+  },
+  "gap": {
+    "group": {
+      "$type": "dimension",
+      "$value": "{p.medium}",
+      "$description": "IDS decision ibm"
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "{p.regular}",
+      "$description": "IDS decision ibm"
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{p.large}",
+      "$description": "IDS decision ibm"
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": "{p.small}",
+      "$description": "IDS decision ibm"
+    },
+    "tight": {
+      "$type": "dimension",
+      "$value": "{p.tight}",
+      "$description": "IDS decision ibm"
+    }
+  },
+  "motion": {
+    "data": {
+      "$type": "duration",
+      "$value": "{p.fast}",
+      "$description": "IDS decision timing"
+    },
+    "event": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "execution": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "expand": {
+      "$type": "duration",
+      "$value": "{p.travel}",
+      "$description": "IDS decision timing"
+    },
+    "focus": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "pause": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "play": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "rewind": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "seek": {
+      "$type": "duration",
+      "$value": "{p.instant}",
+      "$description": "IDS decision timing"
+    },
+    "space": {
+      "$type": "duration",
+      "$value": "{p.travel}",
+      "$description": "IDS decision timing"
+    },
+    "state": {
+      "$type": "duration",
+      "$value": "{p.fast}",
+      "$description": "IDS decision timing"
+    }
+  },
+  "p": {
+    "ash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7254901960784313,
+          0.7137254901960784,
+          0.6980392156862745
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5568627450980392,
+          0.7411764705882353,
+          0.9725490196078431
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "brass": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294117647058824,
+          0.7490196078431373,
+          0.4549019607843137
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "caption": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.8125,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "chalk": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9137254901960784,
+          0.8980392156862745,
+          0.8745098039215686
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "coal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.050980392156862744,
+          0.050980392156862744,
+          0.050980392156862744
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "coral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.5725490196078431,
+          0.5137254901960784
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "corner": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "cyan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.47843137254901963,
+          0.8588235294117647,
+          0.8117647058823529
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "dim": {
+      "$type": "number",
+      "$value": 0.65,
+      "$description": "IDS decision contrast"
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "IDS decision timing"
+    },
+    "graphite": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.06274509803921569,
+          0.06274509803921569,
+          0.06274509803921569
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "IDS decision timing"
+    },
+    "large": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "lead": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.21176470588235294,
+          0.21176470588235294,
+          0.21176470588235294
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "lightblocked": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039215686274509,
+          0.32941176470588235,
+          0.17647058823529413
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightdeadline": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.42745098039215684,
+          0.5058823529411764,
+          0.5176470588235295
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightidle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8980392156862745,
+          0.9294117647058824,
+          0.9215686274509803
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784313725490196,
+          0.4627450980392157,
+          0.4235294117647059
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6666666666666666,
+          0.32941176470588235,
+          0.17254901960784313
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.47058823529411764,
+          0.3803921568627451,
+          0.6313725490196078
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.19607843137254902,
+          0.43529411764705883,
+          0.5882352941176471
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5568627450980392,
+          0.28627450980392155,
+          0.43137254901960786
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightlane6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.40784313725490196,
+          0.47843137254901963,
+          0.2235294117647059
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightmiss": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6352941176470588,
+          0.19607843137254902,
+          0.20784313725490197
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "lightrelease": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.24705882352941178,
+          0.3568627450980392,
+          0.37254901960784315
+        ]
+      },
+      "$description": "IDS decision chronos"
+    },
+    "math": {
+      "$type": "fontFamily",
+      "$value": [
+        "Cambria Math",
+        "serif"
+      ],
+      "$description": "IDS decision vercel"
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "mint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6078431372549019,
+          0.8549019607843137,
+          0.6823529411764706
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-monospace",
+        "Consolas",
+        "monospace"
+      ],
+      "$description": "IDS decision vercel"
+    },
+    "peach": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.7568627450980392,
+          0.615686274509804
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "pewter": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4745098039215686,
+          0.4627450980392157,
+          0.4745098039215686
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "raspberry": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7843137254901961,
+          0.06666666666666667,
+          0.3607843137254902
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    },
+    "regular": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "ring": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "rose": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.592156862745098,
+          0.7254901960784313
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "rule": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "IDS decision vercel"
+    },
+    "serif": {
+      "$type": "fontFamily",
+      "$value": [
+        "Georgia",
+        "serif"
+      ],
+      "$description": "IDS decision vercel"
+    },
+    "slate": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156862745098039,
+          0.11764705882352941,
+          0.12549019607843137
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "stone": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6274509803921569,
+          0.615686274509804,
+          0.6039215686274509
+        ]
+      },
+      "$description": "IDS decision contrast"
+    },
+    "tight": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "IDS decision ibm"
+    },
+    "travel": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "IDS decision timing"
+    },
+    "warm": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8235294117647058,
+          0.8117647058823529,
+          0.8
+        ]
+      },
+      "$description": "IDS decision obsidian"
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{p.corner}",
+      "$description": "IDS decision ibm"
+    }
+  },
+  "schedule": {
+    "a": {
+      "$type": "color",
+      "$value": "{timeline.first}",
+      "$description": "IDS decision contrast"
+    },
+    "b": {
+      "$type": "color",
+      "$value": "{timeline.second}",
+      "$description": "IDS decision contrast"
+    },
+    "miss": {
+      "$type": "color",
+      "$value": "{evidence.alert}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "signal": {
+    "error": {
+      "$type": "color",
+      "$value": "{p.coral}",
+      "$description": "IDS decision contrast"
+    },
+    "input": {
+      "$type": "color",
+      "$value": "{p.cyan}",
+      "$description": "IDS decision contrast"
+    },
+    "output": {
+      "$type": "color",
+      "$value": "{p.brass}",
+      "$description": "IDS decision contrast"
+    },
+    "reference": {
+      "$type": "color",
+      "$value": "{p.warm}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "size": {
+    "body": {
+      "$type": "dimension",
+      "$value": "{p.regular}",
+      "$description": "IDS decision vercel"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "{p.caption}",
+      "$description": "IDS decision vercel"
+    }
+  },
+  "specimen": {
+    "edge": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "IDS decision contrast"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.primary}",
+      "$description": "IDS decision contrast"
+    },
+    "rule": {
+      "$type": "dimension",
+      "$value": "{border.width}",
+      "$description": "IDS decision ibm"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.body}",
+      "$description": "IDS decision ibm"
+    },
+    "space": {
+      "$type": "dimension",
+      "$value": "{gap.panel}",
+      "$description": "IDS decision ibm"
+    }
+  },
+  "state": {
+    "blocked": {
+      "$type": "color",
+      "$value": "{p.brass}",
+      "$description": "IDS decision contrast"
+    },
+    "completed": {
+      "$type": "color",
+      "$value": "{p.mint}",
+      "$description": "IDS decision contrast"
+    },
+    "failed": {
+      "$type": "color",
+      "$value": "{p.coral}",
+      "$description": "IDS decision contrast"
+    },
+    "ready": {
+      "$type": "color",
+      "$value": "{p.blue}",
+      "$description": "IDS decision contrast"
+    },
+    "running": {
+      "$type": "color",
+      "$value": "{p.cyan}",
+      "$description": "IDS decision contrast"
+    },
+    "unknown": {
+      "$type": "color",
+      "$value": "{p.ash}",
+      "$description": "IDS decision contrast"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{p.peach}",
+      "$description": "IDS decision contrast"
+    }
+  },
+  "surface": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{p.black}",
+      "$description": "IDS decision linear.app"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{p.slate}",
+      "$description": "IDS decision linear.app"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "{p.coal}",
+      "$description": "IDS decision linear.app"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{p.graphite}",
+      "$description": "IDS decision linear.app"
+    }
+  },
+  "text": {
+    "disabled": {
+      "$type": "color",
+      "$value": "{p.pewter}",
+      "$description": "IDS decision contrast"
+    },
+    "heading": {
+      "$type": "color",
+      "$value": "{p.chalk}",
+      "$description": "IDS decision contrast"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{p.stone}",
+      "$description": "IDS decision contrast"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{p.warm}",
+      "$description": "IDS decision obsidian"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{p.ash}",
+      "$description": "IDS decision obsidian"
+    }
+  },
+  "timeline": {
+    "cursor": {
+      "$type": "color",
+      "$value": "{accent.brand}",
+      "$description": "IDS decision obsidian"
+    },
+    "first": {
+      "$type": "color",
+      "$value": "{signal.input}",
+      "$description": "IDS decision contrast"
+    },
+    "number": {
+      "$type": "fontFamily",
+      "$value": "{font.number}",
+      "$description": "IDS decision palantir"
+    },
+    "outline": {
+      "$type": "color",
+      "$value": "{text.heading}",
+      "$description": "IDS decision contrast"
+    },
+    "second": {
+      "$type": "color",
+      "$value": "{signal.output}",
+      "$description": "IDS decision contrast"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{surface.overlay}",
+      "$description": "IDS decision contrast"
+    }
+  }
+}

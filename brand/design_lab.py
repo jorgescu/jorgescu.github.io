@@ -32,7 +32,7 @@ def install(root, brand):
       <p>The Inspectable Design System resolves typed references, generates local styles and connects each decision to a test and a source.</p>
       <div><a href="{path}">Open Design Lab →</a><a href="{project}">IDS on GitHub</a>
       <a href="{project}/docs/case-study.md">Case study</a><a href="{project}/docs/verification.md">Verification</a></div></div>
-      <a href="{path}"><img loading="lazy" src="{path}preview.png" alt="Design Lab showing the brand token, its consumers and two traces"></a>
+      <a href="{path}"><img width="1440" height="1137" loading="lazy" src="{path}preview.png" alt="Design Lab showing the brand token, its consumers and two traces"></a>
       </section>'''
     for prefix in ("", "labs", "work"):
         page = root / prefix / "index.html"

@@ -85,3 +85,28 @@ test("production boundaries and pinned version", () => {
       );
   }
 });
+
+import runs from "../lab/evidence/runs.js";
+import { createHash } from "node:crypto";
+import { exchange } from "../scripts/dtcg.js";
+import { model } from "../lab/vision.js";
+test("stored captures agree with their declared digests", () => {
+  for (const row of runs) {
+    for (const [i, key] of ["Baseline", "Candidate", "Difference"].entries()) {
+      const file = "lab/evidence/" + row.id + key + ".png";
+      assert(files.includes(file));
+      assert.equal(
+        createHash("sha256").update(read(file)).digest("hex"),
+        row.hashes[i],
+      );
+    }
+  }
+});
+test("nested exchange preserves references, units and opaque sRGB", () => {
+  const d = exchange(tokens);
+  assert.equal(d.accent.brand.$value, "{p.raspberry}");
+  assert.equal(d.p.rule.$type, "dimension");
+  assert.equal(d.p.raspberry.$value.components[0], 200 / 255);
+  assert.equal(model("#FFFFFF", "Deutan"), "#ffffff");
+  assert.equal(model("#000000", "Protan"), "#000000");
+});

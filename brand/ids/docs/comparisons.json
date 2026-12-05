@@ -1,0 +1,179 @@
+{
+  "baseline": "5d90e2af1fcb247d312558f2e5fee2e531f65ad5",
+  "candidate": "0b21a7b7abcc06b316fd17f9aaa211c2c489a5ae",
+  "chronosBase": "83b2ab212dea336dcb710fae16e069672994e7c1",
+  "chronosCandidate": "fcd8d33091a9e166319a981da09fbaaba16da951",
+  "files": {
+    "390": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        390,
+        840
+      ],
+      "hashes": [
+        "96bcf9cff8c612e7d2d28497b566b5c722857a3bca3c53a87d9f804927b34d24",
+        "96bcf9cff8c612e7d2d28497b566b5c722857a3bca3c53a87d9f804927b34d24",
+        "131c5ece75257458c4a15cca7ee695b7c797bf893ca53eb5a6fbcda659196f6d"
+      ]
+    },
+    "chrono390": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        390,
+        840
+      ],
+      "hashes": [
+        "9123be6bf03218a4aa3656132bc1aafb207e1e5c84c2e183670efdd2e90d350f",
+        "9123be6bf03218a4aa3656132bc1aafb207e1e5c84c2e183670efdd2e90d350f",
+        "131c5ece75257458c4a15cca7ee695b7c797bf893ca53eb5a6fbcda659196f6d"
+      ]
+    },
+    "labs_390": {
+      "pixels": 42989,
+      "bounds": [
+        21,
+        346,
+        368,
+        840
+      ],
+      "size": [
+        390,
+        840
+      ],
+      "hashes": [
+        "c83742d64a294c5cb94654ba7b7b95f8ae2fc567334c07efe8863d0edc353e1e",
+        "52a0fdf9cb46cdcfddaa45b972b854eb341ffd7f9c2e8faf6fc123210a4c534e",
+        "9007bf66e2d202b0420319d1a12d4d5411efe159c666795aa0c0959d974ca468"
+      ]
+    },
+    "writing_the-machinery-of-permission_390": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        390,
+        840
+      ],
+      "hashes": [
+        "103a30e88dd9844cbf35238a675a16f16c1c982b33fbc538490a3e5dbfea2fe8",
+        "103a30e88dd9844cbf35238a675a16f16c1c982b33fbc538490a3e5dbfea2fe8",
+        "131c5ece75257458c4a15cca7ee695b7c797bf893ca53eb5a6fbcda659196f6d"
+      ]
+    },
+    "820": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        820,
+        840
+      ],
+      "hashes": [
+        "ffcb3fdbb94ecf9e92dc464231c646deb31c601ebf1a9d0b6c9d7fea7dbb01ee",
+        "ffcb3fdbb94ecf9e92dc464231c646deb31c601ebf1a9d0b6c9d7fea7dbb01ee",
+        "764fe527911de41fe2e0248c961b9097c049ac7085738e91bb8e2cde30a3b0bb"
+      ]
+    },
+    "chrono820": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        820,
+        840
+      ],
+      "hashes": [
+        "606d185367829a3cb543a6d9220c3c374208b860a833af0d0925522a4e847784",
+        "606d185367829a3cb543a6d9220c3c374208b860a833af0d0925522a4e847784",
+        "764fe527911de41fe2e0248c961b9097c049ac7085738e91bb8e2cde30a3b0bb"
+      ]
+    },
+    "labs_820": {
+      "pixels": 143767,
+      "bounds": [
+        45,
+        332,
+        775,
+        840
+      ],
+      "size": [
+        820,
+        840
+      ],
+      "hashes": [
+        "041e55c788cd1f9d71ed69ae6af586f6ba556137bfda17a285a365f473e3dee8",
+        "40c10b0bf4deb1ca240e94ad0ac9f76c95bf79a9cd28f371b0e882e9d6c39645",
+        "e9d34ea607589c205ac8f67d4452a80a820d065c6fc5c8b2b6f8d392fb7660e3"
+      ]
+    },
+    "writing_the-machinery-of-permission_820": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        820,
+        840
+      ],
+      "hashes": [
+        "65b4ed379cd070367405db4e3850dc84c9baa463d3fea9169984d53021bdba83",
+        "65b4ed379cd070367405db4e3850dc84c9baa463d3fea9169984d53021bdba83",
+        "764fe527911de41fe2e0248c961b9097c049ac7085738e91bb8e2cde30a3b0bb"
+      ]
+    },
+    "1440": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        1440,
+        840
+      ],
+      "hashes": [
+        "5493db211fd83cb5b2fd90e0f91b4eb2bbfb80d2e3b8b02c96d59ff38d06e443",
+        "5493db211fd83cb5b2fd90e0f91b4eb2bbfb80d2e3b8b02c96d59ff38d06e443",
+        "d32abd3eaadeb8be998250e78ee63f614c5bb3f57d024335d2c0bf1223c3ddf8"
+      ]
+    },
+    "chrono1440": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        1440,
+        840
+      ],
+      "hashes": [
+        "1d7babe1f54c0e6f8445ec8d8f3dfebc21f51ec3e1350286a8407ec892e41da3",
+        "1d7babe1f54c0e6f8445ec8d8f3dfebc21f51ec3e1350286a8407ec892e41da3",
+        "d32abd3eaadeb8be998250e78ee63f614c5bb3f57d024335d2c0bf1223c3ddf8"
+      ]
+    },
+    "labs_1440": {
+      "pixels": 153554,
+      "bounds": [
+        144,
+        408,
+        1295,
+        840
+      ],
+      "size": [
+        1440,
+        840
+      ],
+      "hashes": [
+        "b93ca06063b4c7efdb6381cc7031543ea67cd7a9703c9b7c1bf339a0d58afaf7",
+        "2ef27dd85936514517ade15695d0fa5a6804bf0157e117553f9c9018d502bba0",
+        "836699aa225d9f78074a9f2481e295974ae15c6375589b1cf8dce21ada4ef19c"
+      ]
+    },
+    "writing_the-machinery-of-permission_1440": {
+      "pixels": 0,
+      "bounds": null,
+      "size": [
+        1440,
+        840
+      ],
+      "hashes": [
+        "108840a3abb0247fdf476bc24b35a8c692101cb59e623c0a5fca8da4cc88f7de",
+        "108840a3abb0247fdf476bc24b35a8c692101cb59e623c0a5fca8da4cc88f7de",
+        "d32abd3eaadeb8be998250e78ee63f614c5bb3f57d024335d2c0bf1223c3ddf8"
+      ]
+    }
+  }
+}
