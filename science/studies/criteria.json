@@ -1,0 +1,12 @@
+{
+  "speedRelative":0.01,
+  "reflectionAbsolute":0.01,
+  "transmissionAbsolute":0.01,
+  "powerAbsolute":0.02,
+  "discreteComplexDistance":0.003,
+  "modeFrequencyRelative":0.01,
+  "orderMin":1.85,
+  "orderMax":2.15,
+  "exactTicks":0,
+  "squareRelative":0.01
+}
