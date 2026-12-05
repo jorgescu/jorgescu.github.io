@@ -34,6 +34,58 @@ jobs:
           test -f site/index.html
           test -d site/_astro
           touch site/.nojekyll
+      - name: Publish first name only
+        run: |
+          PYTHON=python3
+          if ! "$PYTHON" -c 'from PIL import Image' 2>/dev/null; then
+            python3 -m venv "$RUNNER_TEMP/social-image-venv"
+            PYTHON="$RUNNER_TEMP/social-image-venv/bin/python"
+            "$PYTHON" -m pip install --quiet Pillow
+          fi
+          "$PYTHON" - <<'PY'
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          root = Path("site")
+          # Preserve project content and URLs; change only the displayed author name.
+          name = re.compile(r"\bJorge\s+Escudero(?:\s+Medina)?\b", re.I)
+          surname = re.compile(r"escudero|medina", re.I)
+          boxes = {
+              "social.png": (128, 40, 355, 68),
+              "social-chronos.png": (135, 565, 348, 598),
+              "social-faultline.png": (135, 565, 348, 598),
+          }
+          renamed = {}
+          for filename, box in boxes.items():
+              path = root / "assets" / filename
+              with Image.open(path) as original:
+                  image = original.convert("RGB")
+              assert image.size == (1200, 630), path
+              ImageDraw.Draw(image).rectangle(box, fill=image.getpixel((0, 0)))
+              image.save(path)
+              new_path = path.with_name(path.stem + "-jorge.png")
+              image.save(new_path)
+              renamed[filename] = new_path.name
+
+          changed = 0
+          suffixes = {".html", ".js", ".css", ".json", ".xml", ".txt", ".md", ".svg", ".webmanifest", ".vtt"}
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or path.suffix.lower() not in suffixes:
+                  continue
+              original = path.read_text(encoding="utf-8")
+              content = name.sub("Jorge", original)
+              content = content.replace("About Jorge · Jorge", "About Jorge")
+              for previous, current in renamed.items():
+                  content = content.replace("/assets/" + previous, "/assets/" + current)
+              if surname.search(content):
+                  raise SystemExit(f"Unexpected surname remaining in {path}")
+              if content != original:
+                  path.write_text(content, encoding="utf-8")
+                  changed += 1
+          assert changed > 0
+          print(f"First-name-only publication: {changed} text files and {len(boxes)} social images")
+          PY
       - name: Normalize social sharing metadata
         run: |
           python3 - <<'PY'
@@ -67,7 +119,7 @@ jobs:
               if not all((image, title, description, page_url)):
                   continue
               if path == root / "index.html":
-                  title = "Inspectable Systems · Jorge Escudero Medina"
+                  title = "Inspectable Systems · Jorge"
               image_url = absolute(image)
               page_url = absolute(page_url)
               image_path = root / urlsplit(image_url).path.lstrip("/")
@@ -94,8 +146,8 @@ jobs:
               count += 1
 
           homepage = (root / "index.html").read_text(encoding="utf-8")
-          assert 'name="twitter:image" content="https://jorgescu.github.io/assets/social.png"' in homepage
-          assert 'property="og:image" content="https://jorgescu.github.io/assets/social.png"' in homepage
+          assert 'name="twitter:image" content="https://jorgescu.github.io/assets/social-jorge.png"' in homepage
+          assert 'property="og:image" content="https://jorgescu.github.io/assets/social-jorge.png"' in homepage
           assert count > 0
           print(f"Normalized social cards on {count} HTML pages")
           PY
