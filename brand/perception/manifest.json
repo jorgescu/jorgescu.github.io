@@ -1,8 +1,8 @@
 {
   "repository": "jorgescu/chronos-lab",
-  "commit": "5fef2e158203fa48c4ef6b4c17aebb30900eb494",
+  "commit": "34d61d47bdc9404d8d372251bca9b7b37d6100a6",
   "sha256": {
-    "perception.html": "d0b0a0260a6555916f4ecd71e40f99d8e443071c6266ac7a90e03b4683bfb9e7",
+    "perception.html": "fb7ee784a5a632e619afd6f4a186b3f3e47ec6102f856c3ddc54b637fdeb8974",
     "chronos.html": "d90897437ae47ca014e2186298a3784f2061ceb8268d87d8c73d97578200215c",
     "inspectable-ui.js": "534ee51fb4bcbf35838ed77e4a6fb65d5125e61bf844042c18f88eed408f5c46",
     "tokens.css": "e35baf3ab57652b0caf621c0ac95d31b915754e06c4ba368265418e356f6320e",
