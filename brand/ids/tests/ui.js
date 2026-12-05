@@ -84,6 +84,9 @@ try {
     if (width <= 1050) await id("toggle").click();
     await id("search").fill("raspberry");
     await p.locator(".idx").click();
+    const capture = () =>
+      id("candidate").screenshot({ animations: "disabled" });
+    const untouched = await capture();
     await id("val").fill("#00FFFF");
     await id("val").press("Enter");
     const cursor = (k) => p.locator("#" + k + " .cursor").first();
@@ -95,6 +98,14 @@ try {
       "background-color",
       "rgb(0, 255, 255)",
     );
+    assert(!untouched.equals(await capture()), "Override had no raster effect");
+    await id("reset").click();
+    assert(
+      untouched.equals(await capture()),
+      "Reset did not restore specimen pixels",
+    );
+    await id("val").fill("#00FFFF");
+    await id("val").press("Enter");
     await p.locator("#outputs .node").first().click();
     await id("val").fill("{timeline.cursor}");
     await id("val").press("Enter");
@@ -103,6 +114,7 @@ try {
     await expect(id("format")).toContainText("Removed");
     await id("restore").click();
     await expect(id("format")).not.toContainText("Removed");
+
     const downloaded = p.waitForEvent("download");
     await id("export").click();
     assert.equal(
@@ -112,6 +124,7 @@ try {
       "#00FFFF",
     );
     await id("reset").click();
+
     await id("scenario").selectOption("Smaller type");
     await expect(id("candidate")).toHaveCSS("font-size", "12px");
     await tab("anatomy");

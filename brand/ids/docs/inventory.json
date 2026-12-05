@@ -1,0 +1,143 @@
+{
+  "jorgescu": {
+    "sha": "9dbcc476ae282868eb808381c9aeca2117399025",
+    "markers": []
+  },
+  "Pokemon-Recognizer": {
+    "sha": "41d25c571e4f48d65c1390d3ef069c635b4772fa",
+    "markers": [
+      "requirements.txt"
+    ]
+  },
+  "Pokemon-Recognizer2": {
+    "sha": "30f5d7fb1f564d3aaee2865c6068dfe77a3cf05f",
+    "markers": [
+      "requirements.txt"
+    ]
+  },
+  "chronos-lab": {
+    "sha": "5646a261fcea7a3c62d281c645435e4be5947600",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "apps/web/chart.css",
+      "apps/web/style.css",
+      "apps/web/vendor/labs-ui/styles.css",
+      "package-lock.json",
+      "package.json",
+      "scripts/build.mjs"
+    ]
+  },
+  "faultline-queue": {
+    "sha": "2bac5355442b2cea0f58b607141f10adf005cf2c",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "benchmarks/requirements.in",
+      "benchmarks/requirements.txt",
+      "ci/requirements.txt",
+      "pom.xml",
+      "src/main/resources/web/app.css",
+      "src/main/resources/web/vendor/labs-ui/styles.css",
+      "tests/requirements-extra.txt",
+      "tests/requirements.txt"
+    ]
+  },
+  "agent-trace-lab": {
+    "sha": "efbcff58c77696a2c712f6450a5af4677c61f8ff",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/geometry.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "ci/requirements.txt",
+      "experiments/geometry/requirements.txt",
+      "pyproject.toml",
+      "requirements.lock",
+      "src/agent_trace/web/app.css",
+      "uv.lock"
+    ]
+  },
+  "machine-room": {
+    "sha": "b30e9ccea81322a3c41fbdd6f9e5148a2af0cc9c",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "apps/web/style.css",
+      "ci/requirements.txt",
+      "package-lock.json",
+      "package.json",
+      "scripts/build.mjs"
+    ]
+  },
+  "evaluation-lab": {
+    "sha": "ce93a8b5dc2c0f2e5efb560b770f641b372db230",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "ci/requirements.txt",
+      "pyproject.toml",
+      "src/eval_lab/ui/style.css",
+      "uv.lock"
+    ]
+  },
+  "drum-interlock-lab": {
+    "sha": "53e2d66fb874676bb97002716068ceca3875f8e4",
+    "markers": [
+      ".github/workflows/benchmarks.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/mechanical.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/security.yml",
+      "ci/requirements.txt",
+      "mechanical/requirements.txt",
+      "mechanical/web/style.css",
+      "telemetry/web/style.css"
+    ]
+  },
+  "jorgescu.github.io": {
+    "sha": "681c7621958e80fce0a2ddba60ee055aeb4976b4",
+    "markers": [
+      ".github/workflows/pages.yml",
+      "brand/assets/mechanical.css",
+      "brand/transito.css",
+      "infrastructure/AGENTS.md",
+      "infrastructure/style.css"
+    ]
+  },
+  "field-lab": {
+    "sha": "c3b3e0d6fac96839f90e5df79dca32ad5af2a32a",
+    "markers": [
+      ".github/workflows/checks.yml",
+      "build.mjs",
+      "lab.css"
+    ]
+  },
+  "paper-lab": {
+    "sha": "2283bdae336136ac588b5fdaf7454643a869987a",
+    "markers": [
+      ".github/workflows/checks.yml",
+      "build.mjs",
+      "lab.css",
+      "requirements.lock"
+    ]
+  },
+  "geometry-lab": {
+    "sha": "79dd140f80f2e2aa65d97373dfc161a44b797625",
+    "markers": [
+      ".github/workflows/geometry.yml",
+      "AGENTS.md",
+      "scripts/stage.py",
+      "web/lab.css"
+    ]
+  }
+}
