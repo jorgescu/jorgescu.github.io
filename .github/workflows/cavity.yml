@@ -1,0 +1,22 @@
+name: Square cavity benchmark
+on:
+  push:
+    branches: [mp30-cavity]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cavity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y python3-meep python3-matplotlib
+      - run: /usr/bin/python3 science/field-lab/meep_square.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: square
+          path: square.json
+      - run: python3 -c "import json; assert json.load(open('square.json'))['passed']"
