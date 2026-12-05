@@ -1,14 +1,26 @@
-/* B5. Leave chart series, evidence categories and result colors intact. */
+/* Tránsito B5 on N2 black cherry. Keep signal and evidence colors distinct. */
 :root {
+  color-scheme: dark;
+  --paper: #13090f;
+  --ink: #f4e8ed;
+  --muted: #d0bec7;
+  --line: #593946;
+  --panel: #2c1723;
+  --card-bg: #25141e;
+  --trace: #d9c6d3;
   --brand: #c8115c;
-  --brand-ink: #aa104f;
-  --brand-hover: #930840;
-  --brand-soft: #fbe2ec;
   --brand-light: #ffbad5;
-  --interactive: var(--brand-ink);
-  --focus: var(--brand);
+  --interactive: #ff85b6;
+  --focus: var(--interactive);
+  --forest: var(--panel);
+  --rust: var(--interactive);
+  --lime: var(--brand-light);
+  --accent: var(--interactive);
+  --warning: #ffc19d;
+  --simulation: #d9c6d3;
+  --hardware: #e2c2f4;
+  --unverified: #e3cbac;
 }
-
 .mast .brand img {
   display: block;
   width: 36px;
@@ -17,23 +29,20 @@
 }
 .mast nav a[aria-current="page"] {
   color: var(--interactive);
-  text-decoration-color: var(--brand);
+  text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
-.hero-label span { background-color: var(--brand); }
-.hero h1 em span { color: var(--brand); }
-
-.primary,
-.featured-essay .essay-action {
+.hero-label { color: var(--interactive); }
+.primary, .featured-essay .essay-action {
   color: white;
   background: var(--brand);
-  border-color: var(--brand);
+  border: 1px solid #f576a8;
 }
 .primary:is(:hover,:active),
 .featured-essay .essay-action:is(:hover,:active) {
-  background: var(--brand-hover);
-  border-color: var(--brand-hover);
   color: white;
+  background: #a40d4c;
+  border-color: var(--brand-light);
 }
 a:not(.primary,.essay-action):is(:hover,:active),
 .featured-essay h2 a:is(:hover,:active),
@@ -47,43 +56,110 @@ summary:is(:hover,:active) {
 }
 details > summary::marker { color: var(--interactive); }
 details > summary::-webkit-details-marker { color: var(--interactive); }
-
-/* Brighter controls on the dark trace panel. */
-.instrument {
-  --interactive: var(--brand-light);
-  --focus: var(--brand-light);
-}
-.rule-switch button[aria-pressed="true"] {
-  background-color: var(--brand-light);
-  color: var(--ink);
-}
-.rule-switch button[aria-pressed="false"]:hover { color: var(--interactive); }
-.controlrow button:is(:hover,:active) {
-  color: var(--interactive);
-  border-color: currentColor;
-}
+.prose p, .prose li, .box p, .status-text, .source-line a { color: var(--muted); }
+.noscript, .skip, .term-tip { background: var(--panel); color: var(--ink); }
+.box, .source-code, .study-cover { background: var(--card-bg); }
+#main pre { background: var(--card-bg); color: var(--ink); }
+#main .astro-code { background: var(--card-bg) !important; }
+.source-line:target { background: #432036; box-shadow: inset 4px 0 var(--interactive); }
+#main .releases article, #main .walk { border-color: var(--line); }
 .controlrow input, .contrast-control input { accent-color: var(--focus); }
-.source-line:target {
-  background-color: var(--brand-soft);
-  box-shadow: inset 4px 0 var(--brand);
-}
+.controlrow button { background: var(--card-bg); color: var(--ink); border-color:#ae8095; }
+.controlrow button:is(:hover,:active) { color:var(--interactive); border-color:currentColor; }
 
-.essay-reader { --essay-accent: var(--interactive); }
-.essay-reader:has(#essay-contrast:checked) {
-  --interactive: #740637;
-  --focus: #740637;
+/* Both the server-rendered trace and the hydrated scheduler use these SVG attributes. */
+.instrument { color: var(--ink); border-color: var(--line); box-shadow:none; }
+.instrument-top, .readout, .rule-switch { border-color: #ffffff59; }
+.instrument-top, .instrument-link, .rule-switch button { color: #f4edf7; }
+.rule-switch button[aria-pressed=true] { color: #321827; background: var(--brand-light); }
+.rule-switch button[aria-pressed=false]:hover { color: var(--interactive); }
+.lit {color:var(--trace)}
+.lit i {background:var(--interactive)}
+.traceplot [fill="#dce598"] { fill: var(--trace); }
+.traceplot [fill="#ef9e79"] { fill: var(--interactive); }
+.traceplot [fill="#202c25"] { fill: #241c2a; }
+.traceplot :is([fill="#c1c9b9"],[fill="#e1e8d8"]) { fill: #eee7f4; }
+.traceplot :is([stroke="#45514b"],[stroke="#51605a"]) { stroke:#ffffff3f; }
+.met { color:#a0edd1; }
+.miss { color:var(--warning); }
+#main .work-mark { background:var(--card-bg); color:var(--muted); border-color:var(--line); }
+.work-mark :is([fill="#526553"],[fill="#536e66"],[fill="#5f6e5e"],[fill="#66776e"],[fill="#66775b"]) { fill:var(--muted); }
+.work-mark :is([stroke="#526553"],[stroke="#536e66"],[stroke="#5f6e5e"],[stroke="#66776e"],[stroke="#66775b"]) { stroke:var(--muted); }
+.work-mark :is([fill="#8c482d"],[fill="#a84428"],[fill="#b55737"],[fill="#ad5133"]) { fill:var(--interactive); }
+.work-mark :is([stroke="#8c482d"],[stroke="#a84428"],[stroke="#b55737"],[stroke="#ad5133"]) { stroke:var(--interactive); }
+.evidence-key.recording:before, .variant-name b { background:var(--trace); color:var(--paper); }
+.screen-evidence:nth-child(2) .variant-name b { color:var(--paper); }
+.recording { color:var(--ink); }
+.recording>summary small { color:var(--muted); }
+.recording video { background:var(--paper); }
+.transcript li span { color:var(--interactive); }
+
+/* Essay feature and reader */
+.featured-essay { color:var(--ink); background:var(--card-bg); border-color:var(--line); }
+.featured-essay .essay-kicker { color:var(--interactive); }
+.featured-essay :is(.essay-themes,.essay-personal,.essay-summary),
+.featured-essay .essay-cover figcaption { color:var(--muted); }
+.featured-essay .essay-opening { color:var(--ink); border-color:var(--interactive); }
+.featured-essay .essay-cover img { border-color:var(--line); }
+.essay-reader {
+  --essay-ink: var(--ink);
+  --essay-rule: var(--line);
+  --essay-secondary: var(--muted);
   --essay-accent: var(--interactive);
 }
-@media (prefers-contrast: more) {
-  .essay-reader { --interactive: #740637; --focus: #740637; }
+.essay-reader:has(#essay-contrast:checked) {
+  --essay-ink: white;
+  --essay-secondary: #f9eefa;
+  --essay-rule: #aa899d;
+  --interactive: var(--brand-light);
+  --essay-accent: var(--interactive);
+  background: black;
+  box-shadow: 0 0 0 100vmax black;
 }
-::selection { background: var(--brand); color: white; }
+.permission-map .ring { color:var(--trace); }
+.reading-lenses:has(:checked) .ring { opacity:.38; }
+.reading-lenses:has(#lens-capability:checked) .ring-capability,
+.reading-lenses:has(#lens-legitimacy:checked) .ring-legitimacy,
+.reading-lenses:has(#lens-role:checked) .ring-role {
+  color: var(--interactive);
+  opacity: 1;
+}
+::selection { background:var(--brand); color:white; }
 :is(a,button,input,select,summary,textarea):focus-visible,
 .featured-essay .essay-action:focus-visible,
 .featured-essay h2 a:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline:3px solid var(--focus);
+  outline-offset:3px;
 }
-@media (forced-colors: active) {
-  .rule-switch button[aria-pressed="true"] { border: 1px solid Highlight; }
+@media (prefers-contrast:more) {
+  :root { --ink:white; --muted:#fbecf3; --line:#aa899d; }
+  .essay-reader { --interactive:var(--brand-light); }
+}
+@media (forced-colors:active) {
+  .rule-switch button[aria-pressed=true], .lens-controls input:checked+span { border:1px solid Highlight; }
+}
+@media print {
+  :root {
+    color-scheme:light;
+    --ink:#13090f;
+    --muted:#37232d;
+    --paper:white;
+    --card-bg:white;
+    --interactive:#8d1044;
+  }
+  .essay-reader:has(#essay-contrast:checked) {
+    --essay-ink:var(--ink);
+    --essay-secondary:var(--muted);
+    --interactive:#8d1044;
+    background:white;
+    box-shadow:none;
+  }
+  .permission-map, .instrument, .astro-code, .recording {
+    --interactive:#ff85b6;
+    --ink:#f4e8ed;
+    --card-bg:#25141e;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .reading-lenses:has(:checked) .ring { opacity:1; }
 }
