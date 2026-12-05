@@ -34,6 +34,71 @@ jobs:
           test -f site/index.html
           test -d site/_astro
           touch site/.nojekyll
+      - name: Normalize social sharing metadata
+        run: |
+          python3 - <<'PY'
+          import html
+          import re
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+
+          root = Path("site")
+          base = "https://jorgescu.github.io/"
+          count = 0
+
+          def absolute(value):
+              return urljoin(base, html.unescape(value))
+
+          for path in sorted(root.rglob("*.html")):
+              source = path.read_text(encoding="utf-8")
+              match = re.search(r"<head\b[^>]*>.*?</head>", source, re.I | re.S)
+              if not match:
+                  continue
+              head = match.group()
+              def get_og(name):
+                  result = re.search(r'<meta property="' + re.escape(name) + r'" content="([^"]*)"\s*/?>', head)
+                  return result.group(1) if result else None
+
+              image = get_og("og:image")
+              title = get_og("og:title")
+              description = get_og("og:description")
+              page_url = get_og("og:url")
+              alt = get_og("og:image:alt")
+              if not all((image, title, description, page_url)):
+                  continue
+              if path == root / "index.html":
+                  title = "Inspectable Systems · Jorge Escudero Medina"
+              image_url = absolute(image)
+              page_url = absolute(page_url)
+              image_path = root / urlsplit(image_url).path.lstrip("/")
+              if urlsplit(image_url).netloc == urlsplit(base).netloc and not image_path.is_file():
+                  raise SystemExit(f"Missing social image: {image_path}")
+              def meta(key, value, attribute="property"):
+                  return f'<meta {attribute}="{key}" content="{html.escape(value, quote=True)}">'
+              for key, value in (("og:image", image_url), ("og:url", page_url), ("og:title", html.unescape(title))):
+                  pattern = r'<meta property="' + re.escape(key) + r'" content="[^"]*"\s*/?>'
+                  head = re.sub(pattern, lambda _: meta(key, value), head, count=1)
+              head = re.sub(r'(<link rel="canonical" href=")([^"]+)(")', lambda m: m[1] + html.escape(absolute(m[2]), quote=True) + m[3], head)
+              fields = {
+                  "twitter:card": "summary_large_image",
+                  "twitter:title": html.unescape(title),
+                  "twitter:description": html.unescape(description),
+                  "twitter:image": image_url,
+                  "twitter:image:alt": html.unescape(alt or title),
+              }
+              for key in fields:
+                  head = re.sub(r'<meta name="' + re.escape(key) + r'" content="[^"]*"\s*/?>', "", head)
+              tags = "\n".join(meta(key, value, "name") for key, value in fields.items())
+              head = re.sub(r"</head>", lambda _: "\n" + tags + "\n</head>", head, count=1, flags=re.I)
+              path.write_text(source[:match.start()] + head + source[match.end():], encoding="utf-8")
+              count += 1
+
+          homepage = (root / "index.html").read_text(encoding="utf-8")
+          assert 'name="twitter:image" content="https://jorgescu.github.io/assets/social.png"' in homepage
+          assert 'property="og:image" content="https://jorgescu.github.io/assets/social.png"' in homepage
+          assert count > 0
+          print(f"Normalized social cards on {count} HTML pages")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
