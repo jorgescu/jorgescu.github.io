@@ -1,6 +1,6 @@
 # Inspectable Systems
 
-Personal engineering portfolio, interactive systems, and technical writing by Jorge Escudero Medina.
+Personal engineering portfolio, interactive systems, and technical writing by Jorge.
 
 Public site: https://jorgescu.github.io/
 
