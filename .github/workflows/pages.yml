@@ -35,6 +35,113 @@ jobs:
           test -f site/index.html
           test -d site/_astro
           touch site/.nojekyll
+      - name: Feature the personal essay and retire the briefing
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          
+          root = Path("site")
+          essay_url = "/writing/the-machinery-of-permission/"
+          cover = "/essay-assets/machinery/cover.png"
+          assert (root / essay_url.lstrip("/") / "index.html").is_file()
+          assert (root / cover.lstrip("/")).is_file()
+          
+          css = """<style>
+          .featured-essay{margin:clamp(2rem,5vw,4.5rem) 0;padding:clamp(1.35rem,3.8vw,3rem);border:1px solid #b9bcae;background:#eeeee3;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;color:#28352e}
+          .featured-essay .essay-copy{min-width:0}
+          .featured-essay .essay-kicker{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin:0 0 .85rem;color:#526553}
+          .featured-essay h2{font-size:clamp(2.15rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 .95rem;font-weight:400}
+          .featured-essay h2 a{color:inherit;text-decoration:none}
+          .featured-essay h2 a:hover{text-decoration:underline;text-underline-offset:.14em}
+          .featured-essay .essay-themes{font-size:.78rem;line-height:1.5;letter-spacing:.035em;color:#526553;margin:0 0 1.1rem}
+          .featured-essay .essay-summary{font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.55;margin:.8rem 0;color:#3e4c43}
+          .featured-essay .essay-personal{font-size:.96rem;line-height:1.55;margin:1.15rem 0 0;color:#3e4c43}
+          .featured-essay .essay-opening{font-size:clamp(1.18rem,2.1vw,1.65rem);font-style:italic;line-height:1.4;margin:1.3rem 0;padding-left:1rem;border-left:2px solid #697b62;color:#28352e}
+          .featured-essay .essay-action{display:inline-flex;align-items:center;gap:.45rem;background:#28352e;color:#f6f4eb;padding:.75rem 1rem;margin-top:1.25rem;font-weight:600;text-decoration:none;font-size:.95rem;line-height:1.4}
+          .featured-essay .essay-action:hover{background:#465b48}
+          .featured-essay .essay-action:focus-visible,.featured-essay h2 a:focus-visible{outline:2px solid #a84428;outline-offset:4px}
+          .featured-essay .essay-cover{margin:0;min-width:0;align-self:start}
+          .featured-essay .essay-cover img{display:block;width:100%;height:auto;border:1px solid #b9bcae}
+          .featured-essay .essay-cover figcaption{font-size:.78rem;line-height:1.5;color:#526553;margin-top:.7rem}
+          .writing-featured .featured-essay{margin-top:0}
+          @media(max-width:740px){.featured-essay{grid-template-columns:minmax(0,1fr);gap:1.4rem;margin:2rem 0;padding:1.3rem}.featured-essay .essay-cover{max-width:100%}.featured-essay h2{font-size:clamp(2.15rem,9vw,3.2rem)}.featured-essay .essay-opening{margin:1rem 0}}
+          </style>"""
+          
+          def feature(home=False):
+              summary = ("Through Iconoclasts, NieR and artificial intelligence, an inquiry into agency, "
+                         "identity, legitimacy and what remains of meaning when the structures that once "
+                         "defined it collapse.")
+              personal = ("One of the pieces I am most proud to have written, and one that holds "
+                          "deep personal significance for me.")
+              return (
+                  '<section class="featured-essay" aria-labelledby="featured-essay-title">'
+                  '<div class="essay-copy"><p class="essay-kicker">Featured essay</p>'
+                  f'<h2 id="featured-essay-title"><a href="{essay_url}">The Machinery of Permission</a></h2>'
+                  '<p class="essay-themes">Existential philosophy · Technology · Authority</p>'
+                  f'<p class="essay-summary">{summary}</p>'
+                  '<blockquote class="essay-opening">A machine does not know whether the person repairing it has permission.</blockquote>'
+                  f'<p class="essay-personal">{personal}</p>'
+                  f'<a class="essay-action" href="{essay_url}">Read the essay <span aria-hidden="true">→</span></a>'
+                  '</div><figure class="essay-cover">'
+                  f'<img src="{cover}" alt="Three intersecting rings on a dark green field">'
+                  '<figcaption>Long-form essay · 13 November 2026 · 35 min read</figcaption>'
+                  '</figure></section>'
+              )
+          
+          def replace_once(source, old, new, label):
+              assert source.count(old) == 1, f"Unexpected markup: {label}"
+              return source.replace(old, new, 1)
+          
+          writing = root / "writing" / "index.html"
+          s = writing.read_text(encoding="utf-8")
+          s = replace_once(s, "</head>", css + "</head>", "writing styles")
+          s = replace_once(s,
+              "Read two experiments on how software makes decisions, or an essay on who gets to make them.",
+              "Essays on agency, technology and the meaning of human action, alongside technical investigations of how systems behave.",
+              "writing introduction")
+          s = replace_once(s,
+              '<section class="study-notes" id="essays"><h2 class="notebook-title">Essays</h2><article class="archive-row"><h3><a href="/writing/the-machinery-of-permission/">The Machinery of Permission</a></h3><p>On Iconoclasts, AI, and the divide between capability and authority.</p></article></section>',
+              '<div class="writing-featured" id="essays">' + feature() + '</div>',
+              "featured writing")
+          s = replace_once(s,
+              '<a href="/writing/briefing/"><b>The 90-second briefing</b><span>Follow one decision from each experiment.</span></a>',
+              "", "briefing navigation")
+          assert "/writing/briefing/" not in s
+          assert s.index("featured-essay-title") < s.index('id="case-studies"')
+          writing.write_text(s, encoding="utf-8")
+          
+          home = root / "index.html"
+          s = home.read_text(encoding="utf-8")
+          s = replace_once(s, "</head>", css + "</head>", "homepage styles")
+          s = replace_once(s, '<section class="selection">', feature(home=True) + '<section class="selection">', "homepage feature")
+          assert s.index("featured-essay-title") < s.index("Selected work")
+          home.write_text(s, encoding="utf-8")
+          
+          # Retire the briefing while keeping old bookmarks functional.
+          briefing = root / "writing" / "briefing" / "index.html"
+          assert briefing.is_file()
+          briefing.write_text(
+              '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+              '<meta name="viewport" content="width=device-width, initial-scale=1">'
+              '<meta name="robots" content="noindex, follow">'
+              '<meta http-equiv="refresh" content="0; url=/writing/">'
+              '<link rel="canonical" href="https://jorgescu.github.io/writing/">'
+              '<title>Writing · Inspectable Systems</title></head>'
+              '<body><main><p>Continue to <a href="/writing/">Writing</a>.</p></main></body></html>',
+              encoding="utf-8")
+          for xml in root.rglob("*.xml"):
+              original = xml.read_text(encoding="utf-8")
+              if "/writing/briefing/" not in original:
+                  continue
+              updated = re.sub(r"<(entry|url)\b[^>]*>.*?</\1>", lambda m: "" if "/writing/briefing/" in m.group() else m.group(), original, flags=re.S)
+              assert "/writing/briefing/" not in updated, xml
+              xml.write_text(updated, encoding="utf-8")
+          
+          for page in root.rglob("*.html"):
+              assert 'href="/writing/briefing/"' not in page.read_text(encoding="utf-8"), page
+          print("Featured essay on homepage and Writing; retired briefing and removed its index entries.")
+          PY
       - name: Publish first name only
         run: |
           PYTHON=python3
