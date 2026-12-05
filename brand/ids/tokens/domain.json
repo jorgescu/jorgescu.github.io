@@ -1,0 +1,72 @@
+{
+  "schedule.a": {
+    "type": "color",
+    "value": "{timeline.first}",
+    "decision": "contrast"
+  },
+  "schedule.b": {
+    "type": "color",
+    "value": "{timeline.second}",
+    "decision": "contrast"
+  },
+  "schedule.miss": {
+    "type": "color",
+    "value": "{evidence.alert}",
+    "decision": "contrast"
+  },
+  "chronos.miss": {
+    "type": "color",
+    "value": "{p.lightmiss}",
+    "decision": "chronos"
+  },
+  "chronos.release": {
+    "type": "color",
+    "value": "{p.lightrelease}",
+    "decision": "chronos"
+  },
+  "chronos.deadline": {
+    "type": "color",
+    "value": "{p.lightdeadline}",
+    "decision": "chronos"
+  },
+  "chronos.blocked": {
+    "type": "color",
+    "value": "{p.lightblocked}",
+    "decision": "chronos"
+  },
+  "chronos.idle": {
+    "type": "color",
+    "value": "{p.lightidle}",
+    "decision": "chronos"
+  },
+  "chronos.lane1": {
+    "type": "color",
+    "value": "{p.lightlane1}",
+    "decision": "chronos"
+  },
+  "chronos.lane2": {
+    "type": "color",
+    "value": "{p.lightlane2}",
+    "decision": "chronos"
+  },
+  "chronos.lane3": {
+    "type": "color",
+    "value": "{p.lightlane3}",
+    "decision": "chronos"
+  },
+  "chronos.lane4": {
+    "type": "color",
+    "value": "{p.lightlane4}",
+    "decision": "chronos"
+  },
+  "chronos.lane5": {
+    "type": "color",
+    "value": "{p.lightlane5}",
+    "decision": "chronos"
+  },
+  "chronos.lane6": {
+    "type": "color",
+    "value": "{p.lightlane6}",
+    "decision": "chronos"
+  }
+}

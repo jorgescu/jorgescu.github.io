@@ -1,0 +1,125 @@
+{
+  "engine": "158.0.8127.0",
+  "logs": [
+    {
+      "width": 320,
+      "name": "tokens",
+      "overflow": false,
+      "flags": [],
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 320,
+      "name": "anatomy",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 320,
+      "name": "audit",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 320,
+      "name": "diff",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 390,
+      "name": "tokens",
+      "overflow": false,
+      "flags": [],
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 390,
+      "name": "anatomy",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 390,
+      "name": "audit",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 390,
+      "name": "diff",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 820,
+      "name": "tokens",
+      "overflow": false,
+      "flags": [],
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 820,
+      "name": "anatomy",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 820,
+      "name": "audit",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 820,
+      "name": "diff",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 1440,
+      "name": "tokens",
+      "overflow": false,
+      "flags": [],
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "anatomy",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 1440,
+      "name": "audit",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    },
+    {
+      "width": 1440,
+      "name": "diff",
+      "overflow": false,
+      "flags": [],
+      "review": []
+    }
+  ]
+}

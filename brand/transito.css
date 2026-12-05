@@ -1,20 +1,12 @@
 /* Obsidian A. Warm gray for reading, lighter headings, B5 for emphasis. */
 :root {
   color-scheme: dark;
-  --paper: #000;
-  --ink: #d2cfcc;
-  --muted: #b9b6b2;
-  --line: #363636;
-  --panel: #0d0d0d;
-  --card-bg: #101010;
   --trace: var(--ink);
-  --brand: #c8115c;
   --focus: var(--ink);
   --forest: var(--panel);
   --rust: var(--brand);
   --lime: var(--brand);
   --accent: var(--brand);
-  --warning: #ffc19d;
   --simulation: var(--trace);
   --hardware: #d5d5d5;
   --unverified: #e3cbac;
@@ -186,3 +178,14 @@ details > summary::-webkit-details-marker { color:var(--brand); }
     print-color-adjust:exact;
   }
 }
+
+.design-project {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;margin:2.4rem 0;border-top:1px solid var(--line);padding-top:1.5rem}
+.design-project img {width:100%;height:auto;display:block;border:1px solid var(--line)}
+.design-project small {font:.85rem/1.4 ui-monospace,monospace;color:var(--muted)}
+.design-project h2 {font-size:clamp(2rem,4vw,3rem);margin:.3rem 0}
+.design-project h2 a {text-decoration:none}
+.design-project p {max-width:62ch;font-size:1rem;line-height:1.5}
+.design-project div div {display:flex;gap:.7rem 1rem;flex-wrap:wrap;text-underline-offset:.28em}
+.design-project div div a {min-height:26px}
+.design-project div div a:first-child {text-decoration-color:var(--brand);text-decoration-thickness:2px}
+@media(max-width:690px){.design-project{grid-template-columns:minmax(0,1fr);gap:1.3rem}}

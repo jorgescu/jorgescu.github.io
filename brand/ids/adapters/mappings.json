@@ -1,0 +1,46 @@
+{
+  "chronos": {
+    "--color-miss": "chronos.miss",
+    "--color-release": "chronos.release",
+    "--color-deadline": "chronos.deadline",
+    "--color-blocked": "chronos.blocked",
+    "--color-idle": "chronos.idle",
+    "--color-lane-1": "chronos.lane1",
+    "--color-lane-2": "chronos.lane2",
+    "--color-lane-3": "chronos.lane3",
+    "--color-lane-4": "chronos.lane4",
+    "--color-lane-5": "chronos.lane5",
+    "--color-lane-6": "chronos.lane6",
+    "--space-tight": "gap.tight",
+    "--space-field": "gap.small",
+    "--space-group": "gap.group",
+    "--space-panel": "gap.panel",
+    "--space-section": "gap.section",
+    "--font-size-body": "size.body",
+    "--font-size-caption": "size.label",
+    "--border-width-rule": "border.width"
+  },
+  "portfolio": {
+    "--brand": "accent.brand",
+    "--ink": "text.primary",
+    "--muted": "text.secondary",
+    "--line": "border.subtle",
+    "--paper": "surface.canvas",
+    "--panel": "surface.panel",
+    "--card-bg": "surface.raised",
+    "--warning": "state.warning"
+  },
+  "spatial": {
+    "--ink": "text.primary",
+    "--muted": "text.secondary",
+    "--brand": "accent.brand",
+    "--line": "border.subtle"
+  },
+  "science": {
+    "--ink": "text.primary",
+    "--muted": "text.secondary",
+    "--brand": "accent.brand",
+    "--line": "border.subtle",
+    "--panel": "surface.panel"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "inspectable-design-system",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "test": "node scripts/generate.js --check && node --test tests/*.test.js",
+    "dev": "node dev/server.js",
+    "preview": "node scripts/serve.js",
+    "browser": "node tests/ui.js"
+  },
+  "devDependencies": {
+    "scootch": "1.0.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "esbuild": "0.25.12",
+    "@playwright/test": "1.56.1",
+    "axe-core": "4.14.1"
+  }
+}

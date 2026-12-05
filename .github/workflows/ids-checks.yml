@@ -1,0 +1,22 @@
+name: Inspectable design checks
+on:
+  pull_request:
+    paths: ['brand/ids/**', 'brand/design_lab.py', 'brand/apply.py', 'brand/transito.css', '.github/workflows/ids-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: brand/ids
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node -v && npm test
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run browser
