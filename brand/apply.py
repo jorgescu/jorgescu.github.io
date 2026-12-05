@@ -116,3 +116,6 @@ install(root, brand)
 
 from perception import install as install_perception
 install_perception(root, brand)
+
+from formal import install as install_formal
+install_formal(root, brand)
