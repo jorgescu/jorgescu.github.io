@@ -301,12 +301,14 @@ jobs:
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: site
+          name: github-pages-${{ github.run_attempt }}
       - name: Confirm Pages artifact is indexed
         env:
+          PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in $(seq 1 12); do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -q '[0-9]'; then
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$PAGES_ARTIFACT"; then
               echo "Pages artifact is available"
               exit 0
             fi
@@ -317,6 +319,8 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify public Perception Lab bytes and links anonymously
         if: contains(github.event.head_commit.message, 'MP-32') || github.event_name == 'workflow_dispatch'
         run: python3 brand/verify_perception.py
