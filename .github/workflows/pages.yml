@@ -114,8 +114,22 @@ jobs:
           home = root / "index.html"
           s = home.read_text(encoding="utf-8")
           s = replace_once(s, "</head>", css + "</head>", "homepage styles")
-          s = replace_once(s, '<section class="selection">', feature(home=True) + '<section class="selection">', "homepage feature")
-          assert s.index("featured-essay-title") < s.index("Selected work")
+          # Insert the feature immediately after the complete Selected work section.
+          selection = '<section class="selection">'
+          assert s.count(selection) == 1, "Unexpected homepage selection markup"
+          start = s.index(selection)
+          depth = 0
+          end = None
+          for tag in re.finditer(r"</?section\b[^>]*>", s[start:], flags=re.I):
+              depth += -1 if tag.group().startswith("</") else 1
+              if depth == 0:
+                  end = start + tag.end()
+                  break
+          assert end is not None, "Unclosed Selected work section"
+          assert "Selected work" in s[start:end]
+          s = s[:end] + feature(home=True) + s[end:]
+          assert s.index("Selected work", start) < end < s.index("featured-essay-title")
+          assert s.count('id="featured-essay-title"') == 1
           home.write_text(s, encoding="utf-8")
           
           # Retire the briefing while keeping old bookmarks functional.
