@@ -10,7 +10,7 @@ assets = root / "assets"
 for file in (brand / "assets").iterdir():
     copyfile(file, assets / file.name)
 copyfile(assets / "transito-b5.svg", assets / "mark.svg")
-styles = (brand / "transito.css").read_bytes()
+styles = (brand / "ids/generated/portfolio.css").read_bytes() + (brand / "transito.css").read_bytes()
 css = f"transito-{sha256(styles).hexdigest()[:12]}.css"
 (assets / css).write_bytes(styles)
 
@@ -113,3 +113,6 @@ print(f"Applied Tránsito and Obsidian to {len(updated)} portfolio pages.")
 # Install the pinned independent instrument only after the portfolio transforms.
 from mechanical import install
 install(root, brand)
+
+from design_lab import install as install_design_lab
+install_design_lab(root, brand)

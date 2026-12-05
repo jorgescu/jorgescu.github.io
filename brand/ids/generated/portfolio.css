@@ -1,0 +1,19 @@
+/* IDS 1.0.0 */
+:root {
+  --ids-accent-brand: #C8115C;
+  --ids-text-primary: #D2CFCC;
+  --ids-text-secondary: #B9B6B2;
+  --ids-border-subtle: #363636;
+  --ids-surface-canvas: #000000;
+  --ids-surface-panel: #0D0D0D;
+  --ids-surface-raised: #101010;
+  --ids-state-warning: #FFC19D;
+  --brand: var(--ids-accent-brand);
+  --ink: var(--ids-text-primary);
+  --muted: var(--ids-text-secondary);
+  --line: var(--ids-border-subtle);
+  --paper: var(--ids-surface-canvas);
+  --panel: var(--ids-surface-panel);
+  --card-bg: var(--ids-surface-raised);
+  --warning: var(--ids-state-warning);
+}

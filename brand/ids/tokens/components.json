@@ -1,0 +1,72 @@
+{
+  "timeline.cursor": {
+    "type": "color",
+    "value": "{accent.brand}",
+    "decision": "obsidian"
+  },
+  "evidence.rail": {
+    "type": "color",
+    "value": "{accent.brand}",
+    "decision": "obsidian"
+  },
+  "timeline.first": {
+    "type": "color",
+    "value": "{signal.input}",
+    "decision": "contrast"
+  },
+  "timeline.second": {
+    "type": "color",
+    "value": "{signal.output}",
+    "decision": "contrast"
+  },
+  "timeline.outline": {
+    "type": "color",
+    "value": "{text.heading}",
+    "decision": "contrast"
+  },
+  "timeline.track": {
+    "type": "color",
+    "value": "{surface.overlay}",
+    "decision": "contrast"
+  },
+  "evidence.alert": {
+    "type": "color",
+    "value": "{state.failed}",
+    "decision": "contrast"
+  },
+  "specimen.ink": {
+    "type": "color",
+    "value": "{text.primary}",
+    "decision": "contrast"
+  },
+  "specimen.edge": {
+    "type": "color",
+    "value": "{border.default}",
+    "decision": "contrast"
+  },
+  "specimen.space": {
+    "type": "length",
+    "value": "{gap.panel}",
+    "decision": "ibm"
+  },
+  "specimen.rule": {
+    "type": "length",
+    "value": "{border.width}",
+    "decision": "ibm"
+  },
+  "specimen.size": {
+    "type": "length",
+    "value": "{size.body}",
+    "decision": "ibm"
+  },
+  "timeline.number": {
+    "type": "font",
+    "value": "{font.number}",
+    "decision": "palantir"
+  },
+  "evidence.update": {
+    "type": "duration",
+    "value": "{motion.data}",
+    "decision": "timing"
+  }
+}

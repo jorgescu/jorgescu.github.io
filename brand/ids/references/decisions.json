@@ -1,0 +1,98 @@
+{
+  "linear.app": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/linear.app/DESIGN.md",
+    "problem": "Stacked regions lose depth on black.",
+    "rule": "Use a short ladder of matte surfaces to separate canvas, panel, input and selection.",
+    "limit": "Retain warm Obsidian values. Surface differences alone cannot identify selection."
+  },
+  "vercel": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/vercel/DESIGN.md",
+    "problem": "Identifiers and explanations look interchangeable.",
+    "rule": "Separate prose from system syntax with sans and monospace roles.",
+    "limit": "Use platform fonts. A code face is harder to read in long passages."
+  },
+  "palantir": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/palantir/DESIGN.md",
+    "problem": "Dense identifiers are hard to track across updates.",
+    "rule": "Index rows and request slashed zero on technical values. Pair with tabular digits for stable alignment.",
+    "limit": "Font support varies. Avoid oversized display type."
+  },
+  "anthropic": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/anthropic/DESIGN.md",
+    "problem": "Long arguments and instrument labels need different reading rhythms.",
+    "rule": "Use serif for editorial reading and sans for controls. Preserve the essay hierarchy.",
+    "limit": "Do not borrow the light background or large page gutters."
+  },
+  "github": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/github/DESIGN.md",
+    "problem": "Floating panels obscure which values belong together.",
+    "rule": "Align related regions along shared thin rules. Stack the same regions at narrow widths.",
+    "limit": "Decorative rules may be subtle. Interactive edges need independent contrast."
+  },
+  "ibm": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/ibm/DESIGN.md",
+    "problem": "Rounded tiles waste space when comparing adjacent measurements.",
+    "rule": "Use flat rectangular instrument sections and small control corners.",
+    "limit": "Keep focus visible outside each box."
+  },
+  "sentry": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/sentry/DESIGN.md",
+    "problem": "Competing actions distract from the current edit.",
+    "rule": "Give one primary action in the value editor a solid fill. Keep reset secondary.",
+    "limit": "Do not import the promotional palette or derive error codes from it."
+  },
+  "raycast": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/raycast/DESIGN.md",
+    "problem": "Long inventories need a nearby way to find a command.",
+    "rule": "Adapt the command palette into a searchable list beside the result.",
+    "limit": "Keep ordinary visible, keyboard-operable controls. Reject simulated keycaps."
+  },
+  "voltagent": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/voltagent/DESIGN.md",
+    "problem": "Decoration competes with technical evidence.",
+    "rule": "Let short labels and thin separators carry structure.",
+    "limit": "Reserve the accent for orientation. It cannot carry scientific categories."
+  },
+  "stripe": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/stripe/DESIGN.md",
+    "problem": "Atmospheric backgrounds can change apparent contrast.",
+    "rule": "Reject the marketing gradient mesh on measurement surfaces.",
+    "limit": "Solid colors allow reproducible pair tests. Those tests cannot evaluate photography."
+  },
+  "supabase": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/supabase/DESIGN.md",
+    "problem": "A product screenshot conceals how the result was obtained.",
+    "rule": "Adapt the dense product preview into a live, shared-input comparison.",
+    "limit": "Static composites cannot demonstrate propagation."
+  },
+  "storybook": {
+    "source": "https://github.com/VoltAgent/awesome-design-md/blob/dd50aa80080529ed23ef8e5a908e3fbd298ce625/design-md/storybook/DESIGN.md",
+    "problem": "Catalogue and showcase have different densities.",
+    "rule": "Keep detailed contracts behind selection and use a compact index.",
+    "limit": "Reject decorative glows and the theme switch between contexts."
+  },
+  "obsidian": {
+    "source": "https://github.com/jorgescu/jorgescu.github.io/blob/7319105f8d30231cfcfee97fea361252eb99de71/brand/transito.css",
+    "problem": "Preserve the selected reading palette.",
+    "rule": "Reuse exact Obsidian A and B5 values. Keep raspberry on the mark, cursor and rail.",
+    "limit": "B5 alone is unsuitable for small text on black. Use a bright focus and a contrasting cursor outline."
+  },
+  "chronos": {
+    "source": "https://github.com/jorgescu/chronos-lab/blob/83b2ab212dea336dcb710fae16e069672994e7c1/apps/web/tokens.css",
+    "problem": "Keep lane meanings stable on the light workbench.",
+    "rule": "Pin the existing light-domain colors, status rails and spacing.",
+    "limit": "Dark specimens use separate labeled lanes."
+  },
+  "contrast": {
+    "source": "https://www.w3.org/TR/WCAG22/",
+    "problem": "Critical data must survive a loss of hue.",
+    "rule": "Use contrasting text, lane positions, labels and focus cues. Test listed pairs and inspect the rendered surface.",
+    "limit": "A sampled contrast check cannot establish conformance."
+  },
+  "timing": {
+    "source": "https://www.w3.org/TR/WCAG22/#pause-stop-hide",
+    "problem": "Playback can obscure a discrete causal transition.",
+    "rule": "Keep simulation steps discrete. Only ease emphasis. Start paused and retain manual stepping.",
+    "limit": "Reduced motion removes easing. It does not change trace timestamps."
+  }
+}

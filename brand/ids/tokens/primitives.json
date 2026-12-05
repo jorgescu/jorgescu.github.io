@@ -1,0 +1,232 @@
+{
+  "p.raspberry": {
+    "type": "color",
+    "value": "#C8115C",
+    "decision": "obsidian"
+  },
+  "p.black": {
+    "type": "color",
+    "value": "#000000",
+    "decision": "obsidian"
+  },
+  "p.coal": {
+    "type": "color",
+    "value": "#0D0D0D",
+    "decision": "obsidian"
+  },
+  "p.graphite": {
+    "type": "color",
+    "value": "#101010",
+    "decision": "obsidian"
+  },
+  "p.warm": {
+    "type": "color",
+    "value": "#D2CFCC",
+    "decision": "obsidian"
+  },
+  "p.ash": {
+    "type": "color",
+    "value": "#B9B6B2",
+    "decision": "obsidian"
+  },
+  "p.lead": {
+    "type": "color",
+    "value": "#363636",
+    "decision": "obsidian"
+  },
+  "p.peach": {
+    "type": "color",
+    "value": "#FFC19D",
+    "decision": "obsidian"
+  },
+  "p.slate": {
+    "type": "color",
+    "value": "#1F1E20",
+    "decision": "contrast"
+  },
+  "p.stone": {
+    "type": "color",
+    "value": "#A09D9A",
+    "decision": "contrast"
+  },
+  "p.pewter": {
+    "type": "color",
+    "value": "#797679",
+    "decision": "contrast"
+  },
+  "p.chalk": {
+    "type": "color",
+    "value": "#E9E5DF",
+    "decision": "contrast"
+  },
+  "p.rose": {
+    "type": "color",
+    "value": "#FF97B9",
+    "decision": "contrast"
+  },
+  "p.cyan": {
+    "type": "color",
+    "value": "#7ADBCF",
+    "decision": "contrast"
+  },
+  "p.brass": {
+    "type": "color",
+    "value": "#EDBF74",
+    "decision": "contrast"
+  },
+  "p.blue": {
+    "type": "color",
+    "value": "#8EBDF8",
+    "decision": "contrast"
+  },
+  "p.mint": {
+    "type": "color",
+    "value": "#9BDAAE",
+    "decision": "contrast"
+  },
+  "p.coral": {
+    "type": "color",
+    "value": "#FF9283",
+    "decision": "contrast"
+  },
+  "p.sans": {
+    "type": "font",
+    "value": "system-ui, sans-serif",
+    "decision": "vercel"
+  },
+  "p.mono": {
+    "type": "font",
+    "value": "ui-monospace, Consolas, monospace",
+    "decision": "vercel"
+  },
+  "p.serif": {
+    "type": "font",
+    "value": "Georgia, serif",
+    "decision": "vercel"
+  },
+  "p.math": {
+    "type": "font",
+    "value": "Cambria Math, serif",
+    "decision": "vercel"
+  },
+  "p.rule": {
+    "type": "length",
+    "value": "1px",
+    "decision": "ibm"
+  },
+  "p.ring": {
+    "type": "length",
+    "value": "2px",
+    "decision": "ibm"
+  },
+  "p.corner": {
+    "type": "length",
+    "value": "4px",
+    "decision": "ibm"
+  },
+  "p.tight": {
+    "type": "length",
+    "value": "0.25rem",
+    "decision": "ibm"
+  },
+  "p.small": {
+    "type": "length",
+    "value": "0.5rem",
+    "decision": "ibm"
+  },
+  "p.medium": {
+    "type": "length",
+    "value": "0.75rem",
+    "decision": "ibm"
+  },
+  "p.regular": {
+    "type": "length",
+    "value": "1rem",
+    "decision": "ibm"
+  },
+  "p.large": {
+    "type": "length",
+    "value": "1.5rem",
+    "decision": "ibm"
+  },
+  "p.caption": {
+    "type": "length",
+    "value": "0.8125rem",
+    "decision": "ibm"
+  },
+  "p.instant": {
+    "type": "duration",
+    "value": "0ms",
+    "decision": "timing"
+  },
+  "p.fast": {
+    "type": "duration",
+    "value": "120ms",
+    "decision": "timing"
+  },
+  "p.travel": {
+    "type": "duration",
+    "value": "200ms",
+    "decision": "timing"
+  },
+  "p.dim": {
+    "type": "opacity",
+    "value": "0.65",
+    "decision": "contrast"
+  },
+  "p.lightmiss": {
+    "type": "color",
+    "value": "#A23235",
+    "decision": "chronos"
+  },
+  "p.lightrelease": {
+    "type": "color",
+    "value": "#3F5B5F",
+    "decision": "chronos"
+  },
+  "p.lightdeadline": {
+    "type": "color",
+    "value": "#6D8184",
+    "decision": "chronos"
+  },
+  "p.lightblocked": {
+    "type": "color",
+    "value": "#9A542D",
+    "decision": "chronos"
+  },
+  "p.lightidle": {
+    "type": "color",
+    "value": "#E5EDEB",
+    "decision": "chronos"
+  },
+  "p.lightlane1": {
+    "type": "color",
+    "value": "#14766C",
+    "decision": "chronos"
+  },
+  "p.lightlane2": {
+    "type": "color",
+    "value": "#AA542C",
+    "decision": "chronos"
+  },
+  "p.lightlane3": {
+    "type": "color",
+    "value": "#7861A1",
+    "decision": "chronos"
+  },
+  "p.lightlane4": {
+    "type": "color",
+    "value": "#326F96",
+    "decision": "chronos"
+  },
+  "p.lightlane5": {
+    "type": "color",
+    "value": "#8E496E",
+    "decision": "chronos"
+  },
+  "p.lightlane6": {
+    "type": "color",
+    "value": "#687A39",
+    "decision": "chronos"
+  }
+}

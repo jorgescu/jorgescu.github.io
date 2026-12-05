@@ -1,0 +1,282 @@
+{
+  "accent.brand": {
+    "type": "color",
+    "value": "{p.raspberry}",
+    "decision": "obsidian"
+  },
+  "text.primary": {
+    "type": "color",
+    "value": "{p.warm}",
+    "decision": "obsidian"
+  },
+  "text.secondary": {
+    "type": "color",
+    "value": "{p.ash}",
+    "decision": "obsidian"
+  },
+  "surface.canvas": {
+    "type": "color",
+    "value": "{p.black}",
+    "decision": "linear.app"
+  },
+  "surface.panel": {
+    "type": "color",
+    "value": "{p.coal}",
+    "decision": "linear.app"
+  },
+  "surface.raised": {
+    "type": "color",
+    "value": "{p.graphite}",
+    "decision": "linear.app"
+  },
+  "surface.overlay": {
+    "type": "color",
+    "value": "{p.slate}",
+    "decision": "linear.app"
+  },
+  "border.subtle": {
+    "type": "color",
+    "value": "{p.lead}",
+    "decision": "github"
+  },
+  "border.default": {
+    "type": "color",
+    "value": "{p.pewter}",
+    "decision": "github"
+  },
+  "border.strong": {
+    "type": "color",
+    "value": "{p.ash}",
+    "decision": "github"
+  },
+  "border.width": {
+    "type": "length",
+    "value": "{p.rule}",
+    "decision": "github"
+  },
+  "text.muted": {
+    "type": "color",
+    "value": "{p.stone}",
+    "decision": "contrast"
+  },
+  "text.disabled": {
+    "type": "color",
+    "value": "{p.pewter}",
+    "decision": "contrast"
+  },
+  "text.heading": {
+    "type": "color",
+    "value": "{p.chalk}",
+    "decision": "contrast"
+  },
+  "accent.interactive": {
+    "type": "color",
+    "value": "{p.rose}",
+    "decision": "contrast"
+  },
+  "focus.ring": {
+    "type": "color",
+    "value": "{p.chalk}",
+    "decision": "contrast"
+  },
+  "focus.width": {
+    "type": "length",
+    "value": "{p.ring}",
+    "decision": "contrast"
+  },
+  "state.running": {
+    "type": "color",
+    "value": "{p.cyan}",
+    "decision": "contrast"
+  },
+  "state.ready": {
+    "type": "color",
+    "value": "{p.blue}",
+    "decision": "contrast"
+  },
+  "state.blocked": {
+    "type": "color",
+    "value": "{p.brass}",
+    "decision": "contrast"
+  },
+  "state.failed": {
+    "type": "color",
+    "value": "{p.coral}",
+    "decision": "contrast"
+  },
+  "state.completed": {
+    "type": "color",
+    "value": "{p.mint}",
+    "decision": "contrast"
+  },
+  "state.warning": {
+    "type": "color",
+    "value": "{p.peach}",
+    "decision": "contrast"
+  },
+  "state.unknown": {
+    "type": "color",
+    "value": "{p.ash}",
+    "decision": "contrast"
+  },
+  "signal.input": {
+    "type": "color",
+    "value": "{p.cyan}",
+    "decision": "contrast"
+  },
+  "signal.output": {
+    "type": "color",
+    "value": "{p.brass}",
+    "decision": "contrast"
+  },
+  "signal.reference": {
+    "type": "color",
+    "value": "{p.warm}",
+    "decision": "contrast"
+  },
+  "signal.error": {
+    "type": "color",
+    "value": "{p.coral}",
+    "decision": "contrast"
+  },
+  "disabled.opacity": {
+    "type": "opacity",
+    "value": "{p.dim}",
+    "decision": "contrast"
+  },
+  "font.interface": {
+    "type": "font",
+    "value": "{p.sans}",
+    "decision": "vercel"
+  },
+  "font.code": {
+    "type": "font",
+    "value": "{p.mono}",
+    "decision": "vercel"
+  },
+  "font.unit": {
+    "type": "font",
+    "value": "{p.mono}",
+    "decision": "vercel"
+  },
+  "font.math": {
+    "type": "font",
+    "value": "{p.math}",
+    "decision": "vercel"
+  },
+  "font.annotation": {
+    "type": "font",
+    "value": "{p.sans}",
+    "decision": "vercel"
+  },
+  "font.docs": {
+    "type": "font",
+    "value": "{p.sans}",
+    "decision": "vercel"
+  },
+  "size.body": {
+    "type": "length",
+    "value": "{p.regular}",
+    "decision": "vercel"
+  },
+  "size.label": {
+    "type": "length",
+    "value": "{p.caption}",
+    "decision": "vercel"
+  },
+  "font.number": {
+    "type": "font",
+    "value": "{p.mono}",
+    "decision": "palantir"
+  },
+  "font.essay": {
+    "type": "font",
+    "value": "{p.serif}",
+    "decision": "anthropic"
+  },
+  "radius.control": {
+    "type": "length",
+    "value": "{p.corner}",
+    "decision": "ibm"
+  },
+  "gap.tight": {
+    "type": "length",
+    "value": "{p.tight}",
+    "decision": "ibm"
+  },
+  "gap.small": {
+    "type": "length",
+    "value": "{p.small}",
+    "decision": "ibm"
+  },
+  "gap.group": {
+    "type": "length",
+    "value": "{p.medium}",
+    "decision": "ibm"
+  },
+  "gap.panel": {
+    "type": "length",
+    "value": "{p.regular}",
+    "decision": "ibm"
+  },
+  "gap.section": {
+    "type": "length",
+    "value": "{p.large}",
+    "decision": "ibm"
+  },
+  "motion.state": {
+    "type": "duration",
+    "value": "{p.fast}",
+    "decision": "timing"
+  },
+  "motion.event": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.execution": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.data": {
+    "type": "duration",
+    "value": "{p.fast}",
+    "decision": "timing"
+  },
+  "motion.seek": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.space": {
+    "type": "duration",
+    "value": "{p.travel}",
+    "decision": "timing"
+  },
+  "motion.expand": {
+    "type": "duration",
+    "value": "{p.travel}",
+    "decision": "timing"
+  },
+  "motion.focus": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.play": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.pause": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  },
+  "motion.rewind": {
+    "type": "duration",
+    "value": "{p.instant}",
+    "decision": "timing"
+  }
+}

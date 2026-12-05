@@ -1,0 +1,15 @@
+[
+  "index.html",
+  "core.js",
+  "lab/vision.js",
+  "components/viewer.js",
+  "lab/main.js",
+  "lab/mark.svg",
+  "lab/style.css",
+  "lab/release.js",
+  "lab/evidence/audits.js",
+  "lab/evidence/runs.js",
+  "generated/catalog.js",
+  "generated/viewer.css",
+  "generated/tokens.css"
+]

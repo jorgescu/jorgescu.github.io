@@ -1,0 +1,198 @@
+{
+  "url": "https://github.com/jorgescu/chronos-lab/blob/83b2ab212dea336dcb710fae16e069672994e7c1/docs/case-studies/chronos-evidence/chronos-traces.json",
+  "producer": "5b313d99abfd44ea814d183ce1022f9b2d7c54a3",
+  "fixture": "497bf96a7e298d83fc5598c24c013ed23d7f06a370728225330bbd8a3993d336",
+  "horizon": 35,
+  "RM": {
+    "segments": [
+      {
+        "start": 0,
+        "end": 2,
+        "id": "A",
+        "seq": 1
+      },
+      {
+        "start": 2,
+        "end": 5,
+        "id": "B",
+        "seq": 1
+      },
+      {
+        "start": 5,
+        "end": 7,
+        "id": "A",
+        "seq": 2
+      },
+      {
+        "start": 7,
+        "end": 8,
+        "id": "B",
+        "seq": 1
+      },
+      {
+        "start": 8,
+        "end": 10,
+        "id": "B",
+        "seq": 2
+      },
+      {
+        "start": 10,
+        "end": 12,
+        "id": "A",
+        "seq": 3
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "id": "B",
+        "seq": 2
+      },
+      {
+        "start": 14,
+        "end": 15,
+        "id": "B",
+        "seq": 3
+      },
+      {
+        "start": 15,
+        "end": 17,
+        "id": "A",
+        "seq": 4
+      },
+      {
+        "start": 17,
+        "end": 20,
+        "id": "B",
+        "seq": 3
+      },
+      {
+        "start": 20,
+        "end": 22,
+        "id": "A",
+        "seq": 5
+      },
+      {
+        "start": 22,
+        "end": 25,
+        "id": "B",
+        "seq": 4
+      },
+      {
+        "start": 25,
+        "end": 27,
+        "id": "A",
+        "seq": 6
+      },
+      {
+        "start": 27,
+        "end": 28,
+        "id": "B",
+        "seq": 4
+      },
+      {
+        "start": 28,
+        "end": 30,
+        "id": "B",
+        "seq": 5
+      },
+      {
+        "start": 30,
+        "end": 32,
+        "id": "A",
+        "seq": 7
+      },
+      {
+        "start": 32,
+        "end": 34,
+        "id": "B",
+        "seq": 5
+      }
+    ],
+    "misses": 1,
+    "busy": 34
+  },
+  "EDF": {
+    "segments": [
+      {
+        "start": 0,
+        "end": 2,
+        "id": "A",
+        "seq": 1
+      },
+      {
+        "start": 2,
+        "end": 6,
+        "id": "B",
+        "seq": 1
+      },
+      {
+        "start": 6,
+        "end": 8,
+        "id": "A",
+        "seq": 2
+      },
+      {
+        "start": 8,
+        "end": 12,
+        "id": "B",
+        "seq": 2
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "id": "A",
+        "seq": 3
+      },
+      {
+        "start": 14,
+        "end": 15,
+        "id": "B",
+        "seq": 3
+      },
+      {
+        "start": 15,
+        "end": 17,
+        "id": "A",
+        "seq": 4
+      },
+      {
+        "start": 17,
+        "end": 20,
+        "id": "B",
+        "seq": 3
+      },
+      {
+        "start": 20,
+        "end": 22,
+        "id": "A",
+        "seq": 5
+      },
+      {
+        "start": 22,
+        "end": 26,
+        "id": "B",
+        "seq": 4
+      },
+      {
+        "start": 26,
+        "end": 28,
+        "id": "A",
+        "seq": 6
+      },
+      {
+        "start": 28,
+        "end": 32,
+        "id": "B",
+        "seq": 5
+      },
+      {
+        "start": 32,
+        "end": 34,
+        "id": "A",
+        "seq": 7
+      }
+    ],
+    "misses": 0,
+    "busy": 34
+  }
+}
