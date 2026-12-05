@@ -749,13 +749,13 @@ const fmt = (x) =>
       : String(+Number(x).toFixed(4));
 const pretty = (x) => esc(x.replaceAll("_", " "));
 const pre = (x) =>
-  `<pre>${esc(typeof x === "string" ? x : JSON.stringify(x, null, 2))}</pre>`;
+  `<pre tabindex="0">${esc(typeof x === "string" ? x : JSON.stringify(x, null, 2))}</pre>`;
 const det = (title, body, open = false) =>
   `<details ${open ? "open" : ""}><summary>${title}</summary>${body}</details>`;
 const option = (v, title, chosen) =>
   `<option value="${esc(v)}" ${chosen ? "selected" : ""}>${esc(title)}</option>`;
 const table = (cols, rows, active = -1) =>
-  `<div class="scroller"><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === active ? "sel" : ""}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  `<div class="scroller" tabindex="0" role="region" aria-label="Scrollable data table"><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === active ? "sel" : ""}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 async function hash(bytes) {
   return Array.from(
@@ -1239,7 +1239,7 @@ function configure(p) {
       p.knob,
     )}
  ${token ? '<button class="primary" id="launch">Run on CPU</button><button hidden id="cancelJob">Cancel</button>' : ""}<span role="status" id="localStatus"></span></div>
- <p>Run these commands from the science folder. The ledger reuses identical jobs. Use a fresh ledger for a separate measurement.</p><pre id="cmd"></pre>`,
+ <p>Run these commands from the science folder. The ledger reuses identical jobs. Use a fresh ledger for a separate measurement.</p><pre id="cmd" tabindex="0"></pre>`,
     !!token,
   );
 }
