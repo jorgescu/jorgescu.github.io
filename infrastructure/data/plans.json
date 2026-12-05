@@ -145,7 +145,8 @@
     "freeTierType": "Renewable",
     "refs": [
       "https://developers.cloudflare.com/workers/platform/limits/",
-      "https://developers.cloudflare.com/pages/functions/pricing/"
+      "https://developers.cloudflare.com/pages/functions/pricing/",
+      "https://developers.cloudflare.com/workers/platform/pricing/"
     ],
     "description": "Shared Workers Free allowance including Pages Functions. 128 MB per isolate.",
     "decision": "Modeled API. No remote state required by these apps.",
@@ -159,7 +160,25 @@
     "protocols": "HTTPS",
     "lockIn": "Bindings require an adapter",
     "pricing": "Free envelope reviewed. Account plan unknown.",
-    "period": "Daily at 00:00 UTC for counts. Capacity does not reset."
+    "period": "Daily at 00:00 UTC for counts. Capacity does not reset.",
+    "paidUSD": {
+      "evidence": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "minimum": 5,
+      "Invocations": {
+        "period": "month",
+        "unit": "requests",
+        "included": 10000000,
+        "rate": 0.3,
+        "per": 1000000
+      },
+      "CPU": {
+        "period": "month",
+        "unit": "ms",
+        "included": 30000000,
+        "rate": 0.02,
+        "per": 1000000
+      }
+    }
   },
   {
     "id": "d1",
@@ -192,7 +211,31 @@
     ],
     "pricing": "Free envelope reviewed. Account plan unknown.",
     "period": "Daily at 00:00 UTC for counts. Capacity does not reset.",
-    "billingUnits": "Rows scanned / written and storage"
+    "billingUnits": "Rows scanned / written and storage",
+    "paidUSD": {
+      "evidence": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "Reads": {
+        "period": "month",
+        "unit": "rows",
+        "included": 25000000000,
+        "rate": 0.001,
+        "per": 1000000
+      },
+      "Writes": {
+        "period": "month",
+        "unit": "rows",
+        "included": 50000000,
+        "rate": 1,
+        "per": 1000000
+      },
+      "Storage": {
+        "period": "month",
+        "unit": "GB",
+        "included": 5,
+        "rate": 0.75,
+        "per": 1
+      }
+    }
   },
   {
     "id": "kv",
@@ -222,7 +265,31 @@
     ],
     "pricing": "Free envelope reviewed. Account plan unknown.",
     "period": "Daily at 00:00 UTC for counts. Capacity does not reset.",
-    "billingUnits": "Keys read / written and storage"
+    "billingUnits": "Keys read / written and storage",
+    "paidUSD": {
+      "evidence": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "Reads": {
+        "period": "month",
+        "unit": "keys",
+        "included": 10000000,
+        "rate": 0.5,
+        "per": 1000000
+      },
+      "Writes": {
+        "period": "month",
+        "unit": "keys",
+        "included": 1000000,
+        "rate": 5,
+        "per": 1000000
+      },
+      "Storage": {
+        "period": "month",
+        "unit": "GB",
+        "included": 1,
+        "rate": 0.5,
+        "per": 1
+      }
+    }
   },
   {
     "id": "ai",
@@ -243,7 +310,17 @@
     "overage": "Upgrade required for excess on Free",
     "billingUnits": "Neurons",
     "pricing": "Free envelope reviewed. Account plan unknown.",
-    "period": "Daily"
+    "period": "Daily",
+    "paidUSD": {
+      "evidence": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "Inference": {
+        "period": "day",
+        "unit": "neurons",
+        "included": 10000,
+        "rate": 0.011,
+        "per": 1000
+      }
+    }
   },
   {
     "id": "r2",

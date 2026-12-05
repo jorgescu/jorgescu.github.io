@@ -21,6 +21,7 @@ export const terms = [
   "protocols",
   "deployment",
   "pricing",
+  "paidUSD",
   "freeTierType",
   "quotas",
   "billingUnits",

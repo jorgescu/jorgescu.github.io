@@ -15,6 +15,10 @@ with sync_playwright() as pw:
     page.locator('a[href="/infrastructure/atlas/"]').click()
     page.locator("#scale").click()
     assert "Writes exceeded" in page.inner_text("#result")
+    page.locator("#paid summary").click()
+    assert "USD 5" in page.inner_text("#paid")
+    assert page.locator('#paid a[href*="workers/platform/pricing"]').count() >= 1
+    print("Denied USD breakdown and rate evidence rendered.")
     print("Atlas reached from Selected work. KV quota crossed.")
     page.locator("#catalog").click()
     page.locator("#load").click()

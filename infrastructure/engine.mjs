@@ -376,3 +376,65 @@ export function relations(s, plans) {
     ]);
   return r;
 }
+
+// Isolated counterfactual. Never an eligible service or an input to the frontier.
+export function paidExposure(result, plans, now) {
+  if (!result.ids.includes("worker")) return null;
+  const rows = [];
+  const inputs = {
+    Invocations: ["worker", result.daily * 30, "requests", "month"],
+  };
+  for (const l of result.limits) {
+    if (l.name === "CPU time")
+      inputs.CPU = ["worker", result.daily * 30 * l.n, "ms", "month"];
+    if (l.name === "Inference")
+      inputs.Inference = ["ai", l.n, l.unit, l.window];
+    if (l.name === "Writes" || l.name === "Reads")
+      inputs[l.name] = [l.id, 30 * l.n, l.unit, "month"];
+    if (l.name === "Retained data")
+      inputs.Storage = [l.id, l.n / 1000, "GB", "month"];
+  }
+  const count =
+    2 +
+    (result.ids.includes("ai") ? 1 : 0) +
+    (result.ids.some((x) => ["d1", "kv"].includes(x)) ? 3 : 0);
+  if (Object.keys(inputs).length !== count) return null;
+  const base = plans.worker?.paidUSD?.minimum;
+  if (!Number.isFinite(base) || base < 0) return null;
+  for (const [name, [id, demand, unit, period]] of Object.entries(inputs)) {
+    const plan = plans[id],
+      t = plan?.paidUSD?.[name];
+    if (
+      !fresh(plan?.verified, 30, now) ||
+      !plan?.refs?.includes(plan.paidUSD?.evidence) ||
+      !t ||
+      t.period !== period ||
+      t.unit !== unit ||
+      ![t.rate, t.included, t.per, demand].every(
+        (n) => Number.isFinite(n) && n >= 0,
+      ) ||
+      !t.per
+    )
+      return null;
+    const excess = Math.max(0, round(demand) - t.included);
+    const charge = round(
+      (excess / t.per) * t.rate * (t.period === "day" ? 30 : 1),
+    );
+    rows.push({
+      id,
+      name,
+      ...t,
+      demand,
+      excess,
+      charge,
+      source: plan.paidUSD.evidence,
+    });
+  }
+  return {
+    currency: "USD",
+    base,
+    rows,
+    subtotal: round(base + rows.reduce((s, r) => s + r.charge, 0)),
+    policy: "DENY",
+  };
+}

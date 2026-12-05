@@ -2,9 +2,9 @@
   {
     "name": "jorgescu.github.io",
     "key": "Portfolio",
-    "sha": "5d90e2af1fcb247d312558f2e5fee2e531f65ad5",
-    "date": "2026-12-05T07:58:53Z",
-    "observed": "2026-12-05T08:00:13.222Z",
+    "sha": "681c7621958e80fce0a2ddba60ee055aeb4976b4",
+    "date": "2026-12-05T08:04:10Z",
+    "observed": "2026-12-05T08:07:07.645Z",
     "status": "verified tree",
     "stack": "Static Astro distribution + Python transforms \u2192 GitHub Pages",
     "api": "HTML / JS / proof JSON",
@@ -34,7 +34,7 @@
       }
     ],
     "manifests": {
-      ".github/workflows/pages.yml": "1deaea2e73ccdeecb056869a7d71fc0791c82af5",
+      ".github/workflows/pages.yml": "cee3f692303e9ade27ae917dfcb649b7171c2bcb",
       "INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip": "bb13da602e73d096ce8699bd3d82f2245782157f",
       "README.md": "3469be802bb9f872a27db3d17dfa6fcae2f0050c",
       "brand/apply.py": "6e59632cd3fed32911c3f0b0121415be5c3e3c13",
@@ -43,6 +43,13 @@
     },
     "releases": [],
     "runs": [
+      {
+        "id": 47497202844,
+        "head_sha": "681c7621958e80fce0a2ddba60ee055aeb4976b4",
+        "path": ".github/workflows/pages.yml",
+        "conclusion": "success",
+        "updated_at": "2026-12-05T08:05:24Z"
+      },
       {
         "id": 47496732973,
         "head_sha": "5d90e2af1fcb247d312558f2e5fee2e531f65ad5",
@@ -145,7 +152,7 @@
     "jobs": [
       {
         "job": "deploy",
-        "id": 145601437929,
+        "id": 145602869600,
         "status": "success",
         "steps": [
           [
@@ -185,6 +192,10 @@
             "success"
           ],
           [
+            "Test and stage both infrastructure instruments",
+            "success"
+          ],
+          [
             "Configure Pages",
             "success"
           ],
@@ -199,31 +210,37 @@
           [
             "Deploy Pages",
             "success"
+          ],
+          [
+            "Compare public infrastructure routes and bytes anonymously",
+            "success"
+          ]
+        ]
+      },
+      {
+        "job": "infrastructure-inspection",
+        "id": 145602977378,
+        "status": "success",
+        "steps": [
+          [
+            "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "success"
+          ],
+          [
+            "Replay pinned source ingestion",
+            "success"
+          ],
+          [
+            "Check both instruments as an anonymous mobile visitor",
+            "success"
           ]
         ]
       },
       {
         "job": "spatial-inspection",
-        "id": 145601544129,
-        "status": "success",
-        "steps": [
-          [
-            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-            "success"
-          ],
-          [
-            "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-            "success"
-          ],
-          [
-            "Anonymous public route and browser checks",
-            "success"
-          ],
-          [
-            "Run actions/upload-artifact@v4",
-            "success"
-          ]
-        ]
+        "id": 145602979260,
+        "status": "skipped",
+        "steps": []
       }
     ]
   },

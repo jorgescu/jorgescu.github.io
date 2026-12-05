@@ -275,3 +275,20 @@ test("post-commit retry duplicates disappear with idempotency", () => {
   assert(simulate("timeout").duplicates > 0);
   assert.equal(simulate("timeout", { idempotent: true }).duplicates, 0);
 });
+
+test("denied paid scenario matches the published 15M Workers example", async () => {
+  const { paidExposure } = await import("../engine.mjs");
+  const r = find({ scenario: "api", users: 50000, cpu: 7 })[0],
+    b = paidExposure(r, p, now);
+  assert.equal(b.subtotal, 8);
+  assert.equal(b.policy, "DENY");
+  assert(!r.within);
+  assert.equal(paidExposure(r, p, now + 31 * 86400000), null);
+  assert.equal(paidExposure(r, { ...p, worker: {} }, now), null);
+});
+test("paid daily neuron excess and monthly KV / D1 pools stay separate", async () => {
+  const { paidExposure: price } = await import("../engine.mjs");
+  const z = find({ scenario: "agent", neurons: 2, writes: 10, storage: 2000 });
+  assert.equal(price(z[0], p, now).subtotal, 8.3);
+  assert.equal(price(z[1], p, now).subtotal, 18.8);
+});

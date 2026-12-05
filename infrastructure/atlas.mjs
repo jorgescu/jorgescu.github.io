@@ -27,6 +27,7 @@ import {
   closure,
   evaluate,
   capacity,
+  paidExposure,
   fresh,
   relations,
 } from "./engine.mjs";
@@ -70,7 +71,7 @@ function design() {
  <div class="bar pad">${select("strict", "Required property", [["none", "No extra requirement"], ["sql", "SQL"], ["commercial", "Commercial SaaS"], ...["EU-only residency", "Guaranteed 99.9% SLA", "SSO", "OSS-only stack"].map((k) => [k, k])], x.strict)}
  ${select("outage", "Unavailable component", [["none", "None"], ["Cloudflare", "All Cloudflare"], ["GitHub", "All GitHub"], ...["gh", "pages", "worker", "d1", "kv", "ai"].map((k) => [k, title(k)])], x.outage)}
  ${select("clock", "Evidence clock", [["edition", "Replay " + edition], ["now", "Today · expires after 30 days"], ...data.catalog.map((c) => [c.date, c.date.slice(0, 10) + " · catalog only"])], clock)}</div>
- <p class="note">Transfer prices are your own two-band stress test in EUR. Change both rates to model a flat surcharge. No paid upgrade is modeled. Peak guarantees and missing contractual evidence block a fit.</p>
+ <p class="note">Transfer prices are your own two-band stress test in EUR. Change both rates to model a flat surcharge. Paid tariffs appear separately in USD. No upgrade is authorized. Peak guarantees and missing contractual evidence block a fit.</p>
  </details></section><div id="result" class="stack"></div>`,
   );
   $("controls").oninput = (event) => {
@@ -94,6 +95,7 @@ function design() {
   renderDesign();
 }
 function renderDesign() {
+  const showPaid = $("paid")?.open;
   const now =
     clock === "now"
       ? Date.now()
@@ -188,6 +190,7 @@ function renderDesign() {
    ["Limiting ratio", limiting[0]?.name],
    ["Provider count", r.domains],
  ])}
+ ${priced(r, now)}
  <button id="export-path">Export scenario &amp; frontier</button>
  </section></div>
  <details open><summary>Scope, mitigation and confidence</summary><p class="note">A uniform 30-day window starts with unused quotas. Each request delivers static bytes and, where required, one Worker call. Site files are 100 equal assets, one build/day. Assume a 32 MB isolate and one empty account with a single store. Reads and writes are scanned or billed rows for D1 and separate keys for KV. Cache saves reads only. Rotate logs with one insert and one delete for D1 or key expiry for KV. Base storage is steady. Assume distributed keys, no extra index overhead and one model call per invocation when inference is selected. No conversion from tokens to neurons.</p>
@@ -218,6 +221,7 @@ function renderDesign() {
       node = a.ids.at(-1);
       renderDesign();
     };
+  if (showPaid && $("paid")) $("paid").open = true;
   $("export-path").onclick = () =>
     download(
       {
@@ -229,9 +233,24 @@ function renderDesign() {
         selected: r.ids,
         edges,
         candidates: all,
+        deniedPaidScenario: paidExposure(r, plans, now),
       },
       "scenario",
     );
+}
+function priced(r, now) {
+  if (!r.ids.includes("worker")) return "";
+  const p = paidExposure(r, plans, now);
+  if (!p) return h`<p>Paid tariff · UNKNOWN</p>`;
+  const next = paidExposure(
+    evaluate({ ...x, users: x.users + 1 }, r.ids, plans, now),
+    plans,
+    now,
+  );
+  return h`<details id="paid"><summary>Denied paid scenario · USD ${num(p.subtotal)} / 30 days</summary>
+ <p class="note">Counterfactual Workers Paid subtotal if all demand ran, even during outages. This does not check paid feasibility. It uses the published allowances regardless of the free-limit slider. Separate from the EUR stress test, with one empty account and no taxes, other products, extra operations or billing rounding.</p>
+ ${dl([["Minimum", link(plans.worker.paidUSD.evidence, "USD " + num(p.base))], ...p.rows.map((z) => [z.name, h`<span>USD ${num(z.charge)} · ${link(z.source, "tariff")}</span><div class="mono">${num(z.demand)} / ${num(z.included)} ${z.unit} per ${z.period}. $ ${num(z.rate)} per ${num(z.per)} above.${z.period === "day" ? " × 30 days" : ""}</div>`]), ["Extra user", next ? "USD " + num(next.subtotal - p.subtotal) : "UNKNOWN"]])}
+ <p class="note">No provider activation, billing permission or observed invoice.</p></details>`;
 }
 function plot(curve, key, label, cap) {
   const top = Math.max(key === "cost" ? 0 : 1, ...curve.map((z) => z[key]));
