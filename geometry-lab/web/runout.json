@@ -1,0 +1,51 @@
+{
+  "revision": "bc1fa5e0d919429add1164e8ed535d0f01096407",
+  "backend": "CPU",
+  "results": [
+    {
+      "w": 56,
+      "state": "7ec9140ef5a8a16ad192c086387f99cb94ebbb041f599509e78fec0cc9d7e798",
+      "expected_mm": 4.0,
+      "distance_mm": 4.0,
+      "penetrating": false,
+      "forma": "clearance(Carriage, Right): CLEAR min_dist=4.0000 closest_a=[24.000,-17.000,7.000] closest_b=[28.000,-17.000,7.000]",
+      "decision": "Valid"
+    },
+    {
+      "w": 51,
+      "state": "50352890a30d5e395b111f20c08eeacd030f8571c0401c7839b2ca205954a158",
+      "expected_mm": 1.5,
+      "distance_mm": 1.5,
+      "penetrating": false,
+      "forma": "clearance(Carriage, Right): CLEAR min_dist=1.5000 closest_a=[24.000,-17.000,7.000] closest_b=[25.500,-17.000,7.000]",
+      "decision": "Valid"
+    },
+    {
+      "w": 46,
+      "state": "34acd419192214a6d234bc7ffac9c4684877fe203645e23d6655c1c8e831806a",
+      "expected_mm": -1.0,
+      "distance_mm": 0.0,
+      "penetrating": true,
+      "forma": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[-1.000,-44.500,-17.500])",
+      "decision": "Invalid"
+    },
+    {
+      "w": 48,
+      "state": "84e1b100521e7813a7cf8f93f9604af7f8011cdaff89b88c2c0bbdff0308f4ed",
+      "expected_mm": 0.0,
+      "distance_mm": 0.0,
+      "penetrating": false,
+      "forma": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[0.000,-44.500,-17.500])",
+      "decision": "Inconclusive"
+    },
+    {
+      "w": 48.00002,
+      "state": "e4d06c9a4872dadf90462bb645277cba60f3bbc63928a42f02fa115ac3dec4de",
+      "expected_mm": 9.999999999621423e-06,
+      "distance_mm": 9.999999999621423e-06,
+      "penetrating": false,
+      "forma": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[0.000,-44.500,-17.500])",
+      "decision": "Inconclusive"
+    }
+  ]
+}

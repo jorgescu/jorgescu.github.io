@@ -1,0 +1,5 @@
+web/local/
+__pycache__/
+out/
+square.json
+coupled.json

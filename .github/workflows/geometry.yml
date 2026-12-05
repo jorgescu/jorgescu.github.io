@@ -1,0 +1,56 @@
+name: Geometry Lab
+on:
+  push:
+    paths: ['geometry-lab/**', '.github/workflows/geometry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: geometry-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Axial-Compute/runout
+          ref: bc1fa5e0d919429add1164e8ed535d0f01096407
+          path: runout
+          persist-credentials: false
+      - run: |
+          python scripts/prepare.py
+          node --test tests/core.mjs
+          node scripts/fixtures.mjs
+          node scripts/pairs.mjs > evidence/pairs.json
+          git diff --exit-code -- evidence/
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          PYTHONPATH=../runout/src python scripts/compare.py evidence/pairs.json > runout.json
+          diff -u web/runout.json runout.json
+  field:
+    runs-on: ubuntu-24.04
+    container: debian:bookworm-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: apt-get update -qq && apt-get install --no-install-recommends -y ca-certificates curl python3-scipy python3-meep python3-matplotlib
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/jorgescu/jorgescu.github.io/7a743ac08e346ecd154584c9426ae71fdc37305b/science/field-lab/meep_square.py -o square.py
+          /usr/bin/python3 geometry-lab/scripts/field.py geometry-lab/evidence/domain.json square.py
+          sha256sum coupled.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: normalized-cavity
+          path: coupled.json

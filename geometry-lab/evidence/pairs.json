@@ -1,0 +1,297 @@
+[
+  {
+    "w": 56,
+    "hash": "7ec9140ef5a8a16ad192c086387f99cb94ebbb041f599509e78fec0cc9d7e798",
+    "engine": {
+      "name": "Forma WASM",
+      "revision": "5cecae80d791c63d0e9524996b51a3183d6f472c",
+      "digest": "f95ace5dd0a468431485ab8a61cd46e5ac35e84cc1537cc8cae42f288921596d",
+      "model": "spatial/1",
+      "units": "mm",
+      "axes": "XYZ right-handed Z up"
+    },
+    "check": {
+      "side": "Right",
+      "subject": "Carriage",
+      "measured": 4,
+      "expected": 4,
+      "minimum": 0,
+      "eps": 0.0001,
+      "code": "clearance(Carriage,Right)",
+      "reply": "clearance(Carriage, Right): CLEAR min_dist=4.0000 closest_a=[24.000,-17.000,7.000] closest_b=[28.000,-17.000,7.000]",
+      "status": "Valid"
+    },
+    "parts": [
+      {
+        "name": "Carriage",
+        "obj": "# Exported by forma-core 0.4\nv -24.000000 -17.000000 -7.000000\nv 24.000000 -17.000000 -7.000000\nv 24.000000 17.000000 -7.000000\nv -24.000000 17.000000 -7.000000\nv -24.000000 -17.000000 7.000000\nv 24.000000 -17.000000 7.000000\nv 24.000000 17.000000 7.000000\nv -24.000000 17.000000 7.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "b8cdb34167d382b084995c8063b4590282262ef6c2635c8ece09224db9e5c9ad",
+        "bounds": [
+          [
+            -24,
+            -17,
+            -7
+          ],
+          [
+            24,
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "Right",
+        "obj": "# Exported by forma-core 0.4\nv 28.000000 -27.500000 -10.500000\nv 32.000000 -27.500000 -10.500000\nv 32.000000 27.500000 -10.500000\nv 28.000000 27.500000 -10.500000\nv 28.000000 -27.500000 10.500000\nv 32.000000 -27.500000 10.500000\nv 32.000000 27.500000 10.500000\nv 28.000000 27.500000 10.500000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "267e2e8aaa1920a81eea14fcba274a494b4d6c8e1f0d260cd70db7b89ce5218a",
+        "bounds": [
+          [
+            28,
+            -27.5,
+            -10.5
+          ],
+          [
+            32,
+            27.5,
+            10.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "w": 51,
+    "hash": "50352890a30d5e395b111f20c08eeacd030f8571c0401c7839b2ca205954a158",
+    "engine": {
+      "name": "Forma WASM",
+      "revision": "5cecae80d791c63d0e9524996b51a3183d6f472c",
+      "digest": "f95ace5dd0a468431485ab8a61cd46e5ac35e84cc1537cc8cae42f288921596d",
+      "model": "spatial/1",
+      "units": "mm",
+      "axes": "XYZ right-handed Z up"
+    },
+    "check": {
+      "side": "Right",
+      "subject": "Carriage",
+      "measured": 1.5,
+      "expected": 1.5,
+      "minimum": 0,
+      "eps": 0.0001,
+      "code": "clearance(Carriage,Right)",
+      "reply": "clearance(Carriage, Right): CLEAR min_dist=1.5000 closest_a=[24.000,-17.000,7.000] closest_b=[25.500,-17.000,7.000]",
+      "status": "Valid"
+    },
+    "parts": [
+      {
+        "name": "Carriage",
+        "obj": "# Exported by forma-core 0.4\nv -24.000000 -17.000000 -7.000000\nv 24.000000 -17.000000 -7.000000\nv 24.000000 17.000000 -7.000000\nv -24.000000 17.000000 -7.000000\nv -24.000000 -17.000000 7.000000\nv 24.000000 -17.000000 7.000000\nv 24.000000 17.000000 7.000000\nv -24.000000 17.000000 7.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "b8cdb34167d382b084995c8063b4590282262ef6c2635c8ece09224db9e5c9ad",
+        "bounds": [
+          [
+            -24,
+            -17,
+            -7
+          ],
+          [
+            24,
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "Right",
+        "obj": "# Exported by forma-core 0.4\nv 25.500000 -27.500000 -10.500000\nv 29.500000 -27.500000 -10.500000\nv 29.500000 27.500000 -10.500000\nv 25.500000 27.500000 -10.500000\nv 25.500000 -27.500000 10.500000\nv 29.500000 -27.500000 10.500000\nv 29.500000 27.500000 10.500000\nv 25.500000 27.500000 10.500000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "f05368c4510df372983e937cd52890d0b2d25b9ba6cd6a2a49090198b7315cf1",
+        "bounds": [
+          [
+            25.5,
+            -27.5,
+            -10.5
+          ],
+          [
+            29.5,
+            27.5,
+            10.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "w": 46,
+    "hash": "34acd419192214a6d234bc7ffac9c4684877fe203645e23d6655c1c8e831806a",
+    "engine": {
+      "name": "Forma WASM",
+      "revision": "5cecae80d791c63d0e9524996b51a3183d6f472c",
+      "digest": "f95ace5dd0a468431485ab8a61cd46e5ac35e84cc1537cc8cae42f288921596d",
+      "model": "spatial/1",
+      "units": "mm",
+      "axes": "XYZ right-handed Z up"
+    },
+    "check": {
+      "side": "Right",
+      "subject": "Carriage",
+      "measured": -1,
+      "expected": -1,
+      "minimum": 0,
+      "eps": 0.0001,
+      "code": "clearance(Carriage,Right)",
+      "reply": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[-1.000,-44.500,-17.500])",
+      "status": "Invalid"
+    },
+    "parts": [
+      {
+        "name": "Carriage",
+        "obj": "# Exported by forma-core 0.4\nv -24.000000 -17.000000 -7.000000\nv 24.000000 -17.000000 -7.000000\nv 24.000000 17.000000 -7.000000\nv -24.000000 17.000000 -7.000000\nv -24.000000 -17.000000 7.000000\nv 24.000000 -17.000000 7.000000\nv 24.000000 17.000000 7.000000\nv -24.000000 17.000000 7.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "b8cdb34167d382b084995c8063b4590282262ef6c2635c8ece09224db9e5c9ad",
+        "bounds": [
+          [
+            -24,
+            -17,
+            -7
+          ],
+          [
+            24,
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "Right",
+        "obj": "# Exported by forma-core 0.4\nv 23.000000 -27.500000 -10.500000\nv 27.000000 -27.500000 -10.500000\nv 27.000000 27.500000 -10.500000\nv 23.000000 27.500000 -10.500000\nv 23.000000 -27.500000 10.500000\nv 27.000000 -27.500000 10.500000\nv 27.000000 27.500000 10.500000\nv 23.000000 27.500000 10.500000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "16c7b811560cb26feb51991d10f89a5beff3dfc6696205b183970ea48de227ab",
+        "bounds": [
+          [
+            23,
+            -27.5,
+            -10.5
+          ],
+          [
+            27,
+            27.5,
+            10.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "w": 48,
+    "hash": "84e1b100521e7813a7cf8f93f9604af7f8011cdaff89b88c2c0bbdff0308f4ed",
+    "engine": {
+      "name": "Forma WASM",
+      "revision": "5cecae80d791c63d0e9524996b51a3183d6f472c",
+      "digest": "f95ace5dd0a468431485ab8a61cd46e5ac35e84cc1537cc8cae42f288921596d",
+      "model": "spatial/1",
+      "units": "mm",
+      "axes": "XYZ right-handed Z up"
+    },
+    "check": {
+      "side": "Right",
+      "subject": "Carriage",
+      "measured": 0,
+      "expected": 0,
+      "minimum": 0,
+      "eps": 0.0001,
+      "code": "clearance(Carriage,Right)",
+      "reply": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[0.000,-44.500,-17.500])",
+      "status": "Inconclusive"
+    },
+    "parts": [
+      {
+        "name": "Carriage",
+        "obj": "# Exported by forma-core 0.4\nv -24.000000 -17.000000 -7.000000\nv 24.000000 -17.000000 -7.000000\nv 24.000000 17.000000 -7.000000\nv -24.000000 17.000000 -7.000000\nv -24.000000 -17.000000 7.000000\nv 24.000000 -17.000000 7.000000\nv 24.000000 17.000000 7.000000\nv -24.000000 17.000000 7.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "b8cdb34167d382b084995c8063b4590282262ef6c2635c8ece09224db9e5c9ad",
+        "bounds": [
+          [
+            -24,
+            -17,
+            -7
+          ],
+          [
+            24,
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "Right",
+        "obj": "# Exported by forma-core 0.4\nv 24.000000 -27.500000 -10.500000\nv 28.000000 -27.500000 -10.500000\nv 28.000000 27.500000 -10.500000\nv 24.000000 27.500000 -10.500000\nv 24.000000 -27.500000 10.500000\nv 28.000000 -27.500000 10.500000\nv 28.000000 27.500000 10.500000\nv 24.000000 27.500000 10.500000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "fb8bddc80edf0c3025fb80279f83710b561e4d8f9f154d1bc0563aa4d28057f9",
+        "bounds": [
+          [
+            24,
+            -27.5,
+            -10.5
+          ],
+          [
+            28,
+            27.5,
+            10.5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "w": 48.00002,
+    "hash": "e4d06c9a4872dadf90462bb645277cba60f3bbc63928a42f02fa115ac3dec4de",
+    "engine": {
+      "name": "Forma WASM",
+      "revision": "5cecae80d791c63d0e9524996b51a3183d6f472c",
+      "digest": "f95ace5dd0a468431485ab8a61cd46e5ac35e84cc1537cc8cae42f288921596d",
+      "model": "spatial/1",
+      "units": "mm",
+      "axes": "XYZ right-handed Z up"
+    },
+    "check": {
+      "side": "Right",
+      "subject": "Carriage",
+      "measured": 0.000009999999999621423,
+      "expected": 0.000009999999999621423,
+      "minimum": 0,
+      "eps": 0.0001,
+      "code": "clearance(Carriage,Right)",
+      "reply": "clearance(Carriage, Right): INTERSECTING (min_dist=0.0000, aabb_gap=[0.000,-44.500,-17.500])",
+      "status": "Inconclusive"
+    },
+    "parts": [
+      {
+        "name": "Carriage",
+        "obj": "# Exported by forma-core 0.4\nv -24.000000 -17.000000 -7.000000\nv 24.000000 -17.000000 -7.000000\nv 24.000000 17.000000 -7.000000\nv -24.000000 17.000000 -7.000000\nv -24.000000 -17.000000 7.000000\nv 24.000000 -17.000000 7.000000\nv 24.000000 17.000000 7.000000\nv -24.000000 17.000000 7.000000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "b8cdb34167d382b084995c8063b4590282262ef6c2635c8ece09224db9e5c9ad",
+        "bounds": [
+          [
+            -24,
+            -17,
+            -7
+          ],
+          [
+            24,
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "name": "Right",
+        "obj": "# Exported by forma-core 0.4\nv 24.000010 -27.500000 -10.500000\nv 28.000010 -27.500000 -10.500000\nv 28.000010 27.500000 -10.500000\nv 24.000010 27.500000 -10.500000\nv 24.000010 -27.500000 10.500000\nv 28.000010 -27.500000 10.500000\nv 28.000010 27.500000 10.500000\nv 24.000010 27.500000 10.500000\nf 5 6 7 8\nf 1 4 3 2\nf 1 2 6 5\nf 3 4 8 7\nf 4 1 5 8\nf 2 3 7 6\n",
+        "hash": "86daa09ddb8806540fbc50f42724159e1bc68ad1186cfaf031689c09406539f0",
+        "bounds": [
+          [
+            24.00001,
+            -27.5,
+            -10.5
+          ],
+          [
+            28.00001,
+            27.5,
+            10.5
+          ]
+        ]
+      }
+    ]
+  }
+]
