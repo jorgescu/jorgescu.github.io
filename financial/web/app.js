@@ -9,12 +9,19 @@
   const titles = ["Quant Lab", "Risk Atlas", "Market Intelligence Lab"];
   const modes = ["Explore", "Inspect", "Mathematics", "Evidence", "Verify"];
   const views = [
-    ["Account replay", "Cost surface", "Bias lab", "Alpha Zoo", "Walk-forward"],
+    [
+      "Account replay",
+      "Cost surface",
+      "Bias lab",
+      "Alpha Zoo",
+      "Walk-forward",
+      "What if?",
+    ],
     ["Path field", "Dependence", "Geometry", "Tail risk", "Options"],
     ["Investigation", "Review branches", "Thread"],
   ];
   const studies = [
-    ["E10", "E03", "E02", "E09", "E07"],
+    ["E10", "E03", "E02", "E09", "E07", "E10"],
     ["E01", "E05", "E04", "E06", "E11"],
     ["E12", "E07", "E12"],
   ];
@@ -490,6 +497,25 @@
         ["Units · EUR", fixed(row.qty, 0)],
       );
       detail(right, "Account, order IDs & costs", row);
+      if (prev) {
+        const count = {
+          hold: 1,
+          sma: 16,
+          mom: a.window + 1,
+          revert: 8,
+          trend: 26,
+          rsi: 15,
+          bands: 16,
+        }[a.strategy];
+        const dates = Object.keys(d.observations)
+          .filter((q) => q <= row.source)
+          .slice(-count);
+        detail(
+          right,
+          "Indicator window · before execution",
+          dates.map((q) => d.observations[q]),
+        );
+      }
     }
     redraw = refresh;
     refresh();
@@ -564,7 +590,100 @@
     );
     detail(lower, "Synthetic rejection tests · separate account", d.rejections);
   }
+  let spec = { window: 8, fee: 2, slip: 3, vol: 0, index: 213 };
+  function whatIf() {
+    const [a, b] = pair();
+    top(a, "Change the momentum rule", "Browser · historical");
+    legend(a, "Local rule", "Hold · same costs");
+    const can = plot(a, "Account value in USD by observed Friday.");
+    const s = spec,
+      base = d.E10.mom.rows;
+    const mark = range(
+      a,
+      "Observation index",
+      0,
+      base.length - 1,
+      s.index,
+      1,
+      (j) => {
+        s.index = j;
+        draw();
+      },
+    );
+    const v = el("div", a, "stack");
+    el("h3", b, "", "Development period only");
+    range(b, "Momentum window", 1, 26, s.window, 1, (n) => {
+      s.window = n;
+      update();
+    });
+    range(b, "Fee · bp", 0, 20, s.fee, 1, (n) => {
+      s.fee = n;
+      update();
+    });
+    range(b, "Adverse slip · bp", 0, 20, s.slip, 1, (n) => {
+      s.slip = n;
+      update();
+    });
+    range(b, "Entry volatility target · % (0 = off)", 0, 20, s.vol, 1, (n) => {
+      s.vol = n;
+      update();
+    });
+    note(
+      b,
+      "Positive trailing price change triggers entry, otherwise exit. When enabled, size only at entry using 13 lagged returns. Hold uses an 80% entry without volatility scaling.",
+    );
+    note(
+      b,
+      "This independent JavaScript ledger runs on 2017–24 rates. At defaults it matches E10 momentum. Changing settings is exploratory. No Vibe engine runs in your browser.",
+    );
+    let run, ref;
+    function update() {
+      run = sensitivity(base, s.window, s.fee, s.slip, s.vol);
+      ref = sensitivity(base, 0, s.fee, s.slip);
+      draw();
+    }
+    function draw() {
+      const x = run.rows.map((j) => j.nav),
+        y = ref.rows.map((j) => j.nav),
+        i = s.index;
+      const g = axes(
+        can,
+        x.concat(y),
+        x.length,
+        (j) => fixed(j, 0),
+        (j) => base[j].date.slice(0, 7),
+      );
+      g.line(g.points(y), mint, 2, [4, 5]);
+      g.line(g.points(x), pink, 2);
+      g.dot(g.X(i), g.Y(x[i]), 6, pink);
+      can.onclick = (e) => {
+        mark.value = g.pick(e);
+        mark.oninput();
+      };
+      v.replaceChildren();
+      stats(
+        v,
+        [base[i].date, "$" + fixed(x[i])],
+        ["Full net", pct(run.metrics.net)],
+        ["Hold net", pct(ref.metrics.net)],
+        ["Fills", run.metrics.fills],
+      );
+      detail(v, "Inspect current step and assumptions", {
+        config: s,
+        signalInput: d.observations[base[i].source],
+        rule: run.rows[i],
+        hold: ref.rows[i],
+      });
+    }
+    redraw = draw;
+    update();
+  }
+
   function quant() {
+    if (tab === 5) {
+      whatIf();
+      return;
+    }
     if (!tab || tab === 4) {
       replay();
       return;
@@ -1381,6 +1500,7 @@
       "Oracle score = P[t+2]/P[t+1]−1. A causal prefix must be invariant to later mutations.",
       "IC = cross-sectional Pearson correlation. Rank IC uses ranks. IC/SD is unannualized.",
       "Select the larger validation net of the two best training nets. Break ties by the shorter window.",
+      "Enter if P/P[t−W] > 1. With volatility scaling use min(.80, target / annualized SD) at entry only. No leverage or same-direction resizing.",
     ],
     [
       Object.values(models).join(" "),
@@ -1430,6 +1550,17 @@
     top(p, modes[mode] + " / " + views[app][tab], id + " · " + r.dataset);
     if (mode === 1) {
       let data = d[id];
+      if (app === 0 && tab === 5)
+        data = {
+          spec,
+          current: sensitivity(
+            d.E10.mom.rows,
+            spec.window,
+            spec.fee,
+            spec.slip,
+            spec.vol,
+          ).rows[spec.index],
+        };
       if (app === 0 && (tab === 0 || tab === 4))
         data = activeRuns().map(
           (a) => a.rows[Math.min(index, a.rows.length - 1)],

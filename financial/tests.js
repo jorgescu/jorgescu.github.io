@@ -46,3 +46,14 @@ for (const rho of [-1, -0.2, 0, 0.6, 0.999, 1]) {
 console.log(
   "17 accounts, tamper control, 8 seeded models, 18 constrained frontiers checked.",
 );
+const { sensitivity } = require("./web/math.js");
+for (const [k, w] of [
+  ["mom", 8],
+  ["hold", 0],
+]) {
+  const ref = d.E10[k],
+    x = sensitivity(ref.rows, w, 2, 3);
+  x.rows.forEach((r, i) => assert.ok(Math.abs(r.nav - ref.rows[i].nav) < 1e-7));
+}
+for (const vol of [1, 8, 20]) sensitivity(d.E10.hold.rows, 4, 20, 20, vol);
+assert.throws(() => sensitivity(d.E07[4].selected.rows, 8, 2, 3));

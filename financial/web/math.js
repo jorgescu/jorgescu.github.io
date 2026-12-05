@@ -181,3 +181,83 @@ function reconcile(run) {
 }
 if (typeof module !== "undefined")
   module.exports = { simulate, models, geometry, reconcile };
+
+// Independent browser sensitivity calculation. The 2025 holdout is excluded.
+function sensitivity(history, lookback, fee, slip, targetVol = 0) {
+  if (
+    !Number.isInteger(lookback) ||
+    lookback < 0 ||
+    lookback > 26 ||
+    !(
+      fee >= 0 &&
+      fee <= 20 &&
+      slip >= 0 &&
+      slip <= 20 &&
+      targetVol >= 0 &&
+      targetVol <= 20
+    )
+  )
+    throw Error("Invalid sensitivity parameters");
+  if (
+    history.length > 407 ||
+    history.some(
+      (v) => v.date >= "2025" || !Number.isFinite(v.mid) || v.mid <= 0,
+    )
+  )
+    throw Error("Development rates only");
+  let cash = 10000,
+    units = 0;
+  const rows = history.map(({ date, mid, source }, i) => {
+    const signal =
+      i > lookback
+        ? lookback
+          ? history[i - 1].mid / history[i - 1 - lookback].mid - 1
+          : 1
+        : 0;
+    let weight = signal > 0 ? 0.8 : 0;
+    if (targetVol && weight) {
+      if (i < 14) weight = 0;
+      else {
+        const sample = history.slice(i - 14, i).map((a) => a.mid);
+        const sigma =
+          sd(sample.slice(1).map((v, j) => v / sample[j] - 1)) * Math.sqrt(52);
+        weight =
+          sigma > 1e-10 ? Math.min(weight, (targetVol * 0.01) / sigma) : 0;
+      }
+    }
+    const fills = [];
+    function execute(q) {
+      const price = mid * (1 + (Math.sign(q) * slip) / 1e4);
+      const cost = (Math.abs(q) * price * fee) / 1e4;
+      cash -= q * price + cost;
+      units += q;
+      fills.push({
+        id: "preview-" + i + "-" + fills.length,
+        qty: q,
+        requested: q,
+        price,
+        fee: cost,
+        slippage: q * (price - mid),
+      });
+    }
+    if (weight && !units)
+      execute(Math.floor((cash * weight) / (mid * (1 + slip / 1e4))));
+    else if (!weight && units) execute(-units);
+    if (i === history.length - 1 && units) execute(-units);
+    return {
+      date,
+      source,
+      mid,
+      score: signal,
+      target: weight,
+      fills,
+      qty: units,
+      cash,
+      nav: cash + units * mid,
+    };
+  });
+  const run = { rows, metrics: { net: cash / 10000 - 1 }, fee, slip };
+  run.metrics.fills = reconcile(run);
+  return run;
+}
+if (typeof module !== "undefined") module.exports.sensitivity = sensitivity;

@@ -14,7 +14,7 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-public = sys.argv[1] == "public"
+public = sys.argv[1] == "--public"
 if public:
     base = "https://jorgescu.github.io/financial/"
 else:
