@@ -1,6 +1,7 @@
 """Project the locked reference into three static routes. Standard library only."""
 
 from artifacts import ROOT, dumps
+from interop import export
 from verify import unpack
 from pathlib import Path
 import json
@@ -30,6 +31,7 @@ STATIC = ("ids.css", "style.css", "mark.svg", "app.js", "math.js", "IDS-LICENSE.
 
 def build(out):
     d, m = unpack(out)
+    export(out, d)
     raw = [json.loads(s) for s in (out / "thread.jsonl").read_text().splitlines()]
     payload = dumps(dict(data=d, manifest=m, thread=raw)).replace("<", "\\u003c")
     src = ROOT / "web"

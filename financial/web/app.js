@@ -1603,6 +1603,9 @@
         "protocol.json",
         "vendor.json",
         "event.schema.json",
+        "chronos-events.json",
+        "paper-claim.md",
+        "exchange.json",
       ])
         link(links, s, "../" + s);
       const show = (i) => {

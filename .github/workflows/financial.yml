@@ -52,6 +52,7 @@ jobs:
           cat proof.txt
           ! grep -Ei 'sorryAx|warning:|error:' proof.txt
   provenance:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
@@ -60,3 +61,11 @@ jobs:
           persist-credentials: false
       - name: Independent online H.10 acquisition
         run: python3 financial/acquire.py
+  advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 financial/check_advisories.py
