@@ -298,6 +298,23 @@ jobs:
         run: bash infrastructure/tools/check.sh
       - name: Stage read-only financial labs and verify release artifacts
         run: python3 financial/install.py
+      - name: Require independent financial CI for updates to the financial distribution
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$GITHUB_SHA" --jq '.files[].filename')
+          if ! grep -Eq '^financial/|^\.github/workflows/financial\.yml$' <<<"$changed"; then exit 0; fi
+          for i in $(seq 1 50); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/financial.yml/runs?head_sha=$GITHUB_SHA&event=push" --jq '.workflow_runs[0].conclusion // "pending"')
+            case "$result" in
+              success) exit 0 ;;
+              pending) sleep 8 ;;
+              *) echo "Financial verification: $result"; exit 1 ;;
+            esac
+          done
+          echo "Financial verification did not finish in time"; exit 1
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload site artifact
