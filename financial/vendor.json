@@ -1,0 +1,215 @@
+{
+  "commit": "218ed435cdb89316a3432f08c9dd124809e7f5df",
+  "files": {
+    "LICENSE": {
+      "git_blob": "08701c0ee954c73edbc0d64178641cadd7faf58a",
+      "sha256": "b155549b8bc4e43a9b96b2288dbf4eb1bc0c697f14b3f5ec6b36bf64d5a18679",
+      "ranges": null,
+      "append": ""
+    },
+    "NOTICE": {
+      "git_blob": "1ea0b48d98f13048556e9e0ca53a6f3e9b9ab179",
+      "sha256": "a898503c041b27d1046748144666a1309b6b25fa4d75a1b0a06ce2f8acd3b07c",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/factors/zoo/alpha101/LICENSE.md": {
+      "git_blob": "2c9a0e5fa8839db8f558d5a98034b22807c0cc2b",
+      "sha256": "55956e63ebb5f0aef6aaf6bfb0f16c915a3507789453a46dca641d708b479215",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/engines/base.py": {
+      "git_blob": "97f7194a20f1c4d4f2229224cfbffb68527fe618",
+      "sha256": "1d7b1d49513851e9139e3be65a4cf5ba9594b644bb56f9acfa6b669f7d456418",
+      "ranges": [
+        [
+          1,
+          10
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          51,
+          100
+        ],
+        [
+          545,
+          986
+        ],
+        [
+          1349,
+          2446
+        ],
+        [
+          2568,
+          2601
+        ]
+      ],
+      "append": ""
+    },
+    "agent/backtest/engines/_market_hooks.py": {
+      "git_blob": "997b6b3ea75c2beed72649aab392acd88ff4568b",
+      "sha256": "9c45df2f0ab289546d913b8026f6366185d79798417410842606383af0ba0d0a",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/engines/forex.py": {
+      "git_blob": "ddfecf44cf9644d8356781aa88d39176fde50b5c",
+      "sha256": "bdf9c8e070507c54b402126a1ceb1b2281daebdf0173df1022d3f6817a8b1cf5",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/models.py": {
+      "git_blob": "48b0c477c206b30656a54377956f54f94d69c53a",
+      "sha256": "d2876c47d7e490b8dff1a599c833b6304919a3c75f4713821c6b7886faac3b80",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/metrics.py": {
+      "git_blob": "475e505b4369c7b02a7645dcc6cb9071800f0e23",
+      "sha256": "4fa2a88a65ad14980e28872ceab7e57afef7eeb3cbbc756ca7af5a14a07bc2b1",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/rebalance_mask.py": {
+      "git_blob": "634fe524454e5d88b9111ee20a728987346b1009",
+      "sha256": "04070575a3cb1c5b08623d342c5d20a944f0e350b201f0ba3d523b6e91017d86",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/rebalance_notes.py": {
+      "git_blob": "cc994b2a74a309c2025e9c2734bdb291522a49f1",
+      "sha256": "42b302ec8e24213c33a326e23221c0200e9e2043fb1895572c5d102e319a32d7",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/risk_xray.py": {
+      "git_blob": "0a367d3066ba474627606417432399dfdd399f25",
+      "sha256": "75c25716fbc96ddeb392ba4ac62057cf4495a4cd2d1e59b402876a8e360d6d00",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/risk_xray_drawdowns.py": {
+      "git_blob": "9d935f5d2ed8bdf6aefd6dd2a7715c0332b820cd",
+      "sha256": "9457c02df68a269a42636195b7885e643c33883c3bad4cc86e2586153afee075",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/backtest/regime.py": {
+      "git_blob": "de2a76d34af1484be49cb971206624df50d1d4a7",
+      "sha256": "fb3a5490bb5ec83773015dd6d567699d594f6c502c89f31eaf028ce08065683b",
+      "ranges": [
+        [
+          1,
+          17
+        ],
+        [
+          20,
+          105
+        ]
+      ],
+      "append": ""
+    },
+    "agent/backtest/validation.py": {
+      "git_blob": "c7f6ec581b3ba68f1771dfdf4a29af3c221e1675",
+      "sha256": "e959e46518e3e3021ebf78abe1de46d55b035b4c7331f6e028b2cfdeb99f801a",
+      "ranges": [
+        [
+          16,
+          28
+        ],
+        [
+          529,
+          542
+        ]
+      ],
+      "append": ""
+    },
+    "agent/src/quantlib/options.py": {
+      "git_blob": "917f4a15de860c1657721e6a1541c11fbc02cb26",
+      "sha256": "c0fc82576c580b150aa0c5cbb27fd06453d4b2309bc99cac21d9a6cae5a8b69f",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/quantlib/risk.py": {
+      "git_blob": "3015e2dda125955bda898bc3d023a2f6381e01ce",
+      "sha256": "8191ced861312c0ab4bbc75550eb7e7058d172c6c6107fac78cb74b779f259e8",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/quantlib/portfolio.py": {
+      "git_blob": "e346f02a009344c39bd6c311b9f959bdd27dd010",
+      "sha256": "e777bc7ed5df5d2a9709b0524cf72dd21b8e00b5ce35e6350342c822e36c2d8b",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/factors/base.py": {
+      "git_blob": "b96882c787baa732517546566241791d12db9448",
+      "sha256": "fdf6b8861cdfa4e08d19e43ff36ae82f5cd319fda4965230d3bc941f12614e28",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/factors/_backend.py": {
+      "git_blob": "201af8e723e022fa4854a06e1e98352c02c2567d",
+      "sha256": "f30907361e1e037c9c2328862efb036727ec28433e9943242aebe618d8c481d3",
+      "ranges": [
+        [
+          23,
+          23
+        ]
+      ],
+      "append": "HAS_BOTTLENECK = False\nbn = None\n"
+    },
+    "agent/src/factors/zoo/alpha101/alpha_009.py": {
+      "git_blob": "8161de6ca2bf9f38a29427ad048baef381e5ef74",
+      "sha256": "249d926a482bb6fc13ce64cc4ab9b120f803598c0b883bbc56b9b97fc4d1ea14",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/factors/zoo/alpha101/alpha_010.py": {
+      "git_blob": "036d8c5a2b9faf17b48ff9b0f293eeea3bdb6719",
+      "sha256": "5e10cbf07a07a19f947737cb07109b1515032153f5b89d9967e83e3bc0b73369",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/kernel/contracts.py": {
+      "git_blob": "f46fc555a7704f0f48c0727dbf85dfe244091baa",
+      "sha256": "d6eca7c274f500e7c1d9fcbf3024def5b9cbd26e8e60cd7b3c8ea73fc541488a",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/kernel/loop.py": {
+      "git_blob": "07c7a909ffd1bc7c2794a5835dc5bb29b413f0d0",
+      "sha256": "1d892b6c31d7555d75c4c15cd41648695bbc949edb29dd4509d1905485866e04",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/kernel/events.py": {
+      "git_blob": "9c489870dcd25e966db40e1e33140889179ae285",
+      "sha256": "1474dcee8e08952e52ee1077f80779dbb106932d338f8e322300e326351856ea",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/session/thread.py": {
+      "git_blob": "481c6b4c3fdd5d34cab457ac16bfc5ae6a123eae",
+      "sha256": "7ceda2b4a0ab806e8f384611eabc0324dc7e2cc7ffa9dd57cf5ddb91a94fffd7",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/session/thread_schema.py": {
+      "git_blob": "69b34a23dda98cde9d3d1c2bef19307fd7b4877d",
+      "sha256": "4563a0fec73c3a73f9e7d6a410bda5ac51793c04429f9bc361f1218012354050",
+      "ranges": null,
+      "append": ""
+    },
+    "agent/src/tools/redaction.py": {
+      "git_blob": "c7a72cbc0ca8578d75f21d74b192304a67933425",
+      "sha256": "e8176a3d99c5d77ad4b04e8652fa7f9e89864a122f940e5602e826cc53f4f2e2",
+      "ranges": null,
+      "append": ""
+    }
+  }
+}
