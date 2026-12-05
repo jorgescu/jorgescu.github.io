@@ -66,3 +66,7 @@ for route in ('index.html','work/index.html','labs/index.html','releases/index.h
         text=text.replace('</main>','<section><h2>Scientific instruments</h2>'+markup+'</section></main>',1)
     if text.count('<div class="scientific-pair">')!=1:raise ValueError(route)
     page.write_text(text)
+
+# One independent, digest-checked CPU research explorer.
+from machine_learning import install as install_ml
+install_ml(root, sources / "inspectable-science")
