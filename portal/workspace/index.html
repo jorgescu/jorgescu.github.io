@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Control Plane · Inspectable Systems</title>
+<meta name="description" content="Replay a multi-agent workspace, inspect write conflicts, and compare coordination strategies offline.">
+<style>:root {
+  color-scheme: light;
+  --paper: #f7f5eb;
+  --ink: #252d27;
+  --muted: #545e53;
+  --line: #c3c6b6;
+  --rust: #a6472c;
+  --forest: #26352c;
+  --lime: #dbe699;
+  --panel: #eeeee3;
+  --signal: #35634e;
+  --hot: #924126;
+  --band: #e8c7ae;
+  --on: #fffdf1;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+}
+html[data-theme="obsidian"] {
+  color-scheme: dark;
+  --paper: #000;
+  --ink: #d2cfcc;
+  --muted: #b9b6b2;
+  --line: #525252;
+  --rust: #c8115c;
+  --forest: #d2cfcc;
+  --on: #000;
+  --lime: #353035;
+  --panel: #0d0d0d;
+  --signal: #b9b6b2;
+  --hot: #ffc19d;
+  --band: #65483c;
+}
+html[data-theme="obsidian"] h1 em {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+html[data-theme="obsidian"] :focus-visible {
+  outline-color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.48 var(--sans);
+}
+main,
+.mast {
+  max-width: 1300px;
+  margin: auto;
+  padding-inline: clamp(16px, 5vw, 68px);
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.mast,
+nav,
+.bench-head,
+.ledger-head,
+.transport,
+.pages,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mast {
+  min-height: 68px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand i {
+  width: 17px;
+  height: 17px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: inset 4px 0 var(--rust);
+}
+nav {
+  gap: 4px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+}
+button,
+select,
+input[type="number"] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 8px 11px;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button:hover:not(:disabled),
+button[aria-pressed="true"] {
+  background: var(--lime);
+}
+nav button {
+  font-size: 0.84rem;
+  border-color: transparent;
+}
+.primary,
+#play {
+  background: var(--forest);
+  color: var(--on);
+  border-color: var(--forest);
+}
+.primary:hover:not(:disabled),
+#play:hover {
+  background: var(--signal);
+  color: var(--on);
+}
+:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -1000px;
+}
+.skip:focus {
+  left: 10px;
+  background: var(--paper);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 44px;
+  align-items: center;
+  padding: clamp(32px, 5vw, 66px) 0 32px;
+}
+.eyebrow,
+.label,
+label,
+.pages,
+.note,
+footer,
+#position,
+.tag {
+  font: 600 0.75rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.eyebrow,
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.eyebrow {
+  margin: 0 0 8px;
+}
+.hero .eyebrow:before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  display: inline-block;
+  background: var(--rust);
+  margin: 0 9px 3px 0;
+}
+h1,
+h2,
+h3 {
+  font: 400 2.4rem/1.03 var(--serif);
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(44px, 6.6vw, 92px);
+}
+h1 em {
+  color: var(--rust);
+}
+h3 {
+  font-size: 1.55rem;
+}
+.intro {
+  max-width: 62ch;
+  color: var(--muted);
+  margin: 15px 0 0;
+}
+.readout {
+  border-left: 2px solid var(--rust);
+  padding: 4px 18px;
+}
+.readout .label {
+  margin: 0;
+}
+.readout strong {
+  font: 400 clamp(24px, 3vw, 42px)/1.2 var(--serif);
+  display: block;
+}
+.readout span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.config {
+  border-block: 1px solid var(--line);
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  padding: 16px 0;
+  flex-wrap: wrap;
+}
+.config[hidden] {
+  display: none;
+}
+label {
+  display: grid;
+  gap: 4px;
+}
+select,
+input[type="number"] {
+  width: 100%;
+  font: 500 0.9rem var(--sans);
+  min-height: 38px;
+}
+#seed {
+  max-width: 100px;
+}
+.config .primary {
+  margin-left: auto;
+}
+.bench,
+.ledger {
+  margin-top: 30px;
+}
+.bench-head,
+.ledger-head {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.bench-head label {
+  min-width: 190px;
+}
+#panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: clamp(14px, 2.4vw, 28px);
+  min-height: 200px;
+}
+#panel p:first-child {
+  margin-top: 0;
+}
+.caption {
+  font-size: 0.91rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.lanes {
+  display: grid;
+  gap: 8px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: minmax(60px, 16%) 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 600 0.8rem var(--mono);
+}
+.lane span,
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track {
+  height: 34px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(25% - 1px),
+    var(--line) calc(25% - 1px) 25%
+  );
+  position: relative;
+  border-block: 1px solid var(--line);
+}
+.bar {
+  position: absolute;
+  top: 3px;
+  height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--signal);
+  color: var(--paper);
+  font: 600 0.73rem var(--mono);
+  border: 0;
+  padding: 0 4px;
+}
+.bar.hot {
+  background: var(--hot);
+}
+.bar:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0 12px calc(16% + 10px);
+  font: 0.72rem var(--mono);
+  color: var(--muted);
+}
+.summaryline {
+  margin: 15px 0 0;
+  font: 500 0.8rem var(--mono);
+}
+.transport {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.scrub {
+  flex: 1;
+  min-width: 110px;
+}
+.scrub input {
+  width: 100%;
+  accent-color: var(--rust);
+}
+.ledger {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.ledger-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+.rows {
+  border-top: 1px solid var(--line);
+}
+.event {
+  display: grid;
+  grid-template-columns: 5em 1fr 1fr;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font: 500 0.8rem var(--mono);
+  gap: 8px;
+}
+.event[aria-current="true"] {
+  background: var(--lime);
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  min-width: 0;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.8rem/1.55 var(--mono);
+}
+.pages {
+  margin-top: 9px;
+}
+.pages button,
+.linkbtn {
+  font: 600 0.77rem var(--mono);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 12px 0;
+}
+.fact {
+  min-width: 115px;
+  flex: 1;
+  border-top: 2px solid var(--line);
+  padding: 9px 0;
+}
+.fact strong {
+  display: block;
+  font: 400 1.8rem var(--serif);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.83rem var(--mono);
+  text-align: left;
+}
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 5px;
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+}
+.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+.inline {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.chart {
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  display: block;
+  margin: 10px 0;
+}
+.linkbtn {
+  padding: 4px 6px;
+}
+.data-list {
+  padding-left: 18px;
+}
+.data-list li {
+  margin: 7px 0;
+}
+.diagram {
+  display: grid;
+  gap: 6px;
+  max-width: 740px;
+}
+.edge {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.edge span {
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font: 0.8rem var(--mono);
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding: 15px 0;
+}
+.note {
+  font-weight: 450;
+}
+.swatches {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0;
+}
+.swatches span {
+  width: 36px;
+  height: 25px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .mast {
+    padding-block: 10px;
+    gap: 6px;
+  }
+  nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  nav button {
+    padding: 5px 7px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .readout {
+    padding-left: 12px;
+  }
+  .config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .config .primary {
+    margin: 0;
+    grid-column: span 2;
+  }
+  .bench-head,
+  .ledger-head {
+    align-items: flex-start;
+  }
+  .ledger-grid {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  #position {
+    width: 100%;
+  }
+  .bench-head label {
+    min-width: 0;
+  }
+  .event {
+    grid-template-columns: 3.9em 1.15fr 0.85fr;
+    font-size: 0.73rem;
+  }
+  .lane {
+    grid-template-columns: 62px 1fr;
+  }
+  .axis {
+    margin-left: 72px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  .edge {
+    gap: 5px;
+  }
+  h2 {
+    font-size: 1.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+</style></head>
+<body><a class="skip" href="#workbench">Skip to instrument</a>
+<header><div class="mast"><div class="brand"><i aria-hidden="true"></i> Inspectable Systems</div>
+<nav aria-label="Workspace products"><button data-product="agent" aria-pressed="true">Control Plane</button><button data-product="os">Inspectable OS</button><button data-product="engine">Telemetry Engine</button></nav></div></header>
+<main><div class="hero"><div><p class="eyebrow" id="deck">Workspace infrastructure</p><h1 id="productTitle">Agent Control <em>Plane.</em></h1>
+<p class="intro" id="intro">Follow a file through two agents’ edits. Compare parallel writes with file leases and inspect the events behind each result.</p></div>
+<div class="readout"><p class="label" id="mode">Synthetic session</p><strong id="headline">—</strong><span id="headlineDesc"></span></div></div>
+<section class="config" aria-label="Experiment parameters" id="config">
+<label>Scenario<select id="incident"><option value="contention">Shared file</option><option value="independent">Independent files</option><option value="merge">Incompatible branch edits</option><option value="retry">Retry burst</option><option value="stall">Unclosed write</option><option value="permission">Permission denial</option></select></label>
+<label>Coordination<select id="strategy"><option value="parallel">Parallel writes</option><option value="lease">File leases</option></select></label>
+<label>Agents<select id="agents"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Seed<input id="seed" type="number" value="37" min="0" max="999999"></label><button class="primary" id="compare">Compare strategies</button></section>
+<p id="connection" role="status" hidden></p>
+<section class="bench" id="workbench" aria-label="Workspace instrument"><div class="bench-head"><div><p class="eyebrow" id="family">Agent Control Plane</p><h2 id="heading">Agent Timeline</h2></div>
+<label>Instrument<select id="instrument"></select></label></div>
+<div id="panel"></div>
+<div class="transport"><button id="play">Replay</button><button id="back" aria-label="Previous event">−1</button><button id="next" aria-label="Next event">+1</button>
+<label class="scrub">Replay cursor<input type="range" id="cursor" min="0" max="1" value="1"></label><output id="position"></output></div></section>
+<section class="ledger"><div class="ledger-head"><h2>Event ledger</h2><label>Filter by kind<select id="filter"><option value="">All events</option></select></label></div>
+<div class="ledger-grid"><div><div id="rows" class="rows" aria-label="Normalized events"></div><div class="pages"><button id="older">Earlier</button><output id="pageNo"></output><button id="newer">Later</button></div></div>
+<aside><p class="eyebrow">Selected event</p><pre id="detail" tabindex="-1">Select an event</pre></aside></div></section>
+<footer>Inspectable Systems <span>Workspace Telemetry Engine · schema v1</span></footer>
+</main><script>/* Shared deterministic reducer used by the static instrument and local stream. */
+"use strict";
+const WorkspaceModel = (() => {
+  function simulate({
+    seed = 37,
+    agents = 3,
+    strategy = "parallel",
+    incident = "contention",
+  } = {}) {
+    let r = seed >>> 0;
+    const random = () =>
+      (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
+    const out = [];
+    const emit = (t, kind, fields = {}) =>
+      out.push({
+        v: 1,
+        t,
+        kind,
+        source: "scenario",
+        provenance: "synthetic",
+        repo: "workbench",
+        ...fields,
+      });
+    const free = new Map(),
+      ends = [];
+    for (let i = 0; i < agents; i++) {
+      const actor = ["Cline", "Qwen", "Codex", "Claude", "Atlas", "Delta"][i],
+        task = "T" + (i + 1);
+      const asset =
+        i < 2 && incident !== "independent"
+          ? "src/queue.ts"
+          : [
+              "src/io.ts",
+              "src/ui.ts",
+              "tests/replay.ts",
+              "src/trace.ts",
+              "src/log.ts",
+              "src/clock.ts",
+            ][i];
+      const ready = 1000 + i * 700,
+        duration = 4400 + Math.floor(random() * 1700),
+        input = 300 + Math.floor(random() * 510);
+      const start =
+        strategy === "lease" ? Math.max(free.get(asset) || 0, ready) : ready;
+      const end = start + duration,
+        op = "edit-" + i;
+      free.set(asset, end);
+      emit(ready - 650, "task.start", { actor, task });
+      emit(ready - 450, "permission", { actor, task, denied: 0 });
+      if (start > ready)
+        emit(ready, "task.wait", { actor, task, depends: "T" + i });
+      emit(start, "write.start", { actor, task, asset, op });
+      const stuck = incident === "stall" && i === 1;
+      if (!stuck) emit(end, "write.end", { actor, task, asset, op });
+      if (incident === "retry" && i === 1) {
+        for (let j = 1; j <= 3; j++) {
+          emit(end + j * 300, "op.fail", { actor, task, op: "build" });
+          emit(end + j * 300 + 100, "op.retry", { actor, task, op: "build" });
+        }
+      }
+      emit(end + 1100, "usage", {
+        actor,
+        task,
+        input,
+        output: Math.round(input * 0.41),
+      });
+      if (!stuck) emit(end + 1400, "task.end", { actor, task });
+      ends.push(end + 1400);
+    }
+    const finish = Math.max(...ends) + 1500;
+    emit(500, "task.wait", { actor: "Review", task: "verify", depends: "T1" });
+    emit(510, "task.wait", { actor: "Review", task: "verify", depends: "T2" });
+    if (incident !== "stall") {
+      emit(finish, "task.start", { actor: "Review", task: "verify" });
+      emit(finish + 800, "task.end", { actor: "Review", task: "verify" });
+    }
+    if (incident === "permission")
+      emit(finish, "permission", {
+        actor: "Review",
+        task: "verify",
+        denied: 1,
+      });
+    emit(finish + 900, "git.snapshot", {
+      source: "git",
+      asset: "feature/queue",
+      staged: 2,
+      unmerged: 0,
+    });
+    emit(finish + 1100, "git.compare", {
+      source: "git",
+      asset: "main",
+      peer: "feature/queue",
+      ahead: 1,
+      behind: 2,
+      mergeConflict: Number(incident === "merge"),
+    });
+    const horizon = finish + (incident === "stall" ? 24000 : 1500);
+    for (let t = 0; t < horizon; t += 2000)
+      emit(t, "system", {
+        source: "os",
+        cpu: Math.round(22 + random() * 54),
+        ram: Math.round(38 + random() * 10),
+        processes: 42 + agents,
+      });
+    emit(horizon, "system", { source: "os", cpu: 21, ram: 39, processes: 42 });
+    emit(10, "workspace", {
+      source: "os",
+      repo: "desk-1",
+      windows: agents + 1,
+    });
+    emit(200, "process", {
+      source: "os",
+      actor: "proc-1",
+      asset: "editor",
+      rss: 167772160,
+    });
+    return out.sort((a, b) => a.t - b.t).map((e, i) => ({ ...e, seq: i + 1 }));
+  }
+  function analyze(input, clock, stallMs = 12000) {
+    const rows = [...input].sort((a, b) => a.t - b.t || a.seq - b.seq);
+    const start = rows[0]?.t ?? 0,
+      end = clock ?? rows.at(-1)?.t ?? 0;
+    const open = [],
+      intervals = [],
+      issues = [],
+      edges = [],
+      usages = [],
+      retry = new Map(),
+      tasks = new Map();
+    const running = [],
+      failures = new Map();
+    const scope = (e) =>
+      [e.provenance, e.repo || "", e.actor || "", e.task || ""].join("|");
+    const add = (code, e, detail, refs = [e.seq]) =>
+      issues.push({ code, t: e.t, detail, refs });
+    for (const e of rows) {
+      const s = scope(e),
+        key = s + "|" + (e.op || e.asset || "");
+      if (e.task) tasks.set(s, e);
+      if (e.kind === "op.start") running.push(e);
+      if (e.kind === "op.end" || e.kind === "op.fail") {
+        const i = running.findIndex(
+          (a) =>
+            scope(a) === s &&
+            (a.op || "") === (e.op || "") &&
+            (a.action || "") === (e.action || ""),
+        );
+        if (i >= 0) running.splice(i, 1);
+      }
+      const series = [s, e.action || "", e.asset || ""].join("|");
+      if (e.kind === "op.fail" && e.action) {
+        const list = failures.get(series) || [];
+        list.push(e.seq);
+        failures.set(series, list);
+        if (list.length === 3)
+          add(
+            "repeated failure",
+            e,
+            "3 observed failures of the same action",
+            list.slice(),
+          );
+      }
+      if ((e.kind === "op.end" || e.kind === "write.end") && !e.failed)
+        failures.delete(series);
+      if (e.kind === "write.start") open.push(e);
+      if (e.kind === "write.end") {
+        const at = open.findIndex(
+          (a) =>
+            scope(a) === s &&
+            a.asset === e.asset &&
+            (a.op || "") === (e.op || ""),
+        );
+        if (at >= 0)
+          intervals.push({ a: open.splice(at, 1)[0], end: e.t, closed: true });
+      }
+      if (e.kind === "task.end") {
+        for (let i = running.length - 1; i >= 0; i--)
+          if (scope(running[i]) === s) running.splice(i, 1);
+        for (let i = open.length - 1; i >= 0; i--)
+          if (scope(open[i]) === s) {
+            intervals.push({
+              a: open.splice(i, 1)[0],
+              end: e.t,
+              closed: false,
+              terminated: true,
+            });
+          }
+      }
+      if (e.kind === "usage") usages.push(e);
+      if (e.kind === "op.fail" || (e.kind === "span" && e.failed))
+        add("failure", e, e.actor || e.span);
+      if (e.kind === "op.retry") {
+        const list = retry.get(key) || [];
+        list.push(e.seq);
+        retry.set(key, list);
+        if (list.length === 3)
+          add("retry burst", e, "3 consecutive retries", list.slice());
+      }
+      if (e.kind === "op.end" || e.kind === "write.end") retry.delete(key);
+      if (e.kind === "permission" && e.denied)
+        add("permission denied", e, e.actor);
+      if (e.kind === "task.wait" && e.depends)
+        edges.push({ from: e.depends, to: e.task, e });
+      if (e.kind === "span" && e.parent)
+        edges.push({ from: e.parent, to: e.span, e });
+      if (e.kind === "git.compare") {
+        if (e.ahead > 0 && e.behind > 0)
+          add(
+            "branch divergence",
+            e,
+            e.ahead + " left / " + e.behind + " right",
+          );
+        if (e.mergeConflict) add("merge conflict", e, e.asset + " ↔ " + e.peer);
+      }
+      if (e.kind === "git.snapshot" && e.unmerged)
+        add("unmerged index", e, String(e.unmerged) + " paths");
+    }
+    for (const e of running)
+      if (end - e.t >= stallMs)
+        add("open operation timeout", { ...e, t: end }, e.actor);
+    for (const a of open) {
+      intervals.push({ a, end, closed: false });
+      if (end - a.t >= stallMs)
+        add("open write timeout", { ...a, t: end }, a.asset);
+    }
+    // Sweep each asset separately. Endpoints are half-open; touching is safe.
+    const active = new Map();
+    for (const current of intervals.sort(
+      (x, y) => x.a.t - y.a.t || x.a.seq - y.a.seq,
+    )) {
+      const a = current.a,
+        k = [a.provenance, a.repo, a.asset].join("|");
+      const prior = (active.get(k) || []).filter(
+        (x) => x.end > a.t || (x.end === a.t && !x.closed && !x.terminated),
+      );
+      for (const b of prior)
+        if (b.a.actor !== a.actor && (current.end > a.t || !current.closed))
+          add("write overlap", a, a.asset, [b.a.seq, a.seq]);
+      prior.push(current);
+      active.set(k, prior);
+    }
+    issues.sort((a, b) => a.t - b.t);
+    return {
+      start,
+      end,
+      rows,
+      issues,
+      intervals,
+      edges,
+      usages,
+      tasks: [...tasks.values()],
+      tokens: usages.reduce((n, e) => n + (e.input || 0) + (e.output || 0), 0),
+    };
+  }
+  function quota(m, budget) {
+    const sec = (m.end - m.start) / 1000;
+    const rate = sec > 0 && m.usages.length ? m.tokens / sec : null;
+    return {
+      rate,
+      remaining: Math.max(0, budget - m.tokens),
+      eta: rate > 0 ? Math.max(0, budget - m.tokens) / rate : null,
+    };
+  }
+  return { simulate, analyze, quota };
+})();
+if (typeof module !== "undefined" && module.exports)
+  module.exports = WorkspaceModel;
+</script><script>(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (x) =>
+    String(x ?? "—").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const names = {
+    agent: [
+      "Agent Timeline",
+      "Execution Graph",
+      "Token Observatory",
+      "Agent Arena",
+      "Quota Forecast",
+      "Failure Observatory",
+      "Repository Live View",
+      "Conflict Detector",
+      "Permission Inspector",
+      "Session Replay",
+    ],
+    os: ["System Observatory", "Dynamic Theme Engine"],
+    engine: ["Stream Inspector"],
+  };
+  const titles = {
+    agent: "Agent Control <em>Plane.</em>",
+    os: "Inspectable <em>OS.</em>",
+    engine: "Workspace Telemetry <em>Engine.</em>",
+  };
+  const intros = {
+    agent:
+      "Follow a file through two agents’ edits. Compare parallel writes with file leases and inspect the events behind each result.",
+    os: "Inspect system samples alongside process and workspace events from the same recording.",
+    engine:
+      "Inspect event origins, schema fields and the stream cursor that links the three instruments.",
+  };
+  const live =
+    new URLSearchParams(location.search).get("live") === "1" &&
+    location.protocol === "http:" &&
+    ["localhost", "127.0.0.1"].includes(location.hostname);
+  let rows = [],
+    cursor = 0,
+    selection = null,
+    page = 0,
+    product = "agent",
+    tool = names.agent[0],
+    timer = null,
+    budget = 5000,
+    stall = 12;
+  let lastSeq = 0,
+    follow = true,
+    stopped = false,
+    theme = "obsidian",
+    filter = "",
+    connection = "Connecting";
+  const number = (x) => new Intl.NumberFormat("en").format(x);
+  const secs = (ms) => (ms / 1000).toFixed(1) + " s";
+  const opts = () => ({
+    seed: Math.min(999999, Math.max(0, parseInt($("seed").value) || 0)),
+    agents: Number($("agents").value),
+    strategy: $("strategy").value,
+    incident: $("incident").value,
+  });
+  const fact = (l, v) =>
+    '<div class="fact"><span class="label">' +
+    esc(l) +
+    "</span><strong>" +
+    esc(v) +
+    "</strong></div>";
+  const facts = (...items) => '<div class="facts">' + items.join("") + "</div>";
+  const note = (s) => '<p class="caption">' + esc(s) + "</p>";
+  const empty = (s) => '<p class="empty">' + esc(s) + "</p>";
+  const link = (seq, title) =>
+    '<button class="linkbtn" data-seq="' +
+    Number(seq) +
+    '">' +
+    esc(title ?? "#" + seq) +
+    "</button>";
+  function table(head, body) {
+    if (!body.length) return empty("No matching observations at this cursor.");
+    return (
+      "<table><thead><tr>" +
+      head.map((h) => "<th>" + esc(h) + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      body.join("") +
+      "</tbody></table>"
+    );
+  }
+  const tr = (...cells) =>
+    "<tr>" + cells.map((c) => "<td>" + c + "</td>").join("") + "</tr>";
+  const sum = (arr, key) =>
+    arr.some((e) => key in e)
+      ? number(arr.reduce((n, e) => n + (e[key] || 0), 0))
+      : "—";
+  function grouped(events, key) {
+    const map = new Map();
+    for (const e of events) {
+      const k = e[key] || "unattributed";
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(e);
+    }
+    return [...map.entries()];
+  }
+  function status(s) {
+    connection = s;
+    $("connection").textContent = s;
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    $("play").textContent = "Replay";
+  }
+  function reset() {
+    stop();
+    rows = WorkspaceModel.simulate(opts());
+    cursor = rows.length;
+    selection = null;
+    page = 0;
+    filter = "";
+    render();
+  }
+  function choose(p, name) {
+    product = p;
+    tool = name || names[p][0];
+    $("productTitle").innerHTML = titles[p];
+    $("intro").textContent = intros[p];
+    const family = {
+      agent: "Agent Control Plane",
+      os: "Inspectable OS",
+      engine: "Workspace Telemetry Engine",
+    }[p];
+    $("family").textContent = family;
+    document.title = tool + " · Inspectable Systems";
+    const picker = $("instrument");
+    picker.replaceChildren();
+    for (const [k, items] of Object.entries(names)) {
+      const opt = document.createElement("optgroup");
+      opt.label = {
+        agent: "Agent Control Plane",
+        os: "Inspectable OS",
+        engine: "Telemetry Engine",
+      }[k];
+      items.forEach((item) => opt.append(new Option(item, item)));
+      picker.append(opt);
+    }
+    picker.value = tool;
+    document
+      .querySelectorAll("[data-product]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.product === p));
+    render();
+  }
+  function timeline(m) {
+    const overlaps = m.issues.filter((i) => i.code === "write overlap"),
+      hot = new Set(overlaps.flatMap((i) => i.refs));
+    const duration = Math.max(1, m.end - m.start);
+    let html = note(
+      "Each bar spans a write intent and its observed end. Select a bar to inspect its opening event.",
+    );
+    const lanes = grouped(
+      m.intervals.map((i) => ({ ...i, actor: i.a.actor })),
+      "actor",
+    );
+    if (!lanes.length)
+      return (
+        html +
+        empty(
+          "No file-write intervals at this cursor. Use the ledger for other event kinds.",
+        )
+      );
+    html +=
+      '<div class="lanes">' +
+      lanes
+        .map(
+          ([actor, items]) =>
+            '<div class="lane"><span title="' +
+            esc(actor) +
+            '">' +
+            esc(actor) +
+            '</span><div class="track">' +
+            items
+              .map((i) => {
+                const left = Math.min(99, (100 * (i.a.t - m.start)) / duration),
+                  width = Math.max(0.6, (100 * (i.end - i.a.t)) / duration);
+                const label =
+                  i.a.asset +
+                  (i.closed ? "" : i.terminated ? " · incomplete" : " · open");
+                return (
+                  '<button class="bar ' +
+                  (hot.has(i.a.seq) ? "hot" : "") +
+                  '" style="left:' +
+                  left +
+                  "%;width:" +
+                  Math.min(100 - left, width) +
+                  '%" data-seq="' +
+                  i.a.seq +
+                  '" title="' +
+                  esc(label) +
+                  '" aria-label="' +
+                  esc(actor + " " + label) +
+                  '">' +
+                  esc(label) +
+                  "</button>"
+                );
+              })
+              .join("") +
+            "</div></div>",
+        )
+        .join("") +
+      '</div><div class="axis"><span>0 s</span><span>' +
+      secs(duration / 2) +
+      "</span><span>" +
+      secs(duration) +
+      "</span></div>";
+    return (
+      html +
+      '<p class="summaryline">' +
+      overlaps.length +
+      " overlapping write pair(s) · " +
+      m.intervals.filter((i) => i.closed).length +
+      " closed writes</p>"
+    );
+  }
+  function panel(m) {
+    const ev = m.rows,
+      issueTable = (list) =>
+        table(
+          ["Observation", "Evidence", "Event"],
+          list.map((i) =>
+            tr(
+              esc(i.code),
+              esc(i.detail),
+              i.refs.map((n) => link(n)).join(" "),
+            ),
+          ),
+        );
+    if (tool === "Agent Timeline") return timeline(m);
+    if (tool === "Execution Graph") {
+      const spans = ev.filter((e) => e.kind === "span");
+      return (
+        note(
+          "Arrows run from a prerequisite to the waiting task, or from a parent span to its child. A missing parent can precede this recording.",
+        ) +
+        (m.edges.length
+          ? '<div class="diagram">' +
+            m.edges
+              .map(
+                (x) =>
+                  '<div class="edge"><span>' +
+                  esc(x.from) +
+                  "</span>" +
+                  link(x.e.seq, "→") +
+                  "<span>" +
+                  esc(x.to) +
+                  "</span></div>",
+              )
+              .join("") +
+            "</div>"
+          : empty("No explicit dependency or parent edge in this recording.")) +
+        (spans.length
+          ? table(
+              ["Span", "Trace", "Duration"],
+              spans.map((s) =>
+                tr(link(s.seq, s.span), esc(s.trace), s.duration + " ms"),
+              ),
+            )
+          : "")
+      );
+    }
+    if (tool === "Token Observatory")
+      return (
+        note(
+          "Reported input and output increments. Missing counters are unknown; cached inputs are not counted twice.",
+        ) +
+        facts(
+          fact("Input", m.usages.length ? sum(m.usages, "input") : "—"),
+          fact("Output", m.usages.length ? sum(m.usages, "output") : "—"),
+          fact("Usage records", m.usages.length),
+        ) +
+        table(
+          ["Agent", "Input", "Output"],
+          grouped(m.usages, "actor").map(([a, r]) =>
+            tr(esc(a), sum(r, "input"), sum(r, "output")),
+          ),
+        )
+      );
+    if (tool === "Agent Arena") {
+      if (live)
+        return (
+          note(
+            "Observed agent activity at this cursor. The offline demo runs paired coordination experiments.",
+          ) +
+          table(
+            ["Agent", "Events", "Failed operations"],
+            grouped(
+              ev.filter((e) => e.actor),
+              "actor",
+            ).map(([a, r]) =>
+              tr(
+                esc(a),
+                r.length,
+                r.filter((e) => e.kind === "op.fail").length,
+              ),
+            ),
+          )
+        );
+      return (
+        note(
+          "Both strategies run the complete workload with the same seed, arrivals and write durations. A lease queues the next writer on that file.",
+        ) +
+        table(
+          ["Strategy", "Overlaps", "Last task end", "Tokens"],
+          ["parallel", "lease"].map((s) => {
+            const model = WorkspaceModel.analyze(
+              WorkspaceModel.simulate({ ...opts(), strategy: s }),
+            );
+            return tr(
+              esc(s),
+              model.issues.filter((i) => i.code === "write overlap").length,
+              secs(
+                Math.max(
+                  ...model.rows
+                    .filter((e) => e.kind === "task.end")
+                    .map((e) => e.t),
+                ),
+              ),
+              number(model.tokens),
+            );
+          }),
+        )
+      );
+    }
+    if (tool === "Quota Forecast") {
+      const q = WorkspaceModel.quota(m, budget);
+      return (
+        note(
+          "Set a local token budget. The estimate projects the observed mean rate since recording start; subscription windows and prices are unknown.",
+        ) +
+        '<label>Session budget (tokens)<input id="budget" type="number" min="1" max="1000000000" value="' +
+        budget +
+        '"></label>' +
+        facts(
+          fact("Remaining", number(q.remaining)),
+          fact("Tokens / second", q.rate === null ? "—" : q.rate.toFixed(1)),
+          fact("Time to budget", q.eta === null ? "—" : secs(q.eta * 1000)),
+        )
+      );
+    }
+    if (tool === "Conflict Detector" || tool === "Failure Observatory") {
+      const failure = [
+        "failure",
+        "retry burst",
+        "open write timeout",
+        "open operation timeout",
+        "repeated failure",
+        "permission denied",
+      ];
+      return (
+        note(
+          tool === "Conflict Detector"
+            ? "Overlap is a coordination risk. A merge verdict describes the compared commits under Git’s built-in merge rules. Divergence alone gives no merge verdict."
+            : "Three explicit retries on the same operation raise an alert. An open write past the threshold is a suspected stall.",
+        ) +
+        '<label>Open-operation threshold (seconds)<input id="stall" type="number" min="1" max="3600" value="' +
+        stall +
+        '"></label>' +
+        issueTable(
+          m.issues.filter((i) =>
+            tool === "Failure Observatory"
+              ? failure.includes(i.code)
+              : !["permission denied"].includes(i.code),
+          ),
+        )
+      );
+    }
+    if (tool === "Repository Live View")
+      return (
+        note(
+          "Left/right counts are commits reachable exclusively from each branch. The index snapshot counts staged and unmerged paths.",
+        ) +
+        table(
+          ["Observation", "Branch / pair", "Reading"],
+          ev
+            .filter((e) => e.kind.startsWith("git."))
+            .slice(-60)
+            .reverse()
+            .map((e) =>
+              tr(
+                link(e.seq, e.kind),
+                esc(e.asset) + (e.peer ? " ↔ " + esc(e.peer) : ""),
+                e.kind === "git.snapshot"
+                  ? e.staged + " staged · " + e.unmerged + " unmerged"
+                  : e.ahead +
+                      " / " +
+                      e.behind +
+                      (e.mergeConflict
+                        ? " · merge conflict"
+                        : " · clean merge"),
+              ),
+            ),
+        )
+      );
+    if (tool === "Permission Inspector")
+      return (
+        note(
+          "Only explicit decisions appear here. A tool call alone supplies no evidence of a grant.",
+        ) +
+        table(
+          ["Decision", "Agent", "Event"],
+          ev
+            .filter((e) => e.kind === "permission")
+            .map((e) =>
+              tr(e.denied ? "Denied" : "Granted", esc(e.actor), link(e.seq)),
+            ),
+        )
+      );
+    if (tool === "Session Replay")
+      return (
+        note(
+          "Use Replay, single-step or scrub. Every instrument and the ledger share this event prefix.",
+        ) +
+        facts(
+          fact("Events visible", cursor + " / " + rows.length),
+          fact("Elapsed", secs(m.end - m.start)),
+          fact("Cursor event", ev.at(-1) ? "#" + ev.at(-1).seq : "—"),
+        ) +
+        timeline(m)
+      );
+    if (tool === "System Observatory") {
+      const samples = ev.filter((e) => e.kind === "system"),
+        last = samples.at(-1),
+        groups = ev.filter((e) => ["workspace", "process"].includes(e.kind));
+      const coords = (key) =>
+        samples
+          .slice(-120)
+          .map(
+            (e, i, a) =>
+              ((e.t - a[0].t) / Math.max(1, a.at(-1).t - a[0].t)) * 600 +
+              "," +
+              (100 - e[key]),
+          )
+          .join(" ");
+      return (
+        note(
+          "Host-wide CPU and memory utilization. A selected process contributes RSS in bytes; a Hyprland sample contributes a focused workspace and window count.",
+        ) +
+        facts(
+          fact("CPU", last ? last.cpu + "%" : "—"),
+          fact("Memory", last ? last.ram + "%" : "—"),
+          fact("Processes", last ? last.processes : "—"),
+        ) +
+        (samples.length > 1
+          ? '<svg class="chart" role="img" aria-label="CPU solid and RAM dashed, 0 to 100 percent" viewBox="0 0 600 104" preserveAspectRatio="none"><polyline fill="none" stroke="var(--signal)" stroke-width="2" points="' +
+            coords("cpu") +
+            '"/><polyline fill="none" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 3" points="' +
+            coords("ram") +
+            '"/></svg><p class="note">CPU solid · RAM dashed · scale 0–100%</p>'
+          : "") +
+        table(
+          ["Observation", "Subject", "Reading"],
+          groups
+            .slice(-10)
+            .reverse()
+            .map((e) =>
+              tr(
+                link(e.seq, e.kind),
+                esc(e.asset || e.repo),
+                e.kind === "process"
+                  ? number(e.rss) + " B RSS"
+                  : e.windows + " windows",
+              ),
+            ),
+        )
+      );
+    }
+    if (tool === "Dynamic Theme Engine")
+      return (
+        note(
+          "Apply a palette to typography, surfaces, focus rings and telemetry marks across all three instruments.",
+        ) +
+        '<div class="inline"><button data-theme-choice="paper" aria-pressed="' +
+        (theme === "paper") +
+        '">Paper</button><button data-theme-choice="obsidian" aria-pressed="' +
+        (theme === "obsidian") +
+        '">Obsidian</button></div><div class="swatches">' +
+        ["ink", "muted", "signal", "hot", "lime", "panel"]
+          .map(
+            (s) =>
+              '<span title="' +
+              s +
+              '" style="background:var(--' +
+              s +
+              ')"></span>',
+          )
+          .join("") +
+        "</div>" +
+        timeline(m)
+      );
+    return (
+      note(
+        "Schema v1 preserves event time, origin, source and insertion sequence. Select a ledger entry to see its complete normalized record.",
+      ) +
+      facts(
+        fact("Events", cursor),
+        fact("Recording", live ? "Loopback" : "Synthetic"),
+        fact("Last sequence", lastSeq || ev.at(-1)?.seq || 0),
+      ) +
+      table(
+        ["Source", "Provenance", "Events"],
+        grouped(
+          ev.map((e) => ({ ...e, group: e.source + " / " + e.provenance })),
+          "group",
+        ).map(([k, r]) => tr(esc(r[0].source), esc(r[0].provenance), r.length)),
+      )
+    );
+  }
+  function inspect(seq) {
+    const e = rows.find((x) => x.seq === seq);
+    selection = e ? seq : null;
+    $("detail").textContent = e
+      ? JSON.stringify(e, null, 2)
+      : "Select an event";
+    $("rows")
+      .querySelectorAll("[data-seq]")
+      .forEach((b) =>
+        b.setAttribute("aria-current", Number(b.dataset.seq) === seq),
+      );
+  }
+  function render() {
+    const visible = rows.slice(0, cursor);
+    const clock =
+      live && follow && cursor === rows.length && visible.length
+        ? Math.max(Date.now(), visible.at(-1).t)
+        : undefined;
+    const m = WorkspaceModel.analyze(visible, clock, stall * 1000);
+    const overlaps = m.issues.filter((i) => i.code === "write overlap").length;
+    $("headline").textContent =
+      overlaps + " write overlap" + (overlaps === 1 ? "" : "s");
+    $("headlineDesc").textContent =
+      cursor +
+      " observed events · " +
+      (live ? "Local recording" : $("strategy").selectedOptions[0].text);
+    $("mode").textContent = live
+      ? "Local database"
+      : "Synthetic session · seed " + opts().seed;
+    $("heading").textContent = tool;
+    $("panel").innerHTML = panel(m);
+    $("cursor").max = rows.length;
+    $("cursor").value = cursor;
+    $("position").textContent = cursor + " / " + rows.length;
+    $("back").disabled = cursor === 0;
+    $("next").disabled = cursor === rows.length;
+    const kinds = [...new Set(rows.map((e) => e.kind))].sort();
+    $("filter").replaceChildren(
+      new Option("All events", ""),
+      ...kinds.map((k) => new Option(k, k)),
+    );
+    $("filter").value = filter;
+    const ledger = visible
+      .filter((e) => !filter || e.kind === filter)
+      .reverse();
+    const pages = Math.max(1, Math.ceil(ledger.length / 7));
+    page = Math.min(page, pages - 1);
+    const slice = ledger.slice(page * 7, page * 7 + 7);
+    $("rows").innerHTML =
+      slice
+        .map(
+          (e) =>
+            '<button class="event" data-seq="' +
+            e.seq +
+            '"><span>#' +
+            e.seq +
+            "</span><span>" +
+            esc(e.kind) +
+            '</span><span class="truncate">' +
+            esc(e.actor || e.source) +
+            "</span></button>",
+        )
+        .join("") || empty("No events in this selection.");
+    $("older").disabled = page === pages - 1;
+    $("newer").disabled = page === 0;
+    $("pageNo").textContent = page + 1 + " / " + pages;
+    if (!visible.some((x) => x.seq === selection))
+      selection = slice[0]?.seq ?? null;
+    inspect(selection);
+  }
+  function position(n) {
+    stop();
+    cursor = Math.max(0, Math.min(rows.length, n));
+    follow = cursor === rows.length;
+    page = 0;
+    selection = null;
+    render();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.seq) {
+      inspect(Number(b.dataset.seq));
+      if (b.closest("#panel")) $("detail").focus();
+      return;
+    }
+    if (b.dataset.product) {
+      choose(b.dataset.product);
+      return;
+    }
+    if (b.dataset.themeChoice) {
+      theme = b.dataset.themeChoice;
+      document.documentElement.dataset.theme = theme;
+      render();
+      return;
+    }
+    switch (b.id) {
+      case "compare":
+        choose("agent", "Agent Arena");
+        $("workbench").scrollIntoView();
+        break;
+      case "older":
+        page++;
+        render();
+        break;
+      case "newer":
+        page--;
+        render();
+        break;
+      case "next":
+        position(cursor + 1);
+        break;
+      case "back":
+        position(cursor - 1);
+        break;
+      case "play":
+        if (timer) {
+          stop();
+          break;
+        }
+        if (cursor === rows.length) cursor = 0;
+        follow = false;
+        $("play").textContent = "Pause";
+        render();
+        timer = setInterval(() => {
+          if (cursor < rows.length) {
+            cursor++;
+            selection = null;
+            render();
+          } else {
+            stop();
+            follow = true;
+          }
+        }, 200);
+        break;
+    }
+  });
+  document.addEventListener("change", (e) => {
+    const id = e.target.id;
+    if (id === "instrument") {
+      const t = e.target.value;
+      choose(
+        Object.keys(names).find((k) => names[k].includes(t)),
+        t,
+      );
+    }
+    if (["agents", "incident", "strategy", "seed"].includes(id)) reset();
+    if (id === "filter") {
+      filter = e.target.value;
+      page = 0;
+      selection = null;
+      render();
+    }
+    if (id === "budget") {
+      budget = Math.max(1, Math.min(1e9, Number(e.target.value) || 1));
+      render();
+    }
+    if (id === "stall") {
+      stall = Math.max(1, Math.min(3600, Number(e.target.value) || 1));
+      render();
+    }
+  });
+  $("cursor").addEventListener("input", (e) =>
+    position(Number(e.target.value)),
+  );
+  function connect() {
+    const socket = new WebSocket(
+      "ws://" + location.host + "/ws?after=" + lastSeq,
+    );
+    socket.onopen = () =>
+      status("Connected · local recording · waiting for normalized events");
+    socket.onmessage = (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.type !== "events.appended") return;
+      if (rows.length + msg.events.length > 20000) {
+        stopped = true;
+        socket.close();
+        status(
+          "Display limit of 20,000 events reached. Start another state directory or page the local API.",
+        );
+        return;
+      }
+      rows.push(...msg.events.filter((e) => e.seq > lastSeq));
+      lastSeq = msg.cursor;
+      if (follow) cursor = rows.length;
+      status("Connected · " + lastSeq + " is the latest durable sequence");
+      render();
+    };
+    socket.onclose = () => {
+      if (!stopped) {
+        status("Disconnected · retrying from sequence " + lastSeq);
+        setTimeout(connect, 1600);
+      }
+    };
+  }
+  if (live) {
+    $("config").hidden = true;
+    $("connection").hidden = false;
+    status(connection);
+    connect();
+    setInterval(() => {
+      if (follow && !timer && tool === "Failure Observatory") render();
+    }, 2000);
+  } else reset();
+  choose("agent");
+})();
+</script></body></html>

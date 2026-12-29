@@ -56,6 +56,22 @@ a:not(.primary,.essay-action):is(:hover,:active),
 .essay-navigation a, .prose a:not(.primary), .essay-noteref {
   text-decoration-color:var(--brand);
 }
+/* Keep all six profile and site links inside the footer on narrow screens. */
+footer.shell.foot > div:last-child {
+  min-width:0;
+  max-width:100%;
+  flex-wrap:wrap;
+}
+@media (max-width:410px) {
+  /* Put site links above social profiles, in the existing tab order. */
+  footer.shell.foot > div:last-child {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;
+    overflow-wrap:anywhere;
+  }
+  footer.shell.foot > div:last-child > a { padding-block:.375rem; }
+}
 details > summary::marker { color:var(--brand); }
 details > summary::-webkit-details-marker { color:var(--brand); }
 .prose p, .prose li, .box p, .status-text, .source-line a, .related-study span { color:var(--muted); }
