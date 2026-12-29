@@ -11,6 +11,7 @@ on:
       - "infrastructure/**"
       - "spatial-pages/**"
       - "science-pages/**"
+      - "portal/**"
   workflow_dispatch:
 
 permissions:
@@ -315,6 +316,10 @@ jobs:
             esac
           done
           echo "Financial verification did not finish in time"; exit 1
+      - name: Install instrument directory and verify final navigation
+        run: |
+          python3 portal/install.py
+          python3 infrastructure/tools/verify.py
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload site artifact

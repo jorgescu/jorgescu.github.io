@@ -56,7 +56,7 @@ print("Verified local routes, essay order and", len(files), "distribution digest
 if "--public" not in sys.argv:
     sys.exit()
 assert manifest["sha"] == os.environ["GITHUB_SHA"]
-base = "https://jorgescu.github.io"
+base = "https://inspectable.systems"
 
 
 def obtain(path, expect):
@@ -79,7 +79,7 @@ for i in range(4):
         if i == 3:
             raise
         time.sleep(8)
-for path in ["/", "/work/", "/labs/", "/infrastructure/lab/"]:
+for path in ["/", "/work/", "/labs/", "/infrastructure/lab/", "/ecosystem/", "/instruments/workspace/"]:
     obtain(path, dig((root / path.lstrip("/") / "index.html").read_bytes()))
 for row in files:
     if not row["url"].endswith("index.html"):
