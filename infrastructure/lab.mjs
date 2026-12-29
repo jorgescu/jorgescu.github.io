@@ -17,7 +17,7 @@ import {
 } from "./ui.mjs";
 import { fresh, status, govern } from "./engine.mjs";
 import { digest } from "./catalog.mjs";
-import { read, refresh, budget, trace } from "./observe.mjs";
+import { read, refresh, refreshLabs, budget, trace } from "./observe.mjs";
 import { simulate, policies, faults } from "./resilience.mjs";
 const repos = data.inventory,
   host = repos[0],
@@ -42,7 +42,8 @@ const cache = new Map(),
   checks = new Map(),
   probes = new Map();
 let repo = labs[0] || repos[1];
-const observed = (r) => cache.get(r) || r;
+let refreshing = false;
+const observed = (r) => cache.get(r) || data.ci?.[r.name] || r;
 const runFor = (obs, path, success = false) =>
   obs.runs.find(
     (v) =>
@@ -60,7 +61,9 @@ function inspect(r) {
             ? "checks"
             : "ci",
     run = runFor(obs, wf);
-  return { obs, wf, run, state: status(run, obs.sha, obs.observed) };
+  const fallback = obs === r && data.ci?.[r.name] === null;
+  const state = fallback ? "STALE" : status(run, obs.sha, obs.observed);
+  return { obs, wf, run, fallback, state };
 }
 function checksLabel() {
   return (
@@ -73,6 +76,15 @@ function checksLabel() {
 }
 async function execute(id, action, again) {
   const trigger = $(id);
+  const github = id === "refresh" || id === "refresh-labs";
+  if (github) {
+    if (refreshing) return;
+    refreshing = true;
+    if ($("refresh-labs")) $("refresh-labs").disabled = true;
+    $("refresh").disabled = true;
+    trigger.textContent = "Reading public GitHub evidence…";
+    notice(trigger.textContent);
+  }
   trigger.disabled = true;
   try {
     await action();
@@ -86,15 +98,19 @@ async function execute(id, action, again) {
     );
   } finally {
     trigger.disabled = false;
+    if (github) refreshing = false;
     if (trigger.isConnected) {
       again();
       $(id)?.focus({ preventScroll: true });
+    } else if (github && $("refresh")) {
+      // The visitor selected a different repository while this request ran.
+      release();
     }
   }
 }
 function release() {
   const r = repo,
-    { obs, run, state, wf } = inspect(r),
+    { obs, run, state, wf, fallback } = inspect(r),
     last = runFor(obs, wf, true),
     sec = runFor(obs, "security");
   const { versions, benchmarks } = data.artifacts[r.name];
@@ -123,6 +139,8 @@ function release() {
  <div class="cols pad"><div class="box stack"><div class="spread"><h2>${labs.length ? "One host, " + labs.length + " labs" : "No staged portfolio releases"}</h2><span class="mono">Delivery map</span></div>
  <div class="band">${stat(count("OPERATIONAL"), "CI passed at head")}${stat(count("DEGRADED"), "CI failed at head")}${stat(labs.length - count("OPERATIONAL") - count("DEGRADED"), "Stale or unknown")}</div>
  <div class="graph compact" id="graph"></div>
+ ${labs.length ? h`<button id="refresh-labs">Refresh lab checks</button>
+ <p class="note">Up to ${2 * labs.length} anonymous GitHub reads. Checks each observed main revision, without comparing files. Results stay in this tab.</p>` : ""}
  <p class="note">Select an instrument or its shared host. Lines show where files are published. The build step is required for updates only. Local copies survive a Pages outage. CI labels describe workflow results, never uptime.</p></div>
  <section class="box stack"><h2 tabindex="-1" id="inspector">Evidence inspector</h2>
  ${select(
@@ -147,20 +165,24 @@ function release() {
    [
      "Method",
      cache.has(r)
-       ? "Public REST · last 20 runs on main"
-       : "GitHub snapshot · last 15 runs on main",
+       ? "Public REST · up to 20 runs at observed main SHA"
+       : fallback
+         ? "Build read unavailable · historical snapshot"
+         : obs === r
+           ? "Discovery snapshot · last 15 runs on main"
+           : "Pages build · up to 20 runs at observed main SHA",
    ],
    [
      "Security workflow",
      runLink(
        r,
        sec,
-       status(sec, obs.sha, obs.observed) + " · " + sec?.conclusion,
+       (fallback ? "STALE" : status(sec, obs.sha, obs.observed)) + " · " + sec?.conclusion,
      ),
    ],
    [
      "Watched manifests",
-     cache.has(r)
+     obs.drift
        ? obs.drift.length
          ? obs.drift.join(", ") + " changed"
          : "Match discovery baseline"
@@ -275,19 +297,25 @@ function release() {
     repo = repos.find((y) => y.name === e.target.value);
     release();
   };
-  $("refresh").onclick = () =>
-    execute(
-      "refresh",
-      async () => {
-        cache.set(r, await refresh(r));
-        notice("Public evidence refreshed · " + r.name);
-      },
-      release,
-    );
+  $("refresh").disabled = refreshing;
+  $("refresh").onclick = () => execute("refresh", async () => {
+    cache.set(r, await refresh(r));
+    notice("Public evidence refreshed · " + r.name);
+  }, release);
+  if (labs.length) {
+    $("refresh-labs").disabled = refreshing;
+    $("refresh-labs").onclick = () => execute("refresh-labs", async () => {
+      const total = await refreshLabs(labs, cache);
+      notice(`${total} / ${labs.length} labs refreshed. ` +
+        (total < labs.length ? "Offline, blocked or low budget. Other evidence retained. " : "") +
+        checksLabel());
+    }, release);
+  }
   $("inventory").onclick = () =>
     download(
       {
         repositories: repos,
+        ci: Object.fromEntries(labs.map((lab) => [lab.name, observed(lab) === lab ? null : observed(lab)])),
         artifacts: data.artifacts,
         discovery: data.discovery,
         additional: data.additional,

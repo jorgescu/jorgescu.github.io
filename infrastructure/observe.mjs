@@ -130,40 +130,77 @@ export function filterRuns(runs) {
   return runs
     .filter(
       (x) =>
-        Number.isSafeInteger(x.id) &&
+        Number.isSafeInteger(x.id) && x.id > 0 &&
         sha(x.head_sha) &&
+        typeof x.path === "string" &&
         /^\.github\/workflows\/(pages|ci|checks|mechanical|geometry|security|release|benchmarks)\.yml$/.test(
           x.path,
         ) &&
         x.head_branch === "main" &&
         ["push", "workflow_dispatch", "schedule"].includes(x.event),
     )
-    .map(({ head_sha, id, conclusion, path, updated_at }) => ({
+    .map(({ head_sha, id, status, conclusion, path, updated_at }) => ({
       head_sha,
       id,
-      conclusion,
+      conclusion:
+        status === "completed" &&
+        ["success", "failure", "timed_out", "skipped", "cancelled", "neutral",
+          "action_required", "stale", "startup_failure"].includes(conclusion)
+          ? conclusion
+          : null,
       path,
-      updated_at,
+      updated_at:
+        typeof updated_at === "string" &&
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(updated_at) &&
+        Number.isFinite(Date.parse(updated_at)) ? updated_at : null,
     }));
 }
-export async function refresh(r) {
+export async function observeMain(name, get) {
+  if (!/^[\w.-]+$/.test(name) || name.startsWith(".")) throw Error("Invalid repository");
+  const url = "https://api.github.com/repos/jorgescu/" + name;
+  const head = (await get(url + "/branches/main")).commit.sha;
+  if (!sha(head)) throw Error("No valid revision");
+  const observed = new Date().toISOString();
+  const runs = filterRuns(
+    (await get(url + "/actions/runs?branch=main&head_sha=" + head + "&per_page=20")).workflow_runs,
+  ).filter((run) => run.head_sha === head);
+  return { sha: head, observed, runs };
+}
+export async function refresh(r, withDrift = true) {
   return trace.run("evidence", async (parent) => {
     const url = "https://api.github.com/repos/jorgescu/" + r.name;
-    const get = async (path) => (await read(url + path, parent)).json();
-    const head = (await get("/branches/main")).commit.sha;
-    if (!sha(head)) throw Error("No valid revision");
-    const runs = filterRuns(
-      (await get("/actions/runs?branch=main&per_page=20")).workflow_runs,
-    );
+    const get = async (href) => (await read(href, parent)).json();
+    const obs = await observeMain(r.name, get);
+    if (!withDrift) return obs;
     let drift = [];
-    if (head !== r.sha) {
-      const t = await get("/git/trees/" + head + "?recursive=1");
+    if (obs.sha !== r.sha) {
+      const t = await get(url + "/git/trees/" + obs.sha + "?recursive=1");
       if (t.truncated || !Array.isArray(t.tree)) throw Error("Incomplete tree");
       const map = new Map(t.tree.map((x) => [x.path, x.sha]));
       drift = Object.entries(r.manifests)
         .filter(([p, v]) => map.get(p) !== v)
         .map(([p]) => p);
     }
-    return { sha: head, runs, drift, observed: new Date().toISOString() };
+    return { ...obs, drift };
   });
+}
+
+// Batch reads omit the optional tree comparison. Never clear a good observation
+// or move its timestamp forward on failure.
+export async function refreshLabs(labs, cache, quota = budget, fetchOne = refresh) {
+  let updated = 0;
+  for (const repo of labs) {
+    if (quota.left < 2 || (quota.remote !== null && quota.remote < 2)) break;
+    try {
+      const obs = await fetchOne(repo, false);
+      const previous = cache.get(repo);
+      if (previous?.sha === obs.sha && previous.drift) obs.drift = previous.drift;
+      cache.set(repo, obs);
+      updated++;
+    } catch {
+      // Stop after a read failure. The UI reports partial coverage.
+      break;
+    }
+  }
+  return updated;
 }

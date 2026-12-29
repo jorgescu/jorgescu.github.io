@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import struct
 
+import discovery
+
 ROOT = Path(__file__).resolve().parent
 PAGES = ("index.html", "work/index.html", "labs/index.html")
 WORKSPACE = "/instruments/workspace/"
@@ -84,7 +86,6 @@ def directory(styles, sources):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instrument directory · Inspectable Systems</title>
 <meta name="description" content="Explore twelve engineering instruments, from file conflicts to mechanical clearances. Inspect each model and its limits.">
-<link rel="canonical" href="https://inspectable.systems/ecosystem/">
 <link rel="icon" href="/assets/icon-c2.svg">{styles}
 <style>
 body{{margin:0;background:var(--paper);color:var(--ink)}}
@@ -120,6 +121,7 @@ def install(site):
         data = (ROOT / "workspace" / filename).read_bytes()
         need(sha256(data).hexdigest() == digest, filename)
         assets[filename] = data
+    assets["index.html"] = discovery.share(assets["index.html"], WORKSPACE)
     sources = {}
     for _, path, *_ in ENTRIES:
         dest = view(site, path)
@@ -135,7 +137,8 @@ def install(site):
     for link in sheets:
         url = re.search(r'href="([^"]+)"', link)[1]
         need(url.startswith("/") and not url.startswith("//") and view(site, url).is_file(), url)
-    new = {view(site, "/ecosystem/"): directory("".join(sheets), sources).encode()}
+    hub = directory("".join(sheets), sources).encode()
+    new = {view(site, "/ecosystem/"): discovery.share(hub, "/ecosystem/")}
     # Standalone tools without an icon request the conventional root file.
     # Wrap the existing 32 px PNG without re-encoding or shipping another asset.
     png = (site / "assets/icon-c2-32.png").read_bytes()
@@ -163,6 +166,7 @@ def install(site):
             f.write(body)
     for target, body in updated.items():
         target.write_bytes(body)
+    discovery.publish(site)
     print("Directory installed. Verified all 12 entry pages and three reversible insertions.")
 
 if __name__ == "__main__":

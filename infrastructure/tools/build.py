@@ -11,7 +11,7 @@ SRC = Path(__file__).resolve().parents[1]
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC / "dist"
 OUT = SITE / "infrastructure"
 OUT.mkdir(exist_ok=True, parents=True)
-BASE = "https://jorgescu.github.io"
+BASE = "https://inspectable.systems"
 REPO = "https://github.com/jorgescu/jorgescu.github.io"
 APPS = {
     "atlas": (
@@ -117,6 +117,9 @@ data = {
     k: load(SRC / "data" / f"{k}.json")
     for k in ["catalog", "plans", "inventory", "discovery"]
 }
+if capture := os.getenv("INFRA_CI_SNAPSHOT"):
+    # Separate observations from the reviewed manifests, jobs and release history.
+    data["ci"] = load(Path(capture))
 data["artifacts"] = {r["name"]: evidence(r["key"]) for r in data["inventory"]}
 data["additional"] = []
 for directory in ("science", "geometry-lab", "mechanical-lab", "assembly-lab"):
@@ -166,6 +169,8 @@ for app, (title, summary, tag) in APPS.items():
         f'<meta property="og:{k}" content="{v}"><meta name="twitter:{k}" content="{v}">'
         for k, v in props.items()
     )
+    meta += ('<meta property="og:image:alt" content="Inspectable Systems. CPU scheduling trace for jobs A and B.">'
+             '<meta name="twitter:image:alt" content="Inspectable Systems. CPU scheduling trace for jobs A and B.">')
     nav = "".join(
         f'<a href="../{a}/" '
         + ('aria-current="page"' if a == app else "")
@@ -179,7 +184,7 @@ for app, (title, summary, tag) in APPS.items():
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>{props["title"]}</title><meta name="description" content="{summary}">
 <link rel="canonical" href="{props["url"]}"><meta property="og:type" content="website">{meta}
-<meta name="twitter:card" content="summary_large_image"><meta property="og:image:alt" content="Inspectable Systems">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../{revision}/mark.svg"><link rel="stylesheet" href="../{revision}/style.css">
 <script type="module" src="../{revision}/{app}.mjs"></script></head>
 <body><a href="#view" class="skip">Skip to instrument</a><header><a class="brand" href="/"><img width="33" height="33" alt="" src="../{revision}/mark.svg">Inspectable Systems</a>

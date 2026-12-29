@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(23000)
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
-    base = "https://jorgescu.github.io/"
+    base = "https://inspectable.systems/"
     response = page.goto(base + "?build=" + os.environ["GITHUB_SHA"])
     assert response.ok
     page.locator('a[href="/infrastructure/atlas/"]').click()
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     page.get_by_text("HTTP failures / probes").wait_for()
     assert " · 200 · " in page.inner_text("#view")
     page.click("#refresh")
-    page.get_by_text("Public REST · last 20 runs on main", exact=False).wait_for()
+    page.get_by_text("Public REST · up to 20 runs at observed main SHA", exact=False).wait_for()
     print("Anonymous REST and same-origin HEAD read verified.")
     page.locator("#governance").click()
     page.locator("#manifest").click()
