@@ -64,7 +64,9 @@ def obtain(path, expect):
     url = base + path + "?build=" + manifest["sha"]
     with urllib.request.urlopen(url, timeout=12) as res:
         assert res.status == 200 and res.geturl().startswith(base + "/")
-        actual = dig(res.read(2000000))
+        data = res.read(2000001)
+        assert len(data) <= 2000000, path
+        actual = dig(data)
         if path.endswith(".mjs"):
             assert "javascript" in res.headers.get("Content-Type", "")
         assert actual == expect, path
@@ -81,6 +83,8 @@ for i in range(4):
         time.sleep(8)
 for path in ["/", "/work/", "/labs/", "/infrastructure/lab/", "/ecosystem/", "/instruments/workspace/"]:
     obtain(path, dig((root / path.lstrip("/") / "index.html").read_bytes()))
+for filename in ("sitemap-index.xml", "sitemap-0.xml", "robots.txt"):
+    obtain("/" + filename, dig((root / filename).read_bytes()))
 for row in files:
     if not row["url"].endswith("index.html"):
         obtain(row["url"], row["sha256"])

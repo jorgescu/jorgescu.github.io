@@ -3,7 +3,7 @@ name: Publish Inspectable Systems
 on:
   push:
     branches: [main]
-    paths:
+    paths: &site-paths
       - INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip
       - .github/workflows/pages.yml
       - "financial/**"
@@ -12,31 +12,38 @@ on:
       - "spatial-pages/**"
       - "science-pages/**"
       - "portal/**"
+  pull_request:
+    branches: [main]
+    paths: *site-paths
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: ${{ github.event_name == 'pull_request' && format('pages-check-{0}', github.event.number) || 'github-pages' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
+      - &source
+        name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Extract public static distribution
+      - &extract
+        name: Extract public static distribution
         run: |
           test -f INSPECTABLE_SYSTEMS_GITHUB_PAGES.zip
           mkdir -p site
@@ -44,7 +51,8 @@ jobs:
           test -f site/index.html
           test -d site/_astro
           touch site/.nojekyll
-      - name: Feature the personal essay and retire the briefing
+      - &essay
+        name: Feature the personal essay and retire the briefing
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -149,7 +157,7 @@ jobs:
               '<meta name="viewport" content="width=device-width, initial-scale=1">'
               '<meta name="robots" content="noindex, follow">'
               '<meta http-equiv="refresh" content="0; url=/writing/">'
-              '<link rel="canonical" href="https://jorgescu.github.io/writing/">'
+              '<link rel="canonical" href="https://inspectable.systems/writing/">'
               '<title>Writing · Inspectable Systems</title></head>'
               '<body><main><p>Continue to <a href="/writing/">Writing</a>.</p></main></body></html>',
               encoding="utf-8")
@@ -165,7 +173,8 @@ jobs:
               assert 'href="/writing/briefing/"' not in page.read_text(encoding="utf-8"), page
           print("Featured essay on homepage and Writing; retired briefing and removed its index entries.")
           PY
-      - name: Publish first name only
+      - &identity
+        name: Publish first name only
         run: |
           PYTHON=python3
           if ! "$PYTHON" -c 'from PIL import Image' 2>/dev/null; then
@@ -217,7 +226,8 @@ jobs:
           assert changed > 0
           print(f"First-name-only publication: {changed} text files and {len(boxes)} social images")
           PY
-      - name: Normalize social sharing metadata
+      - &social
+        name: Normalize social sharing metadata
         run: |
           python3 - <<'PY'
           import html
@@ -226,7 +236,7 @@ jobs:
           from urllib.parse import urljoin, urlsplit
 
           root = Path("site")
-          base = "https://jorgescu.github.io/"
+          base = "https://inspectable.systems/"
           count = 0
 
           def absolute(value):
@@ -277,27 +287,36 @@ jobs:
               count += 1
 
           homepage = (root / "index.html").read_text(encoding="utf-8")
-          assert 'name="twitter:image" content="https://jorgescu.github.io/assets/social-jorge.png"' in homepage
-          assert 'property="og:image" content="https://jorgescu.github.io/assets/social-jorge.png"' in homepage
+          assert 'name="twitter:image" content="https://inspectable.systems/assets/social-jorge.png"' in homepage
+          assert 'property="og:image" content="https://inspectable.systems/assets/social-jorge.png"' in homepage
           assert count > 0
           print(f"Normalized social cards on {count} HTML pages")
           PY
-      - name: Apply the portfolio identity
+      - &brand
+        name: Apply the portfolio identity
         run: python3 brand/apply.py
-      - name: Publish verified scientific instruments
+      - &science
+        name: Publish verified scientific instruments
         run: python3 science-pages/install.py
-      - name: Fetch pinned spatial workbench
+      - &spatial
+        name: Fetch pinned spatial workbench
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: jorgescu/geometry-lab
           path: spatial-src
           ref: 79dd140f80f2e2aa65d97373dfc161a44b797625
           persist-credentials: false
-      - name: Install Geometry Lab and verify selection order
+      - &geometry
+        name: Install Geometry Lab and verify selection order
         run: python3 spatial-pages/install.py
-      - name: Test and stage both infrastructure instruments
-        run: bash infrastructure/tools/check.sh
-      - name: Stage read-only financial labs and verify release artifacts
+      - &infra
+        name: Test and stage both infrastructure instruments
+        run: |
+          export INFRA_CI_SNAPSHOT="$RUNNER_TEMP/infra-ci.json"
+          node infrastructure/tools/capture.mjs "$INFRA_CI_SNAPSHOT"
+          bash infrastructure/tools/check.sh
+      - &financial
+        name: Stage read-only financial labs and verify release artifacts
         run: python3 financial/install.py
       - name: Require independent financial CI for updates to the financial distribution
         if: github.event_name == 'push'
@@ -316,14 +335,17 @@ jobs:
             esac
           done
           echo "Financial verification did not finish in time"; exit 1
-      - name: Install instrument directory and verify final navigation
+      - &portal
+        name: Install instrument directory and verify final navigation
         run: |
+          python3 -m unittest discover -s portal
           python3 portal/install.py
           python3 infrastructure/tools/verify.py
       - name: Configure Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - &archive
+        name: Upload site artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
@@ -343,14 +365,35 @@ jobs:
           exit 1
       - name: Deploy Pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify public Perception Lab bytes and links anonymously
         if: contains(github.event.head_commit.message, 'MP-32') || github.event_name == 'workflow_dispatch'
         run: python3 brand/verify_perception.py
-      - name: Compare public infrastructure routes and bytes anonymously
+      - name: Verify public routes, sitemaps and infrastructure digests anonymously
         run: python3 infrastructure/tools/verify.py --public
+
+  verify:
+    name: Build and verify without deploying
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - *source
+      - *extract
+      - *essay
+      - *identity
+      - *social
+      - *brand
+      - *science
+      - *spatial
+      - *geometry
+      - *infra
+      - *financial
+      - *portal
+      - *archive
 
   spatial-inspection:
     needs: deploy
@@ -370,7 +413,7 @@ jobs:
           node-version: '24.22.3'
       - name: Anonymous public route and browser checks
         env:
-          PUBLIC_URL: https://jorgescu.github.io/work/geometry-lab/
+          PUBLIC_URL: https://inspectable.systems/work/geometry-lab/
         run: |
           python -m pip install --only-binary=:all: playwright==1.62.0
           python scripts/prepare.py
@@ -381,11 +424,11 @@ jobs:
           done
           test "$rev" = 79dd140f80f2e2aa65d97373dfc161a44b797625
           for route in "" "work/" "labs/"; do
-            curl -fsSL "https://jorgescu.github.io/$route?check=$GITHUB_SHA" -o route.html
+            curl -fsSL "https://inspectable.systems/$route?check=$GITHUB_SHA" -o route.html
             grep -q 'class="geometry-project"' route.html
           done
           CHROME=$(which google-chrome) python tests/browser.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: public-geometry
           path: out/

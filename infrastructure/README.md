@@ -1,6 +1,6 @@
 # Inspectable infrastructure
 
-[Infrastructure Resource Atlas](https://jorgescu.github.io/infrastructure/atlas/) · [Infra Lab](https://jorgescu.github.io/infrastructure/lab/)
+[Infrastructure Resource Atlas](https://inspectable.systems/infrastructure/atlas/) · [Infra Lab](https://inspectable.systems/infrastructure/lab/)
 
 Two static applications in the public portfolio. No provider credentials, service subscriptions, background polling or remote state. Nothing here provisions infrastructure.
 
@@ -22,6 +22,18 @@ python3 -m http.server 8088 --bind 127.0.0.1 --directory site
 ```
 
 No packages are required for the two new applications or their unit tests. The optional local browser suite needs Playwright 1.62.0 and Chromium. Install in a virtual environment, run `python -m playwright install chromium`, then `python infrastructure/test/browser.py` in another terminal. Optional variables are `CHROMIUM` (binary path), `AXE` (local axe.min.js, tested with 4.14.0), `README_FILE` (latest pinned catalog) and `SHOTS=1` (screenshots). The native workflow also publishes the separate instruments already in the portfolio.
+
+## Lab checks
+
+Pages reads the nine labs from GitHub once before running the build twice. To reproduce this step with a fresh, anonymous observation, use a temporary path outside the site.
+
+```sh
+export INFRA_CI_SNAPSHOT="$(mktemp -d)/ci.json"
+node infrastructure/tools/capture.mjs "$INFRA_CI_SNAPSHOT"
+bash infrastructure/tools/check.sh
+```
+
+Use the same file for repeat builds. Omit the variable for offline development using the original inventory. Infra Lab shows the observation time and distinguishes the build sample from historical or manually refreshed data. After seven days, use **Refresh lab checks** to check all staged labs in the current tab. **Refresh from GitHub** also compares watched files for the selected repository. See [operational evidence](SECURITY.md) for missing samples and limits.
 
 ## Three experiments
 
@@ -47,7 +59,7 @@ flowchart TD
 
 * Keep each app addressable with its own entry module. Share presentation, evidence, policy and calculation logic. Use the portfolio’s Tránsito B5 mark and Obsidian A colors. No framework migration, private database, general-purpose graph server or LLM is needed.
 * Stage an explicit set of files after the existing portfolio transforms. A content-derived asset directory prevents silent mixing of modules from different builds. Repeated builds of the same inputs, including the same `GITHUB_SHA` and `GITHUB_RUN_ID`, must produce identical bytes. Publication links sit inside Selected work, before the essay, and on Work and Labs. There is no fleet-wide green light on the home page.
-* Default to a reviewed, reproducible edition. Read the full catalog or refresh public GitHub evidence only on request. The archived counts, source references and templates remain available without either upstream.
+* Default to a reviewed, reproducible edition. The browser downloads the full catalog or refreshes public GitHub evidence only on request. Pages also records the public lab checks once per build. The archived counts, source references and templates remain available without either upstream.
 * Share the existing public Pages deployment and short-lived artifact. Use standard runners. Do not buy quota or activate billing. Billing visibility remains unknown. The reviewed policies and exclusions are in [data/plans.json](data/plans.json).
 * `tools/check.sh` gates publication. `tools/verify.py --public` compares anonymous HTTP responses with the staged digests. A commit containing `Publish infrastructure` also triggers a separate read-only job to replay the upstream ingestion and test the public apps in mobile Chromium. No new cache, package publication, scheduled job or storage service.
 

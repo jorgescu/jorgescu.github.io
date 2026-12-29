@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(23000)
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
-    base = "https://jorgescu.github.io/"
+    base = "https://inspectable.systems/"
     response = page.goto(base + "?build=" + os.environ["GITHUB_SHA"])
     assert response.ok
     page.locator('a[href="/infrastructure/atlas/"]').click()

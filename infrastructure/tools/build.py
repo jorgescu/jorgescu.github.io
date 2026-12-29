@@ -11,7 +11,7 @@ SRC = Path(__file__).resolve().parents[1]
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC / "dist"
 OUT = SITE / "infrastructure"
 OUT.mkdir(exist_ok=True, parents=True)
-BASE = "https://jorgescu.github.io"
+BASE = "https://inspectable.systems"
 REPO = "https://github.com/jorgescu/jorgescu.github.io"
 APPS = {
     "atlas": (
@@ -117,6 +117,9 @@ data = {
     k: load(SRC / "data" / f"{k}.json")
     for k in ["catalog", "plans", "inventory", "discovery"]
 }
+if capture := os.getenv("INFRA_CI_SNAPSHOT"):
+    # Separate observations from the reviewed manifests, jobs and release history.
+    data["ci"] = load(Path(capture))
 data["artifacts"] = {r["name"]: evidence(r["key"]) for r in data["inventory"]}
 data["additional"] = []
 for directory in ("science", "geometry-lab", "mechanical-lab", "assembly-lab"):
