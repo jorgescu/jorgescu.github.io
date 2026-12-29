@@ -3,10 +3,12 @@
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
 import urllib.parse
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 
@@ -73,16 +75,47 @@ def obtain(path, expect):
         print("Anonymous HTTP 200 + SHA-256", path, actual)
 
 
+# Verify the staged sitemap itself and every canonical destination. Use the
+# local build as the source of expected paths and hashes, never a remote list.
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+locations = ET.parse(root / "sitemap-0.xml").findall(f"{ns}url/{ns}loc")
+paths = set()
+for loc in locations:
+    assert loc.text and loc.text.startswith(base + "/"), loc.text
+    paths.add(loc.text.removeprefix(base))
+assert len(paths) == len(locations)
+assert {"/", "/work/", "/labs/", "/infrastructure/lab/", "/infrastructure/atlas/",
+        "/ecosystem/", "/instruments/workspace/"} <= paths
+
+# The directory also links to independent, non-indexed releases.
+directory = (root / "ecosystem/index.html").read_text()
+cards = re.findall(r'<h2><a href="([^"]+)">.*?</h2>.*?<code>([0-9a-f]{64})</code>',
+                   directory, re.S)
+assert len(cards) == len(dict(cards)) == 12
+entries = dict(cards)
+targets = {}
+for path in sorted(paths | entries.keys()):
+    assert re.fullmatch(r"/[A-Za-z0-9._/-]*", path) and ".." not in path and "//" not in path
+    file = root / path[1:]
+    if path.endswith("/"):
+        file /= "index.html"
+    assert file.resolve().is_relative_to(root.resolve()) and file.is_file(), path
+    targets[path] = dig(file.read_bytes())
+    if path in entries:
+        assert targets[path] == entries[path], path
+
+# Wait for the new version before checking all other pages.
 for i in range(4):
     try:
-        obtain("/infrastructure/atlas/", dig((point / "atlas/index.html").read_bytes()))
+        obtain("/infrastructure/atlas/", targets["/infrastructure/atlas/"])
         break
     except (OSError, AssertionError):
         if i == 3:
             raise
         time.sleep(8)
-for path in ["/", "/work/", "/labs/", "/infrastructure/lab/", "/ecosystem/", "/instruments/workspace/"]:
-    obtain(path, dig((root / path.lstrip("/") / "index.html").read_bytes()))
+for path, digest in targets.items():
+    if path != "/infrastructure/atlas/":
+        obtain(path, digest)
 for filename in ("sitemap-index.xml", "sitemap-0.xml", "robots.txt"):
     obtain("/" + filename, dig((root / filename).read_bytes()))
 for row in files:
