@@ -165,12 +165,12 @@ function release() {
    [
      "Method",
      cache.has(r)
-       ? "Public REST · last 20 runs on main"
+       ? "Public REST · up to 20 runs at observed main SHA"
        : fallback
          ? "Build read unavailable · historical snapshot"
          : obs === r
            ? "Discovery snapshot · last 15 runs on main"
-           : "Pages build · last 20 runs on main",
+           : "Pages build · up to 20 runs at observed main SHA",
    ],
    [
      "Security workflow",

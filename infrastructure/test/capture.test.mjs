@@ -33,7 +33,7 @@ test("capture reads nine public heads and records only selected workflow fields"
   for (const [i, name] of labs.entries()) {
     const obs = snapshot[name];
     assert.equal(calls[i * 2], "https://api.github.com/repos/jorgescu/" + name + "/branches/main");
-    assert.equal(calls[i * 2 + 1], "https://api.github.com/repos/jorgescu/" + name + "/actions/runs?branch=main&per_page=20");
+    assert.equal(calls[i * 2 + 1], "https://api.github.com/repos/jorgescu/" + name + "/actions/runs?branch=main&head_sha=" + sha + "&per_page=20");
     assert.equal(obs.runs.length, 1);
     assert.equal(obs.runs[0].updated_at, run.updated_at);
     assert.equal(status(obs.runs[0], obs.sha, obs.observed), "OPERATIONAL");
@@ -59,6 +59,18 @@ test("a missing or pending check, a changed SHA and an expired run cannot turn g
   await assert.rejects(observeMain("../other", () => assert.fail()));
   await assert.rejects(observeMain("chronos-lab", async () => ({ commit: { sha: "bad" } })));
   await assert.rejects(sample(null));
+});
+
+test("unrelated commits and supply checks cannot obscure the current primary run", async () => {
+  const unrelated = { ...run, head_sha: "b".repeat(40) };
+  const security = { ...run, path: ".github/workflows/security.yml", id: 102 };
+  const current = { ...run, conclusion: "failure" };
+  const obs = await sample([unrelated, security, current]);
+  const primary = obs.runs.find((r) => r.path === run.path);
+  assert.deepEqual(obs.runs.map((r) => r.id), [102, 101]);
+  assert.equal(status(primary, obs.sha, obs.observed), "DEGRADED");
+  const other = await sample([security, unrelated]);
+  assert.equal(status(other.runs.find((r) => r.path === run.path), sha, other.observed), "UNKNOWN");
 });
 
 test("preserve missing evidence and stop on denial or exhausted quota", async () => {

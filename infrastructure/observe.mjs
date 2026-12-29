@@ -162,8 +162,8 @@ export async function observeMain(name, get) {
   if (!sha(head)) throw Error("No valid revision");
   const observed = new Date().toISOString();
   const runs = filterRuns(
-    (await get(url + "/actions/runs?branch=main&per_page=20")).workflow_runs,
-  );
+    (await get(url + "/actions/runs?branch=main&head_sha=" + head + "&per_page=20")).workflow_runs,
+  ).filter((run) => run.head_sha === head);
   return { sha: head, observed, runs };
 }
 export async function refresh(r, withDrift = true) {
